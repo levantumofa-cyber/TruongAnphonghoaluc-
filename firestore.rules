@@ -1,0 +1,261 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedIntList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || arr[0] is int);
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 160));
+    }
+
+    function isValidHeroineBonds(bonds) {
+      return bonds is map
+        && bonds.keys().hasAll(['pei_zhaoli', 'shen_qingluan', 'su_mingyue', 'ye_qingyao', 'murong_shuang'])
+        && bonds.keys().hasOnly(['pei_zhaoli', 'shen_qingluan', 'su_mingyue', 'ye_qingyao', 'murong_shuang'])
+        && bonds.pei_zhaoli is number && bonds.pei_zhaoli >= 0 && bonds.pei_zhaoli <= 10000
+        && bonds.shen_qingluan is number && bonds.shen_qingluan >= 0 && bonds.shen_qingluan <= 10000
+        && bonds.su_mingyue is number && bonds.su_mingyue >= 0 && bonds.su_mingyue <= 10000
+        && bonds.ye_qingyao is number && bonds.ye_qingyao >= 0 && bonds.ye_qingyao <= 10000
+        && bonds.murong_shuang is number && bonds.murong_shuang >= 0 && bonds.murong_shuang <= 10000;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLearningProgress(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'reputation', 'activeArc', 'activeEpisodeId', 'unlockedEpisode',
+          'completedEpisodeIds', 'completedHsk2EpisodeIds', 'completedHsk3EpisodeIds',
+          'completedHsk4EpisodeIds', 'completedHsk5EpisodeIds', 'completedHsk6EpisodeIds',
+          'masteredPhrases', 'teaMinutesElapsed', 'activeHeroineId', 'heroineBonds',
+          'midtermPassed', 'finalPassed', 'hsk2Passed', 'hsk3Passed',
+          'hsk4Passed', 'hsk5Passed', 'hsk6Passed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'reputation', 'activeArc', 'activeEpisodeId', 'unlockedEpisode',
+          'completedEpisodeIds', 'completedHsk2EpisodeIds', 'completedHsk3EpisodeIds',
+          'completedHsk4EpisodeIds', 'completedHsk5EpisodeIds', 'completedHsk6EpisodeIds',
+          'masteredPhrases', 'teaMinutesElapsed', 'activeHeroineId', 'heroineBonds',
+          'midtermPassed', 'finalPassed', 'hsk2Passed', 'hsk3Passed',
+          'hsk4Passed', 'hsk5Passed', 'hsk6Passed', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.reputation is number && data.reputation >= 0 && data.reputation <= 1000000
+        && data.activeArc is string && data.activeArc.size() <= 8
+        && data.activeArc in ['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6']
+        && data.activeEpisodeId is int && data.activeEpisodeId >= 1 && data.activeEpisodeId <= 72
+        && data.unlockedEpisode is int && data.unlockedEpisode >= 1 && data.unlockedEpisode <= 12
+        && isBoundedIntList(data.completedEpisodeIds, 12)
+        && isBoundedIntList(data.completedHsk2EpisodeIds, 12)
+        && isBoundedIntList(data.completedHsk3EpisodeIds, 12)
+        && isBoundedIntList(data.completedHsk4EpisodeIds, 12)
+        && isBoundedIntList(data.completedHsk5EpisodeIds, 12)
+        && isBoundedIntList(data.completedHsk6EpisodeIds, 12)
+        && isBoundedStringList(data.masteredPhrases, 120)
+        && data.teaMinutesElapsed is number && data.teaMinutesElapsed >= 0 && data.teaMinutesElapsed <= 20
+        && data.activeHeroineId is string && data.activeHeroineId.size() <= 32
+        && data.activeHeroineId in ['pei_zhaoli', 'shen_qingluan', 'su_mingyue', 'ye_qingyao', 'murong_shuang']
+        && isValidHeroineBonds(data.heroineBonds)
+        && data.midtermPassed is bool
+        && data.finalPassed is bool
+        && data.hsk2Passed is bool
+        && data.hsk3Passed is bool
+        && data.hsk4Passed is bool
+        && data.hsk5Passed is bool
+        && data.hsk6Passed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSrsCard(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'cardId', 'easeFactor', 'intervalDays',
+          'repetitions', 'lapses', 'dueAt', 'lastReviewedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'cardId', 'easeFactor', 'intervalDays',
+          'repetitions', 'lapses', 'dueAt', 'lastReviewedAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.cardId is string && data.cardId.size() >= 3 && data.cardId.size() <= 64
+        && data.easeFactor is number && data.easeFactor >= 1.3 && data.easeFactor <= 10.0
+        && data.intervalDays is number && data.intervalDays >= 0 && data.intervalDays <= 36500
+        && data.repetitions is int && data.repetitions >= 0 && data.repetitions <= 10000
+        && data.lapses is int && data.lapses >= 0 && data.lapses <= 10000
+        && data.dueAt is number && data.dueAt >= 0
+        && data.lastReviewedAt is number && data.lastReviewedAt >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMistake(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'mistakeId', 'course', 'chapterId', 'chapterTitle',
+          'prompt', 'wrongOption', 'correctOption', 'hints', 'wrongCount', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'mistakeId', 'course', 'chapterId', 'chapterTitle',
+          'prompt', 'wrongOption', 'correctOption', 'hints', 'wrongCount', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.mistakeId is string && data.mistakeId.size() >= 1 && data.mistakeId.size() <= 128
+        && data.course is string && data.course.size() <= 10
+        && data.course in ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6']
+        && data.chapterId is int && data.chapterId >= 1 && data.chapterId <= 72
+        && data.chapterTitle is string && data.chapterTitle.size() >= 1 && data.chapterTitle.size() <= 160
+        && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 320
+        && data.wrongOption is string && data.wrongOption.size() >= 1 && data.wrongOption.size() <= 240
+        && data.correctOption is string && data.correctOption.size() >= 1 && data.correctOption.size() <= 240
+        && isBoundedStringList(data.hints, 10)
+        && data.wrongCount is int && data.wrongCount >= 1 && data.wrongCount <= 10000
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if false;
+
+      match /progress/{progressId} {
+        allow get: if isValidId(userId) && isValidId(progressId) && isOwner(userId)
+          && progressId == 'main';
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && isValidId(progressId)
+          && progressId == 'main'
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidLearningProgress(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(progressId)
+          && progressId == 'main'
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidLearningProgress(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'reputation', 'activeArc', 'activeEpisodeId', 'unlockedEpisode',
+            'completedEpisodeIds', 'completedHsk2EpisodeIds', 'completedHsk3EpisodeIds',
+            'completedHsk4EpisodeIds', 'completedHsk5EpisodeIds', 'completedHsk6EpisodeIds',
+            'masteredPhrases', 'teaMinutesElapsed', 'activeHeroineId', 'heroineBonds',
+            'midtermPassed', 'finalPassed', 'hsk2Passed', 'hsk3Passed',
+            'hsk4Passed', 'hsk5Passed', 'hsk6Passed', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(progressId) && isOwner(userId) && progressId == 'main';
+      }
+
+      match /srsCards/{cardDocId} {
+        allow get: if isValidId(userId) && isValidId(cardDocId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(cardDocId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidSrsCard(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(cardDocId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidSrsCard(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().cardId == existing().cardId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'easeFactor', 'intervalDays', 'repetitions', 'lapses', 'dueAt', 'lastReviewedAt', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(cardDocId) && isOwner(userId);
+      }
+
+      match /mistakes/{mistakeDocId} {
+        allow get: if isValidId(userId) && isValidId(mistakeDocId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(mistakeDocId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidMistake(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(mistakeDocId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidMistake(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().mistakeId == existing().mistakeId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'course', 'chapterId', 'chapterTitle', 'prompt', 'wrongOption',
+            'correctOption', 'hints', 'wrongCount', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(mistakeDocId) && isOwner(userId);
+      }
+    }
+  }
+}

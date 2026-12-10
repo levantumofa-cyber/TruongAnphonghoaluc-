@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile metadata anchoring subcollections under the user's UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Learner display name shown in the Chang'an top bar."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": ["ownerId", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserLearningProgress": {
+      "title": "UserLearningProgress",
+      "description": "Compact snapshot of HSK 1-6 episode completions, reputation, heroine bonds, and exam statuses.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reputation": { "type": "number" },
+        "activeArc": {
+          "type": "string",
+          "enum": ["hsk1", "hsk2", "hsk3", "hsk4", "hsk5", "hsk6"],
+          "maxLength": 8
+        },
+        "activeEpisodeId": { "type": "number" },
+        "unlockedEpisode": { "type": "number" },
+        "completedEpisodeIds": { "type": "array" },
+        "completedHsk2EpisodeIds": { "type": "array" },
+        "completedHsk3EpisodeIds": { "type": "array" },
+        "completedHsk4EpisodeIds": { "type": "array" },
+        "completedHsk5EpisodeIds": { "type": "array" },
+        "completedHsk6EpisodeIds": { "type": "array" },
+        "masteredPhrases": { "type": "array" },
+        "teaMinutesElapsed": { "type": "number" },
+        "activeHeroineId": {
+          "type": "string",
+          "enum": ["pei_zhaoli", "shen_qingluan", "su_mingyue", "ye_qingyao", "murong_shuang"],
+          "maxLength": 32
+        },
+        "heroineBonds": { "type": "object" },
+        "midtermPassed": { "type": "boolean" },
+        "finalPassed": { "type": "boolean" },
+        "hsk2Passed": { "type": "boolean" },
+        "hsk3Passed": { "type": "boolean" },
+        "hsk4Passed": { "type": "boolean" },
+        "hsk5Passed": { "type": "boolean" },
+        "hsk6Passed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "reputation",
+        "activeArc",
+        "activeEpisodeId",
+        "unlockedEpisode",
+        "completedEpisodeIds",
+        "completedHsk2EpisodeIds",
+        "completedHsk3EpisodeIds",
+        "completedHsk4EpisodeIds",
+        "completedHsk5EpisodeIds",
+        "completedHsk6EpisodeIds",
+        "masteredPhrases",
+        "teaMinutesElapsed",
+        "activeHeroineId",
+        "heroineBonds",
+        "midtermPassed",
+        "finalPassed",
+        "hsk2Passed",
+        "hsk3Passed",
+        "hsk4Passed",
+        "hsk5Passed",
+        "hsk6Passed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSrsCard": {
+      "title": "UserSrsCard",
+      "description": "Individual SM-2 spaced repetition review state for one studied HSK 1-6 card.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cardId": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "number" },
+        "repetitions": { "type": "number" },
+        "lapses": { "type": "number" },
+        "dueAt": { "type": "number" },
+        "lastReviewedAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "cardId",
+        "easeFactor",
+        "intervalDays",
+        "repetitions",
+        "lapses",
+        "dueAt",
+        "lastReviewedAt",
+        "updatedAt"
+      ]
+    },
+    "UserMistake": {
+      "title": "UserMistake",
+      "description": "Single recorded mistake notebook item for adaptive AI review.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mistakeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "course": {
+          "type": "string",
+          "enum": ["HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6"],
+          "maxLength": 10
+        },
+        "chapterId": { "type": "number" },
+        "chapterTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "wrongOption": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "correctOption": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "hints": { "type": "array" },
+        "wrongCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "mistakeId",
+        "course",
+        "chapterId",
+        "chapterTitle",
+        "prompt",
+        "wrongOption",
+        "correctOption",
+        "hints",
+        "wrongCount",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner root document; only the verified owner can read or write."
+    },
+    "/users/{userId}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/UserLearningProgress" },
+      "description": "Primary cloud learning progress snapshot ('main')."
+    },
+    "/users/{userId}/srsCards/{cardDocId}": {
+      "schema": { "$ref": "#/entities/UserSrsCard" },
+      "description": "Per-card SM-2 spaced repetition review states."
+    },
+    "/users/{userId}/mistakes/{mistakeDocId}": {
+      "schema": { "$ref": "#/entities/UserMistake" },
+      "description": "Mistake notebook items synced across devices."
+    }
+  }
+}

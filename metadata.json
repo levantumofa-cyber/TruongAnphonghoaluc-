@@ -1,0 +1,6 @@
+{
+  "name": "Trường An Phong Hoa Lục — Bản Mẫu Giao Diện",
+  "description": "Hai phương án giao diện mẫu (Truyện Tranh Động Chia Đôi & Sân Khấu Visual Novel Điện Ảnh) cho ứng dụng học tiếng Trung HSK 1 bối cảnh Thịnh Đường.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

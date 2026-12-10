@@ -1,0 +1,543 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-hanzi: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper-base: #FAF3E3;
+  --color-paper-card: #F3E5CA;
+  --color-paper-soft: #F6EEDC;
+  --color-ink-mahogany: #1F120A;
+  --color-ink-muted: #4A301F;
+  --color-gold-amber: #C88A2E;
+  --color-red-cinnabar: #B84233;
+  --color-jade-soft: #5F7A61;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF3E3;
+    color: #1F120A;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    outline-color: #C88A2E;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hanzi {
+  font-family: var(--font-hanzi);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-grain {
+  background-color: #FAF3E3;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(200, 138, 46, 0.08), transparent 45%),
+    radial-gradient(circle at 86% 82%, rgba(184, 66, 51, 0.06), transparent 42%);
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-48px, 115%, 0) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petal-drift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+/* Custom Range Scrubber Styling for Tang Dynasty Scroll Bar */
+input[type="range"].tang-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].tang-scrubber::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D99B43 0%, #E7CDA0 100%);
+  border: 1px solid rgba(59, 36, 22, 0.24);
+}
+
+input[type="range"].tang-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 6px;
+  background: #FAF3E3;
+  border: 2px solid #8A5A20;
+  box-shadow: 0 2px 6px rgba(59, 36, 22, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].tang-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].tang-scrubber::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D99B43 0%, #E7CDA0 100%);
+  border: 1px solid rgba(59, 36, 22, 0.24);
+}
+
+input[type="range"].tang-scrubber::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #FAF3E3;
+  border: 2px solid #8A5A20;
+  box-shadow: 0 2px 6px rgba(59, 36, 22, 0.28);
+}
+
+/* 3D Relic Flashcard Flip Helpers */
+.ta-fc-scene {
+  perspective: 1000px;
+}
+
+.ta-fc-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.ta-fc-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ta-fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ta-fc-back {
+  transform: rotateY(180deg);
+}
+
+/* TruongAnSceneDirector Atmospheric Effects (Lanterns, Autumn Leaves, Snowfall) */
+@keyframes taLanternGlow {
+  0%, 100% {
+    opacity: 0.24;
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    opacity: 0.54;
+    transform: translateY(-6px) scale(1.06);
+  }
+}
+
+.ta-orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 212, 118, 0.72) 0%,
+    rgba(224, 92, 43, 0.14) 65%,
+    transparent 100%
+  );
+  filter: blur(2px);
+  animation: taLanternGlow var(--dur, 4.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes taLeafFall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.88;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift, 45px), 520px, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.ta-leaf {
+  position: absolute;
+  top: -20px;
+  width: 11px;
+  height: 7px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #f4a226, #c84b26);
+  box-shadow: 0 0 6px rgba(244, 162, 38, 0.35);
+  animation: taLeafFall var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes taSnowFall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(var(--drift, -28px), 520px, 0);
+    opacity: 0.12;
+  }
+}
+
+.ta-flake {
+  position: absolute;
+  top: -12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 250, 240, 0.92);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  animation: taSnowFall var(--dur, 6s) linear var(--delay, 0s) infinite;
+}
+
+.ta-ambient-lantern {
+  position: absolute;
+  top: 12%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 218, 128, 0.85) 0%,
+    rgba(232, 112, 42, 0.22) 60%,
+    transparent 100%
+  );
+  filter: blur(1.5px);
+  animation: taLanternGlow var(--dur, 6.8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.ta-ambient-leaf {
+  position: absolute;
+  top: -18px;
+  width: 12px;
+  height: 7px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #f4a226, #c84b26);
+  box-shadow: 0 0 6px rgba(244, 162, 38, 0.38);
+  animation: taLeafFall var(--dur, 7.2s) linear var(--delay, 0s) infinite;
+}
+
+.ta-ambient-snow {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: rgba(255, 252, 245, 0.92);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.78);
+  animation: taSnowFall var(--dur, 6.8s) linear var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ta-orb,
+  .ta-leaf,
+  .ta-flake,
+  .ta-ambient-lantern,
+  .ta-ambient-leaf,
+  .ta-ambient-snow {
+    animation: none;
+    opacity: 0.2;
+  }
+}
+
+/* Bamboo Scroll iPad Comic Reader Sheet Surface */
+.ta-bamboo-perspective {
+  perspective: 1800px;
+}
+
+.ta-bamboo-sheet {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(180, 132, 68, 0.055) 0px,
+      rgba(180, 132, 68, 0.055) 34px,
+      rgba(82, 48, 22, 0.13) 35px,
+      rgba(255, 250, 238, 0.38) 36px
+    ),
+    linear-gradient(180deg, #fdf8ec 0%, #f6ebd4 100%);
+}
+
+/* Authentic Tang Bamboo Scroll Roll-In (Cuốn Vào) -> Coiled Pause -> Unroll-Out (Giở Ra) */
+/* Reveals hand-woven smoked bamboo slats bound with two cinnabar silk cords underneath */
+.ta-scroll-viewport {
+  position: relative;
+  overflow: hidden;
+  background:
+    /* Two horizontal cinnabar silk cords tying the bamboo strips together */
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 16.5%,
+      rgba(138, 30, 28, 0.85) 16.8%,
+      rgba(186, 56, 44, 0.92) 17.5%,
+      rgba(92, 18, 16, 0.9) 18.3%,
+      transparent 18.8%,
+      transparent 81.2%,
+      rgba(138, 30, 28, 0.85) 81.7%,
+      rgba(186, 56, 44, 0.92) 82.4%,
+      rgba(92, 18, 16, 0.9) 83.2%,
+      transparent 83.6%,
+      transparent 100%
+    ),
+    /* Vertical hand-carved smoked bamboo slats with warm bevel grain */
+    repeating-linear-gradient(
+      90deg,
+      #27170e 0px,
+      #4a2f1c 3px,
+      #634026 11px,
+      #4e321e 19px,
+      #22130b 21px,
+      #1b0f08 23px
+    );
+}
+
+.ta-scroll-body {
+  position: relative;
+  width: 100%;
+  will-change: clip-path, filter, transform;
+  clip-path: inset(0 0 0 0);
+  transform-origin: right center;
+  transform: scaleX(1);
+  filter: brightness(1) sepia(0);
+  transition:
+    clip-path 0.78s cubic-bezier(0.16, 1, 0.28, 1),
+    filter 0.72s ease,
+    transform 0.78s cubic-bezier(0.16, 1, 0.28, 1);
+}
+
+.ta-scroll-body.is-rolling-in {
+  clip-path: inset(0 0 0 94.5%);
+  transform: scaleX(0.988);
+  filter: brightness(0.84) sepia(0.16) contrast(1.03);
+  transition:
+    clip-path 0.62s cubic-bezier(0.45, 0.05, 0.35, 1),
+    filter 0.56s ease,
+    transform 0.62s cubic-bezier(0.45, 0.05, 0.35, 1);
+}
+
+/* Serene coiled hold while artwork swaps invisibly inside the rolled bamboo cylinder */
+.ta-scroll-body.is-coiled {
+  clip-path: inset(0 0 0 94.5%);
+  transform: scaleX(0.988);
+  filter: brightness(0.84) sepia(0.16);
+  transition: none;
+}
+
+.ta-scroll-body.is-unrolling-out {
+  clip-path: inset(0 0 0 0);
+  transform: scaleX(1);
+  filter: brightness(1) sepia(0);
+  transition:
+    clip-path 0.78s cubic-bezier(0.16, 1, 0.28, 1),
+    filter 0.72s ease,
+    transform 0.78s cubic-bezier(0.16, 1, 0.28, 1);
+}
+
+/* Subtle Bamboo-Slat Rib Texture Sheen visible during Roll-In & Unroll-Out */
+.ta-scroll-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 200, 0.08) 0px,
+      rgba(255, 240, 200, 0.08) 18px,
+      rgba(42, 22, 10, 0.16) 19px,
+      rgba(255, 244, 214, 0.12) 20px
+    );
+  transition: opacity 0.45s ease;
+}
+
+.ta-scroll-body.is-rolling-in::after,
+.ta-scroll-body.is-unrolling-out::after {
+  opacity: 0.78;
+}
+
+/* Sculptural 3D Cylindrical Lacquered Bamboo & Jade Scroll Roller Rod (Trục Cuốn Cổ Vật) */
+@keyframes taRollerCoiledSheen {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.16);
+  }
+}
+
+.ta-scroll-moving-rod {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42px;
+  pointer-events: none;
+  z-index: 35;
+  background:
+    /* Two cinnabar silk wrap bands around the roller */
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 16%,
+      rgba(148, 28, 26, 0.9) 16.5%,
+      rgba(218, 165, 76, 0.92) 17.5%,
+      rgba(120, 22, 20, 0.92) 18.5%,
+      transparent 19%,
+      transparent 81%,
+      rgba(148, 28, 26, 0.9) 81.5%,
+      rgba(218, 165, 76, 0.92) 82.5%,
+      rgba(120, 22, 20, 0.92) 83.5%,
+      transparent 84%,
+      transparent 100%
+    ),
+    /* Cylindrical 3D aged-bamboo wood curvature shading */
+    linear-gradient(
+      90deg,
+      rgba(32, 16, 7, 0.96) 0%,
+      #8e5c24 14%,
+      #e2b766 30%,
+      #fff0c2 44%,
+      #d8a34d 62%,
+      #804d1b 82%,
+      rgba(28, 14, 6, 0.98) 100%
+    );
+  box-shadow:
+    /* Wide curved shadow cast onto the artwork as it curls around the rod */
+    -26px 0 34px rgba(18, 9, 4, 0.72),
+    -8px 0 14px rgba(18, 9, 4, 0.52),
+    10px 0 20px rgba(12, 6, 3, 0.58),
+    inset 1px 0 2px rgba(255, 245, 212, 0.65);
+  border-left: 1px solid rgba(255, 238, 190, 0.72);
+  border-right: 1px solid rgba(64, 32, 12, 0.9);
+  opacity: 0;
+  left: -46px;
+  transition:
+    left 0.78s cubic-bezier(0.16, 1, 0.28, 1),
+    opacity 0.28s ease;
+}
+
+/* Carved Cinnabar Lacquer & Imperial Jade End-Caps (Đầu trục gỗ sơn son khảm ngọc) */
+.ta-scroll-moving-rod::before,
+.ta-scroll-moving-rod::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 18px;
+  background: linear-gradient(
+    90deg,
+    #260c0a 0%,
+    #7e1d1b 20%,
+    #d7a146 42%,
+    #4c7b62 56%,
+    #992425 78%,
+    #260c0a 100%
+  );
+  border: 1px solid rgba(255, 224, 152, 0.6);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(12, 6, 3, 0.55);
+}
+
+.ta-scroll-moving-rod::before {
+  top: 0;
+}
+
+.ta-scroll-moving-rod::after {
+  bottom: 0;
+}
+
+.ta-scroll-moving-rod.is-rolling-in {
+  opacity: 1;
+  left: calc(100% - 46px);
+  transition:
+    left 0.62s cubic-bezier(0.45, 0.05, 0.35, 1),
+    opacity 0.18s ease;
+}
+
+.ta-scroll-moving-rod.is-coiled {
+  opacity: 1;
+  left: calc(100% - 46px);
+  animation: taRollerCoiledSheen 0.2s ease-in-out;
+  transition: none;
+}
+
+.ta-scroll-moving-rod.is-unrolling-out {
+  opacity: 1;
+  left: -46px;
+  transition:
+    left 0.78s cubic-bezier(0.16, 1, 0.28, 1),
+    opacity 0.78s cubic-bezier(0.75, 0, 1, 1);
+}
+
+.ta-bamboo-right-spine {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(74, 42, 16, 0.82) 0%,
+      rgba(224, 182, 106, 0.96) 24%,
+      rgba(252, 236, 188, 0.98) 50%,
+      rgba(198, 146, 68, 0.95) 78%,
+      rgba(86, 48, 18, 0.92) 100%
+    );
+  box-shadow:
+    inset 2px 0 5px rgba(42, 24, 10, 0.48),
+    -3px 0 12px rgba(20, 11, 6, 0.38);
+}
+
+.ta-bamboo-curl-corner {
+  background: linear-gradient(
+    315deg,
+    #7f4e1c 0%,
+    #d6a756 34%,
+    #f9edd2 52%,
+    rgba(35, 21, 17, 0.88) 54%,
+    rgba(24, 14, 10, 0.92) 100%
+  );
+  box-shadow: -4px -4px 12px rgba(20, 12, 8, 0.42);
+}
+
+
