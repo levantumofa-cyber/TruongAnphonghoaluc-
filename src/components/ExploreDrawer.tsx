@@ -48,15 +48,19 @@ import {
 import { speakChinese } from '../utils/speech';
 import type { ScriptHskLevel } from '../data/scriptBibleTypes';
 
+const AudioDramaStudio = lazy(() => import('./AudioDramaStudio'));
 const CoreBundleExamHub = lazy(() => import('./CoreBundleExamHub'));
 const ScriptBibleSection = lazy(() => import('./ScriptBibleSection'));
 const SrsFlashcardTrainer = lazy(() => import('./SrsFlashcardTrainer'));
 const SupportingCastSection = lazy(() => import('./SupportingCastSection'));
+const VisionLensStudio = lazy(() => import('./VisionLensStudio'));
 
 export type ExploreTab =
   | 'heroines'
   | 'cast'
   | 'srs'
+  | 'audioDrama'
+  | 'visionLens'
   | 'scripts'
   | 'coreExams'
   | 'world'
@@ -284,6 +288,24 @@ export default function ExploreDrawer({
             : drawerArc === 'hsk2'
               ? completedHsk2EpisodeIds
               : completedEpisodeIds;
+  const activeContextEpisode =
+    displayedEpisodes.find((ep) => ep.id === activeEpisodeId) ?? displayedEpisodes[0];
+  const activeContextVocab = (activeContextEpisode?.vocabFocus || '')
+    .split(/[,，、]/)
+    .map((w) => w.trim())
+    .filter(Boolean);
+  const currentHskLevel: 1 | 2 | 3 | 4 | 5 | 6 =
+    activeArc === 'hsk6'
+      ? 6
+      : activeArc === 'hsk5'
+        ? 5
+        : activeArc === 'hsk4'
+          ? 4
+          : activeArc === 'hsk3'
+            ? 3
+            : activeArc === 'hsk2'
+              ? 2
+              : 1;
 
   const handleCheckQuestion = (questionId: string, correctIndex: number) => {
     const selected = selectedAnswers[questionId];
@@ -411,6 +433,8 @@ export default function ExploreDrawer({
                 { id: 'heroines', label: 'Hồng Nhan Các (5)' },
                 { id: 'cast', label: 'Tuyến Nhân Vật (12)' },
                 { id: 'srs', label: 'Thẻ Nhớ SRS (2.400)' },
+                { id: 'audioDrama', label: 'Kịch Truyền Thanh AI' },
+                { id: 'visionLens', label: 'Ống Kính Trường An' },
                 { id: 'scripts', label: 'Kịch Bản HSK 2–6 (60 Hồi)' },
                 { id: 'coreExams', label: '12 Đề Thi HSK 1–6' },
                 { id: 'world', label: 'Truyện Tranh, Cảnh & Vật Tín' },
@@ -1987,6 +2011,44 @@ export default function ExploreDrawer({
                 onEarnReputation={onEarnReputation}
                 onMasterPhrase={onMasterPhrase}
                 onOpenWriting={onOpenWriting}
+              />
+            </Suspense>
+          )}
+
+          {/* TAB AUDIO DRAMA: Multi-Speaker HSK Listening Studio */}
+          {tab === 'audioDrama' && (
+            <Suspense
+              fallback={
+                <div className="p-10 text-center text-sm font-semibold text-[#5C3D24]">
+                  Đang mở phòng thu Kịch Truyền Thanh AI Trường An...
+                </div>
+              }
+            >
+              <AudioDramaStudio
+                activeArc={activeArc}
+                activeHeroineId={activeHeroineId}
+                episodeTitle={activeContextEpisode?.title ?? 'Hồi 1: Trường An Phong Hoa Lục'}
+                episodeVocab={activeContextVocab}
+                speed={speed}
+                onEarnReputation={onEarnReputation}
+                onMasterPhrase={onMasterPhrase}
+              />
+            </Suspense>
+          )}
+
+          {/* TAB VISION LENS: Real-World Image to SRS Cards */}
+          {tab === 'visionLens' && (
+            <Suspense
+              fallback={
+                <div className="p-10 text-center text-sm font-semibold text-[#5C3D24]">
+                  Đang mở Ống Kính Trường An (Gemini Vision)...
+                </div>
+              }
+            >
+              <VisionLensStudio
+                defaultHskLevel={currentHskLevel}
+                speed={speed}
+                onEarnReputation={onEarnReputation}
               />
             </Suspense>
           )}

@@ -22,6 +22,11 @@ import {
 } from '../data/interactiveComicPages';
 import { ancientSfx, BAMBOO_SCROLL_TIMINGS } from '../utils/ancientSound';
 import { speakChinese } from '../utils/speech';
+import {
+  NuanceBridgeButton,
+  NuanceBridgeModal,
+  type NuanceBridgeTarget,
+} from './NuanceBridgePopover';
 
 interface InteractiveComicStoryBoardProps {
   speed: SpeechSpeed;
@@ -77,6 +82,7 @@ export const InteractiveComicStoryBoard: React.FC<InteractiveComicStoryBoardProp
   const [pageIdx, setPageIdx] = useState(0);
   const [panelIdx, setPanelIdx] = useState(0);
   const [difficulty, setDifficulty] = useState<ComicDifficultyLevel>('beginner');
+  const [nuanceTarget, setNuanceTarget] = useState<NuanceBridgeTarget | null>(null);
   const [showBubbles, setShowBubbles] = useState<boolean>(true);
   const [ambientOn, setAmbientOn] = useState(true);
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(() => ancientSfx.enabled);
@@ -610,6 +616,29 @@ export const InteractiveComicStoryBoard: React.FC<InteractiveComicStoryBoardProp
               <Volume2 className="w-3.5 h-3.5" />
               <span>Nghe lại thoại (zh-CN)</span>
             </button>
+            <NuanceBridgeButton
+              compact
+              onClick={() =>
+                setNuanceTarget({
+                  hanzi: activeDialogue.hanzi,
+                  pinyin: activeDialogue.pinyin,
+                  vi: activeDialogue.vi,
+                  hskLevel:
+                    episodeId > 60
+                      ? 6
+                      : episodeId > 48
+                        ? 5
+                        : episodeId > 36
+                          ? 4
+                          : episodeId > 24
+                            ? 3
+                            : episodeId > 12
+                              ? 2
+                              : 1,
+                  speaker: panel.speaker,
+                })
+              }
+            />
 
             <button
               type="button"
@@ -669,6 +698,11 @@ export const InteractiveComicStoryBoard: React.FC<InteractiveComicStoryBoardProp
           </div>
         </div>
       </div>
+      <NuanceBridgeModal
+        target={nuanceTarget}
+        speed={speed}
+        onClose={() => setNuanceTarget(null)}
+      />
     </section>
   );
 };

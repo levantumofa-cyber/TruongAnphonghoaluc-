@@ -775,6 +775,55 @@ function buildHsk5ComposedLayoutForScene(
   };
 }
 
+export const HSK5_CAST_POSTER_URL = '/assets/hsk5-hoi1/tao-hinh-nhan-vat.webp';
+
+export interface Hsk5BespokeSceneConfig {
+  image: string;
+  bubbleAnchors?: [
+    { left: number; top: number; maxWidth: number; tail: BubbleTailDirection },
+    { left: number; top: number; maxWidth: number; tail: BubbleTailDirection },
+    { left: number; top: number; maxWidth: number; tail: BubbleTailDirection },
+  ];
+}
+
+export const HSK5_BESPOKE_SCENES: Record<number, Record<number, Hsk5BespokeSceneConfig>> = {
+  1: {
+    1: {
+      image: '/assets/hsk5-hoi1/canh-1.webp',
+      bubbleAnchors: [
+        { left: 30, top: 53, maxWidth: 21, tail: 'left' },
+        { left: 55, top: 8, maxWidth: 35, tail: 'bottom-left' },
+        { left: 76, top: 80, maxWidth: 22, tail: 'top-left' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk5-hoi1/canh-2.webp',
+      bubbleAnchors: [
+        { left: 4, top: 47, maxWidth: 20, tail: 'right' },
+        { left: 47, top: 46, maxWidth: 22, tail: 'bottom-right' },
+        { left: 76, top: 46, maxWidth: 21, tail: 'bottom-left' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk5-hoi1/canh-3.webp',
+      bubbleAnchors: [
+        { left: 6, top: 7, maxWidth: 22, tail: 'right' },
+        { left: 52, top: 7, maxWidth: 21, tail: 'right' },
+        { left: 76, top: 53, maxWidth: 21, tail: 'bottom-left' },
+      ],
+    },
+    4: { image: '/assets/hsk5-hoi1/canh-4.webp' },
+    5: { image: '/assets/hsk5-hoi1/canh-5.webp' },
+    6: { image: '/assets/hsk5-hoi1/canh-6.webp' },
+  },
+  2: {
+    1: { image: '/assets/hsk5-hoi2/canh-1.webp' },
+    2: { image: '/assets/hsk5-hoi2/canh-2.webp' },
+    3: { image: '/assets/hsk5-hoi2/canh-3.webp' },
+    4: { image: '/assets/hsk5-hoi2/canh-4.webp' },
+  },
+};
+
 function buildHsk5ExtendedLesson(hoi: number): Hoi1ExtendedData {
   const bible = HSK5_SCRIPT_BIBLE[hoi - 1];
   const meta = HSK5_HOI_META[hoi];
@@ -789,7 +838,8 @@ function buildHsk5ExtendedLesson(hoi: number): Hoi1ExtendedData {
   const [bgPrimary, bgSecondary] = HSK5_SCENE_BACKDROPS[hoi] ?? HSK5_SCENE_BACKDROPS[1];
 
   const storyPages: Hoi1StoryPage[] = bible.scenes.map((scene, idx) => {
-    const anchors = PANEL_ANCHOR_SETS[(hoi + idx) % PANEL_ANCHOR_SETS.length];
+    const bespoke = HSK5_BESPOKE_SCENES[hoi]?.[scene.sceneNumber];
+    const anchors = bespoke?.bubbleAnchors ?? PANEL_ANCHOR_SETS[(hoi + idx) % PANEL_ANCHOR_SETS.length];
     const leadSpeaker = scene.dialogue.speaker;
     const replySpeaker = pickSupportingSpeaker(scene.cast, leadSpeaker, 0);
     const thirdSpeaker = pickSupportingSpeaker(scene.cast, leadSpeaker, 1);
@@ -842,18 +892,20 @@ function buildHsk5ExtendedLesson(hoi: number): Hoi1ExtendedData {
       page: scene.sceneNumber,
       sceneKey: `hsk5-h${hoi}-canh-${scene.sceneNumber}`,
       title: `Cảnh ${scene.sceneNumber} · ${scene.title}`,
-      image: scene.sceneNumber % 2 === 1 ? bgPrimary : bgSecondary,
+      image: bespoke ? bespoke.image : scene.sceneNumber % 2 === 1 ? bgPrimary : bgSecondary,
       frameStyle: scene.artDirection,
       narration: `${scene.beat}${scene.sceneNumber === 6 ? ` ${bible.cliffhanger}` : ''}`,
       vocabFocus: sceneVocabFocus.length > 0 ? sceneVocabFocus : bible.keyVocab.slice(0, 4),
       artPrompt: scene.artDirection,
-      composedLayout: buildHsk5ComposedLayoutForScene(
-        hoi,
-        scene.sceneNumber,
-        scene.cast,
-        leadSpeaker,
-        scene.title
-      ),
+      composedLayout: bespoke
+        ? undefined
+        : buildHsk5ComposedLayoutForScene(
+            hoi,
+            scene.sceneNumber,
+            scene.cast,
+            leadSpeaker,
+            scene.title
+          ),
       panels,
     };
   });

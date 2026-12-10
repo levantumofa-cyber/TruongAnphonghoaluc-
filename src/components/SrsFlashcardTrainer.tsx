@@ -25,6 +25,7 @@ import {
 } from '../data/hskMasterDeck';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { saveCloudSrsCard } from '../utils/cloudSync';
+import { CUSTOM_SRS_UPDATED_EVENT, loadCustomSrsCards } from '../utils/customSrsStorage';
 import { speakChinese } from '../utils/speech';
 import {
   AiMicButton,
@@ -145,25 +146,54 @@ export default function SrsFlashcardTrainer({
     return () => window.removeEventListener('truong-an-srs-synced', onCloudSynced);
   }, []);
 
-  const filteredCards = useMemo(
-    () =>
-      getMaster2400DeckByFilter({
-        hskLevel: levelFilter,
-        hoiNumber: hoiFilter,
-        query: searchQuery,
-      }),
-    [levelFilter, hoiFilter, searchQuery]
-  );
+  const [customCards, setCustomCards] = useState<SrsVocabCard[]>(() => loadCustomSrsCards());
 
-  const globalStats = useMemo(
-    () =>
-      getSrsStats(
-        HSK_MASTER_2400_DECK.map((c) => c.id),
-        srsState,
-        nowTick
-      ),
-    [srsState, nowTick]
-  );
+  useEffect(() => {
+    const syncCustomCards = () => setCustomCards(loadCustomSrsCards());
+    window.addEventListener(CUSTOM_SRS_UPDATED_EVENT, syncCustomCards);
+    window.addEventListener('storage', syncCustomCards);
+    return () => {
+      window.removeEventListener(CUSTOM_SRS_UPDATED_EVENT, syncCustomCards);
+      window.removeEventListener('storage', syncCustomCards);
+    };
+  }, []);
+
+  const filteredCards = useMemo(() => {
+    const baseDeck = getMaster2400DeckByFilter({
+      hskLevel: levelFilter,
+      hoiNumber: hoiFilter,
+      query: searchQuery,
+    });
+    if (customCards.length === 0) return baseDeck;
+
+    const q = searchQuery.trim().toLowerCase();
+    const matchingCustom = customCards.filter((card) => {
+      if (levelFilter !== 'all' && card.hskLevel !== levelFilter) return false;
+      if (hoiFilter !== 'all' && card.hoiNumber !== hoiFilter) return false;
+      if (!q) return true;
+      return (
+        card.hanzi.toLowerCase().includes(q) ||
+        card.pinyin.toLowerCase().includes(q) ||
+        card.meaning.toLowerCase().includes(q) ||
+        card.topic.toLowerCase().includes(q) ||
+        card.tip.toLowerCase().includes(q)
+      );
+    });
+    if (matchingCustom.length === 0) return baseDeck;
+
+    const customIds = new Set(matchingCustom.map((c) => c.id));
+    return [...matchingCustom, ...baseDeck.filter((c) => !customIds.has(c.id))];
+  }, [customCards, levelFilter, hoiFilter, searchQuery]);
+
+  const globalStats = useMemo(() => {
+    const baseIds = HSK_MASTER_2400_DECK.map((c) => c.id);
+    const baseIdSet = new Set(baseIds);
+    const allIds = [
+      ...customCards.map((c) => c.id).filter((id) => !baseIdSet.has(id)),
+      ...baseIds,
+    ];
+    return getSrsStats(allIds, srsState, nowTick);
+  }, [customCards, srsState, nowTick]);
 
   const filteredStats = useMemo(
     () =>
@@ -577,6 +607,11 @@ export default function SrsFlashcardTrainer({
                 <span className="px-2 py-0.5 rounded bg-[#3B2416] text-[#FAF3E3] font-bold">
                   HSK {currentCard.hskLevel}
                 </span>
+                {currentCard.id.startsWith('vision-') && (
+                  <span className="px-2 py-0.5 rounded bg-[#C88A2E]/20 border border-[#C88A2E]/50 text-[#7E4D08] font-bold">
+                    Vật tín ảnh thực tế
+                  </span>
+                )}
                 <span className="font-semibold text-[#5C3D24]">
                   Hồi {currentCard.hoiNumber} · {currentCard.topic}
                 </span>

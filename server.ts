@@ -20,6 +20,20 @@ import {
   validateTutorPayload,
 } from './server/geminiLearningAi.ts';
 import { synthesizeChineseSpeech, validateTtsPayload } from './server/geminiTts.ts';
+import {
+  analyzeNuanceBridge,
+  analyzeVisionLens,
+  createLiveRoleplayToken,
+  generateAudioDrama,
+  generateDailyStudyPlan,
+  generateMistakeQuest,
+  validateAudioDramaPayload,
+  validateDailyPlanPayload,
+  validateLiveTokenPayload,
+  validateMistakeQuestPayload,
+  validateNuanceBridgePayload,
+  validateVisionLensPayload,
+} from './server/geminiAdvancedAi.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -99,6 +113,34 @@ async function startServer() {
   const textJsonParser = express.json({ limit: '64kb' });
   const imageJsonParser = express.json({ limit: '2mb' });
   const audioJsonParser = express.json({ limit: '5mb' });
+  const visionJsonParser = express.json({ limit: '5mb' });
+
+  function registerAiPostRoute<T>(
+    routePath: string,
+    parser: express.RequestHandler,
+    rateMessage: string,
+    validator: (raw: unknown) => { ok: true; data: T } | { ok: false; error: string },
+    handler: (payload: T) => Promise<unknown>
+  ) {
+    app.post(routePath, parser, async (req, res) => {
+      const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+      if (isRateLimited(clientIp)) {
+        res.status(429).json({ error: rateMessage });
+        return;
+      }
+      const validation = validator(req.body);
+      if (!validation.ok) {
+        res.status(400).json({ error: validation.error });
+        return;
+      }
+      try {
+        const result = await handler(validation.data);
+        res.json(result);
+      } catch (err: unknown) {
+        sendGeminiError(res, routePath.replace(/^\//, ''), err);
+      }
+    });
+  }
 
   // Health endpoint
   app.get('/api/health', (_req, res) => {
@@ -277,6 +319,54 @@ async function startServer() {
       sendGeminiError(res, 'api/ai/tts', err);
     }
   });
+
+  registerAiPostRoute(
+    '/api/ai/live-token',
+    textJsonParser,
+    'Bạn đang mở phòng Đàm Đạo Live quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateLiveTokenPayload,
+    createLiveRoleplayToken
+  );
+
+  registerAiPostRoute(
+    '/api/ai/mistake-quest',
+    textJsonParser,
+    'Bạn đang tạo Ngoại Truyện Phá Án quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateMistakeQuestPayload,
+    generateMistakeQuest
+  );
+
+  registerAiPostRoute(
+    '/api/ai/daily-plan',
+    textJsonParser,
+    'Bạn đang gọi Cố Vấn Bếp Trà quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateDailyPlanPayload,
+    generateDailyStudyPlan
+  );
+
+  registerAiPostRoute(
+    '/api/ai/audio-drama',
+    textJsonParser,
+    'Bạn đang tạo Kịch Truyền Thanh quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateAudioDramaPayload,
+    generateAudioDrama
+  );
+
+  registerAiPostRoute(
+    '/api/ai/nuance-bridge',
+    textJsonParser,
+    'Bạn đang phân tích Cổ phong – Hiện đại quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateNuanceBridgePayload,
+    analyzeNuanceBridge
+  );
+
+  registerAiPostRoute(
+    '/api/ai/vision-lens',
+    visionJsonParser,
+    'Bạn đang gửi ảnh lên Ống Kính Trường An quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateVisionLensPayload,
+    analyzeVisionLens
+  );
 
   if (!IS_PRODUCTION) {
     const { createServer: createViteServer } = await import('vite');

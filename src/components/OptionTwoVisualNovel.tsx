@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -7,6 +7,7 @@ import {
   Lightbulb,
   Pause,
   PenTool,
+  PhoneCall,
   Play,
   Settings,
   Sparkles,
@@ -32,6 +33,8 @@ import { getBondStage, getNextVNIndex } from '../utils/learningEngine';
 import { speakChinese } from '../utils/speech';
 import type { MistakeRecord } from '../utils/studioEngine';
 import AiRoleplayStage from './AiRoleplayStage';
+
+const LiveVoiceRoleplayStage = lazy(() => import('./LiveVoiceRoleplayStage'));
 
 interface HistoryEntry {
   speaker: string;
@@ -109,7 +112,7 @@ export default function OptionTwoVisualNovel({
   onOpenExplore,
   onBackToMain,
 }: OptionTwoVisualNovelProps) {
-  const [dialogueMode, setDialogueMode] = useState<'ai' | 'scripted'>('ai');
+  const [dialogueMode, setDialogueMode] = useState<'ai' | 'live' | 'scripted'>('ai');
   const [stepIndex, setStepIndex] = useState<number>(0);
 
   const displayedHeroineId: HeroineId =
@@ -501,6 +504,21 @@ export default function OptionTwoVisualNovel({
               <button
                 type="button"
                 role="tab"
+                aria-selected={dialogueMode === 'live'}
+                data-testid="vn-mode-live"
+                onClick={() => setDialogueMode('live')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  dialogueMode === 'live'
+                    ? 'bg-[#28664B] text-[#FFFDF8] shadow-sm'
+                    : 'text-[#6B4C35] hover:text-[#3B2416]'
+                }`}
+              >
+                <PhoneCall className="w-3.5 h-3.5" />
+                <span>Đàm Đạo Live</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
                 aria-selected={dialogueMode === 'scripted'}
                 data-testid="vn-mode-scripted"
                 onClick={() => setDialogueMode('scripted')}
@@ -637,24 +655,47 @@ export default function OptionTwoVisualNovel({
           </div>
         </div>
 
-        {dialogueMode === 'ai' ? (
+        {dialogueMode === 'ai' || dialogueMode === 'live' ? (
           <div className="relative">
-            <AiRoleplayStage
-              activeArc={activeArc}
-              episode={episode}
-              activeHeroine={activeHeroine}
-              activeScene={activeVnScene}
-              backdropUrl={activeBackdropUrl}
-              portraitUrl={stageImageUrl}
-              activeBond={activeBond}
-              speed={speed}
-              showPinyin={showPinyin}
-              showVietnamese={showVietnamese}
-              onEarnReputation={onEarnReputation}
-              onEarnBond={onEarnBond}
-              onMasterPhrase={onMasterPhrase}
-              onOpenWritingByHanzi={onOpenWritingByHanzi}
-            />
+            {dialogueMode === 'live' ? (
+              <Suspense
+                fallback={
+                  <div className="p-10 text-center text-sm font-semibold text-[#5C3D24]">
+                    Đang chuẩn bị phòng Đàm Đạo Live Gemini 4...
+                  </div>
+                }
+              >
+                <LiveVoiceRoleplayStage
+                  activeArc={activeArc}
+                  episode={episode}
+                  activeHeroine={activeHeroine}
+                  activeScene={activeVnScene}
+                  backdropUrl={activeBackdropUrl}
+                  portraitUrl={stageImageUrl}
+                  activeBond={activeBond}
+                  onEarnReputation={onEarnReputation}
+                  onEarnBond={onEarnBond}
+                  onMasterPhrase={onMasterPhrase}
+                />
+              </Suspense>
+            ) : (
+              <AiRoleplayStage
+                activeArc={activeArc}
+                episode={episode}
+                activeHeroine={activeHeroine}
+                activeScene={activeVnScene}
+                backdropUrl={activeBackdropUrl}
+                portraitUrl={stageImageUrl}
+                activeBond={activeBond}
+                speed={speed}
+                showPinyin={showPinyin}
+                showVietnamese={showVietnamese}
+                onEarnReputation={onEarnReputation}
+                onEarnBond={onEarnBond}
+                onMasterPhrase={onMasterPhrase}
+                onOpenWritingByHanzi={onOpenWritingByHanzi}
+              />
+            )}
             {activeOverlay === 'settings' && (
               <div
                 role="dialog"

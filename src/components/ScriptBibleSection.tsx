@@ -30,6 +30,7 @@ import {
   getHsk5ArtPrompt,
   formatHsk5ArtPromptsMarkdown,
 } from '../data/hsk5ArtPrompts';
+import { HSK5_CAST_POSTER_URL } from '../data/hsk5EpisodesData';
 import {
   getHsk6ArtPrompt,
   formatHsk6ArtPromptsMarkdown,
@@ -211,10 +212,11 @@ export default function ScriptBibleSection({
       );
     }
     if (ep.artStatus === 'drawn_partial') {
+      const ratioMatch = ep.artStatusNote.match(/\b\d+\/6\b/);
       return (
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#C88A2E]/20 text-[#7A4E0F] text-[10px] font-bold">
           <Clapperboard className="w-3 h-3" />
-          Đã vẽ 4/6
+          {ratioMatch ? `Đã vẽ ${ratioMatch[0]}` : 'Đang vẽ dở'}
         </span>
       );
     }
@@ -416,6 +418,31 @@ export default function ScriptBibleSection({
             <p className="text-[#3B2416] mt-0.5">{meta.keyRelicArc}</p>
           </div>
         </div>
+
+        {level === 5 && (
+          <div
+            data-testid="hsk5-cast-poster-card"
+            className="mt-2 rounded-xl overflow-hidden border border-[#C88A2E]/65 bg-[#FAF3E3] p-2.5 sm:p-3 space-y-2"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[#581C4C]">
+                Tạo Hình Dàn Nhân Vật Chính · Thiên 5: Cửu Ngũ Chí Tôn (HSK 5)
+              </span>
+              <span className="text-[11px] font-semibold text-[#8A5A20]">
+                Hồi 1–12 Visual Lock
+              </span>
+            </div>
+            <div className="rounded-lg overflow-hidden bg-[#1D120C] border border-[#3B2416]/20">
+              <img
+                src={HSK5_CAST_POSTER_URL}
+                alt="Tạo Hình Dàn Nhân Vật Chính · Thiên 5: Cửu Ngũ Chí Tôn (HSK 5)"
+                loading="lazy"
+                decoding="async"
+                className="w-full max-h-[320px] object-contain mx-auto"
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Filter & Search Bar */}

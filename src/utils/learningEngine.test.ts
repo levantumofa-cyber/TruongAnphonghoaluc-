@@ -1424,7 +1424,7 @@ test('HSK 3 interactive episodes (IDs 25-36) have 6 scenes, valid composed panel
           assert.equal(fs.existsSync(diskPath), true, `Missing local asset on disk: ${diskPath}`);
         });
       } else {
-        assert.ok(sc.image.startsWith('/assets/aistudio/'), `Bespoke scene ${sc.sceneKey} must use /assets/aistudio/ image`);
+        assert.ok(sc.image.startsWith('/assets/'), `Bespoke scene ${sc.sceneKey} must use local /assets/ image`);
         const diskPath = path.join(process.cwd(), 'public', sc.image.replace(/^\//, ''));
         assert.equal(fs.existsSync(diskPath), true, `Missing bespoke asset on disk: ${diskPath}`);
       }
@@ -1589,7 +1589,7 @@ test('HSK 4 interactive episodes (IDs 37-48) have 6 scenes, valid composed panel
           assert.equal(fs.existsSync(diskPath), true, `Missing local asset on disk: ${diskPath}`);
         });
       } else {
-        assert.ok(sc.image.startsWith('/assets/aistudio/'), `Bespoke scene ${sc.sceneKey} must use /assets/aistudio/ image`);
+        assert.ok(sc.image.startsWith('/assets/'), `Bespoke scene ${sc.sceneKey} must use local /assets/ image`);
         const diskPath = path.join(process.cwd(), 'public', sc.image.replace(/^\//, ''));
         assert.equal(fs.existsSync(diskPath), true, `Missing bespoke asset on disk: ${diskPath}`);
       }
@@ -1602,7 +1602,19 @@ test('HSK 4 interactive episodes (IDs 37-48) have 6 scenes, valid composed panel
       });
     });
 
-    if (ep.id === 37 || ep.id === 39 || ep.id === 40 || ep.id === 41 || ep.id === 42 || ep.id === 43 || ep.id === 44) {
+    if (
+      ep.id === 37 ||
+      ep.id === 39 ||
+      ep.id === 40 ||
+      ep.id === 41 ||
+      ep.id === 42 ||
+      ep.id === 43 ||
+      ep.id === 44 ||
+      ep.id === 45 ||
+      ep.id === 46 ||
+      ep.id === 47 ||
+      ep.id === 48
+    ) {
       const hoiLabel = ep.id - 36;
       const uniqueBespoke = new Set(ext.storyPages.map((sc) => sc.image));
       assert.equal(uniqueBespoke.size, 6, `HSK 4 Hồi ${hoiLabel} must use 6 unique bespoke comic pages`);
@@ -1613,6 +1625,13 @@ test('HSK 4 interactive episodes (IDs 37-48) have 6 scenes, valid composed panel
           `HSK 4 Hồi ${hoiLabel} scene ${sc.sceneKey} should render bespoke full-page art`
         );
       });
+    }
+    if (ep.id === 38) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        5,
+        'HSK 4 Hồi 2 must use 5 bespoke comic pages (Cảnh 1–5)'
+      );
     }
   });
 
@@ -1953,6 +1972,10 @@ test('HSK 5 complete 600 words, 12 4-skill packs, 12 episodes (49..60), mileston
           const diskPath = path.join(process.cwd(), 'public', cell.imageUrl.replace(/^\//, ''));
           assert.equal(fs.existsSync(diskPath), true, `Missing local asset on disk: ${diskPath}`);
         });
+      } else {
+        assert.ok(sc.image.startsWith('/assets/'), `Bespoke scene ${sc.sceneKey} must use local /assets/ image`);
+        const diskPath = path.join(process.cwd(), 'public', sc.image.replace(/^\//, ''));
+        assert.equal(fs.existsSync(diskPath), true, `Missing bespoke asset on disk: ${diskPath}`);
       }
       sc.panels.forEach((p) => {
         assert.ok(p.hanzi.length > 0 && p.pinyin.length > 0 && p.vi.length > 0);
@@ -1961,6 +1984,21 @@ test('HSK 5 complete 600 words, 12 4-skill packs, 12 episodes (49..60), mileston
         assert.ok(p.bubbleAnchor.top >= 0 && p.bubbleAnchor.top <= 85);
       });
     });
+
+    if (ep.id === 49) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        6,
+        'HSK 5 Hồi 1 must have 6 bespoke pages'
+      );
+    }
+    if (ep.id === 50) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        4,
+        'HSK 5 Hồi 2 must have 4 bespoke pages (Cảnh 1–4)'
+      );
+    }
   });
   assert.equal(getHsk5ExtendedForEpisodeId(48), null);
   assert.equal(getHsk5ExtendedForEpisodeId(61), null);
@@ -2137,6 +2175,10 @@ test('HSK 6 complete 600 words, 12 4-skill packs, 12 episodes (61..72), mileston
           const diskPath = path.join(process.cwd(), 'public', cell.imageUrl.replace(/^\//, ''));
           assert.equal(fs.existsSync(diskPath), true, `Missing local asset on disk: ${diskPath}`);
         });
+      } else {
+        assert.ok(sc.image.startsWith('/assets/'), `Bespoke scene ${sc.sceneKey} must use local /assets/ image`);
+        const diskPath = path.join(process.cwd(), 'public', sc.image.replace(/^\//, ''));
+        assert.equal(fs.existsSync(diskPath), true, `Missing bespoke asset on disk: ${diskPath}`);
       }
       sc.panels.forEach((p) => {
         assert.ok(p.hanzi.length > 0 && p.pinyin.length > 0 && p.vi.length > 0);
@@ -2145,6 +2187,21 @@ test('HSK 6 complete 600 words, 12 4-skill packs, 12 episodes (61..72), mileston
         assert.ok(p.bubbleAnchor.top >= 0 && p.bubbleAnchor.top <= 85);
       });
     });
+
+    if (ep.id === 49) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        6,
+        'HSK 5 Hồi 1 must have 6 bespoke pages'
+      );
+    }
+    if (ep.id === 50) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        4,
+        'HSK 5 Hồi 2 must have 4 bespoke pages (Cảnh 1–4)'
+      );
+    }
   });
   assert.equal(getHsk6ExtendedForEpisodeId(60), null);
   assert.equal(getHsk6ExtendedForEpisodeId(73), null);
@@ -2327,6 +2384,87 @@ test('HSK_MASTER_2400_DECK covers 2,400 unique HSK 1-6 cards, cloud sync helpers
   for (const fname of manhuaFiles) {
     assert.equal(fs.existsSync(path.join(process.cwd(), 'public/assets/manhua', fname)), true);
   }
+});
+
+test('new AI feature validators (live-token, mistake-quest, daily-plan, audio-drama, nuance-bridge, vision-lens) and customSrsStorage work cleanly', async () => {
+  const {
+    validateLiveTokenPayload,
+    validateMistakeQuestPayload,
+    validateDailyPlanPayload,
+    validateAudioDramaPayload,
+    validateNuanceBridgePayload,
+    validateVisionLensPayload,
+  } = await import('../../server/geminiAdvancedAi');
+  const { loadCustomSrsCards, addCustomSrsCards } = await import('./customSrsStorage');
+
+  // 1. Live Token
+  assert.equal(validateLiveTokenPayload({}).ok, false);
+  assert.equal(validateLiveTokenPayload({ heroineId: 'unknown' }).ok, false);
+  const liveOk = validateLiveTokenPayload({ heroineId: 'pei_zhaoli', hskLevel: 4, episodeTitle: 'Hồi 1' });
+  assert.equal(liveOk.ok, true);
+  if (liveOk.ok) assert.equal(liveOk.data.hskLevel, 4);
+
+  // 2. Mistake Quest
+  assert.equal(validateMistakeQuestPayload({}).ok, false);
+  const mqOk = validateMistakeQuestPayload({
+    hskLevel: 5,
+    mistakes: [{ prompt: 'Chọn câu đúng', wrongOption: '虽然…就', correctOption: '之所以…是因为' }],
+  });
+  assert.equal(mqOk.ok, true);
+
+  // 3. Daily Plan
+  assert.equal(validateDailyPlanPayload({}).ok, false);
+  const dpOk = validateDailyPlanPayload({
+    activeArc: 'hsk5',
+    activeEpisodeTitle: 'Hồi 1',
+    dueSrsCount: 12,
+    remainingMinutes: 20,
+  });
+  assert.equal(dpOk.ok, true);
+
+  // 4. Audio Drama
+  assert.equal(validateAudioDramaPayload({}).ok, false);
+  const adOk = validateAudioDramaPayload({
+    heroineId: 'su_mingyue',
+    hskLevel: 2,
+    topicTitle: 'Thương hội Tây Thị',
+  });
+  assert.equal(adOk.ok, true);
+
+  // 5. Nuance Bridge
+  assert.equal(validateNuanceBridgePayload({ hanzi: '' }).ok, false);
+  const nbOk = validateNuanceBridgePayload({ hanzi: '臣妾谨遵圣谕。', hskLevel: 5 });
+  assert.equal(nbOk.ok, true);
+
+  // 6. Vision Lens
+  assert.equal(validateVisionLensPayload({ mimeType: 'image/gif', imageBase64: 'abc' }).ok, false);
+  const vlOk = validateVisionLensPayload({
+    mimeType: 'image/jpeg',
+    imageBase64: 'data:image/jpeg;base64,' + 'A'.repeat(64),
+    hskLevel: 3,
+  });
+  assert.equal(vlOk.ok, true);
+  if (vlOk.ok) {
+    assert.equal(vlOk.data.imageBase64.startsWith('data:'), false);
+  }
+
+  // 7. customSrsStorage SSR-safe fallback
+  assert.deepEqual(loadCustomSrsCards(), []);
+  const addRes = addCustomSrsCards([
+    {
+      id: 'vision-test-1',
+      hanzi: '茶壶',
+      pinyin: 'cháhú',
+      meaning: 'Ấm trà',
+      tip: 'Đồ pha trà',
+      topic: 'Quán trà',
+      tier: 'story',
+      hskLevel: 2,
+      hoiNumber: 1,
+      arcName: 'Vật Tín Ảnh Thực Tế',
+    },
+  ]);
+  assert.equal(addRes.addedCount, 1);
 });
 
 

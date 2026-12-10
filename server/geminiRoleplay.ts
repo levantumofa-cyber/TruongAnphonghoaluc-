@@ -43,7 +43,7 @@ export interface RoleplayResponsePayload {
   suggestedReplies: RoleplaySuggestedReply[];
 }
 
-const HEROINE_PERSONAS: Record<
+export const HEROINE_PERSONAS: Record<
   AllowedHeroineId,
   {
     name: string;

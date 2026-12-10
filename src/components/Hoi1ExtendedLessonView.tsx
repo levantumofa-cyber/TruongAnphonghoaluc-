@@ -34,6 +34,11 @@ import {
 } from './AiPronunciationCoach';
 import AiTutorModal, { type AiTutorContext } from './AiTutorModal';
 import Hsk1FourSkillsPanel from './Hsk1FourSkillsPanel';
+import {
+  NuanceBridgeButton,
+  NuanceBridgeModal,
+  type NuanceBridgeTarget,
+} from './NuanceBridgePopover';
 import ParchmentComicComposer from './ParchmentComicComposer';
 
 interface Hoi1ExtendedLessonViewProps {
@@ -239,6 +244,7 @@ export default function Hoi1ExtendedLessonView({
   const [challengeHintLevel, setChallengeHintLevel] = useState<0 | 1 | 2>(0);
   const [challengePassedLocal, setChallengePassedLocal] = useState<boolean>(false);
   const [tutorContext, setTutorContext] = useState<AiTutorContext | null>(null);
+  const [nuanceTarget, setNuanceTarget] = useState<NuanceBridgeTarget | null>(null);
 
   const pronunciation = useAiPronunciation((target) => {
     onMasterPhrase(`${target.hanzi} (${target.pinyin}) — ${target.vi}`);
@@ -955,6 +961,18 @@ export default function Hoi1ExtendedLessonView({
                             vi: panel.vi,
                             toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
                             hskLevel,
+                          })
+                        }
+                      />
+                      <NuanceBridgeButton
+                        compact
+                        onClick={() =>
+                          setNuanceTarget({
+                            hanzi: panel.hanzi,
+                            pinyin: panel.pinyin,
+                            vi: panel.vi,
+                            hskLevel,
+                            speaker: panel.speaker,
                           })
                         }
                       />
@@ -1675,6 +1693,11 @@ export default function Hoi1ExtendedLessonView({
         context={tutorContext}
         speed={speed}
         onClose={() => setTutorContext(null)}
+      />
+      <NuanceBridgeModal
+        target={nuanceTarget}
+        speed={speed}
+        onClose={() => setNuanceTarget(null)}
       />
     </div>
   );

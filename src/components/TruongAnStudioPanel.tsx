@@ -38,6 +38,7 @@ import {
   type MistakeRecord,
   type SentenceTile,
 } from '../utils/studioEngine';
+import MistakeQuestPanel from './MistakeQuestPanel';
 
 interface TruongAnStudioPanelProps {
   episode: Hsk1Episode;
@@ -45,6 +46,7 @@ interface TruongAnStudioPanelProps {
   mistakes: MistakeRecord[];
   onMarkMistakeReviewed: (id: string) => void;
   onMasterPhrase: (phraseLabel: string) => void;
+  onEarnReputation?: (delta: number) => void;
 }
 
 function getCharacterAvatarUrl(name: string): string {
@@ -80,7 +82,28 @@ export default function TruongAnStudioPanel({
   mistakes,
   onMarkMistakeReviewed,
   onMasterPhrase,
+  onEarnReputation,
 }: TruongAnStudioPanelProps) {
+  const hskLevel: 1 | 2 | 3 | 4 | 5 | 6 =
+    episode.id > 60
+      ? 6
+      : episode.id > 48
+        ? 5
+        : episode.id > 36
+          ? 4
+          : episode.id > 24
+            ? 3
+            : episode.id > 12
+              ? 2
+              : 1;
+  const episodeVocab = useMemo(
+    () =>
+      (episode.vocabFocus || '')
+        .split(/[,，、]/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+    [episode.vocabFocus]
+  );
   const challenge = useMemo(() => getEpisodeChallenge(episode.id), [episode.id]);
   const sceneAsset = useMemo(() => getSceneForEpisode(episode.id), [episode.id]);
   const relicAsset = useMemo(() => getRelicForEpisode(episode.id), [episode.id]);
@@ -847,6 +870,16 @@ export default function TruongAnStudioPanel({
           </div>
         </article>
       </div>
+
+      <MistakeQuestPanel
+        hskLevel={hskLevel}
+        episodeTitle={episode.title}
+        episodeVocab={episodeVocab}
+        speed={speed}
+        mistakes={mistakes}
+        onMarkMistakeReviewed={onMarkMistakeReviewed}
+        onEarnReputation={onEarnReputation}
+      />
     </section>
   );
 }

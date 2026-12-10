@@ -797,7 +797,7 @@ function buildComposedLayoutForScene(
 
 export interface Hsk4BespokeSceneConfig {
   image: string;
-  panels: Array<{
+  panels?: Array<{
     speaker: string;
     pose: string;
     hanzi: string;
@@ -2043,6 +2043,45 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
       ],
     },
   },
+  2: {
+    1: { image: '/assets/hsk4-hoi2/canh-1.webp' },
+    2: { image: '/assets/hsk4-hoi2/canh-2.webp' },
+    3: { image: '/assets/hsk4-hoi2/canh-3.webp' },
+    4: { image: '/assets/hsk4-hoi2/canh-4.webp' },
+    5: { image: '/assets/hsk4-hoi2/canh-5.webp' },
+  },
+  9: {
+    1: { image: '/assets/hsk4-hoi9/canh-1.webp' },
+    2: { image: '/assets/hsk4-hoi9/canh-2.webp' },
+    3: { image: '/assets/hsk4-hoi9/canh-3.webp' },
+    4: { image: '/assets/hsk4-hoi9/canh-4.webp' },
+    5: { image: '/assets/hsk4-hoi9/canh-5.webp' },
+    6: { image: '/assets/hsk4-hoi9/canh-6.webp' },
+  },
+  10: {
+    1: { image: '/assets/hsk4-hoi10/canh-1.webp' },
+    2: { image: '/assets/hsk4-hoi10/canh-2.webp' },
+    3: { image: '/assets/hsk4-hoi10/canh-3.webp' },
+    4: { image: '/assets/hsk4-hoi10/canh-4.webp' },
+    5: { image: '/assets/hsk4-hoi10/canh-5.webp' },
+    6: { image: '/assets/hsk4-hoi10/canh-6.webp' },
+  },
+  11: {
+    1: { image: '/assets/hsk4-hoi11/canh-1.webp' },
+    2: { image: '/assets/hsk4-hoi11/canh-2.webp' },
+    3: { image: '/assets/hsk4-hoi11/canh-3.webp' },
+    4: { image: '/assets/hsk4-hoi11/canh-4.webp' },
+    5: { image: '/assets/hsk4-hoi11/canh-5.webp' },
+    6: { image: '/assets/hsk4-hoi11/canh-6.webp' },
+  },
+  12: {
+    1: { image: '/assets/hsk4-hoi12/canh-1.webp' },
+    2: { image: '/assets/hsk4-hoi12/canh-2.webp' },
+    3: { image: '/assets/hsk4-hoi12/canh-3.webp' },
+    4: { image: '/assets/hsk4-hoi12/canh-4.webp' },
+    5: { image: '/assets/hsk4-hoi12/canh-5.webp' },
+    6: { image: '/assets/hsk4-hoi12/canh-6.webp' },
+  },
 };
 
 function buildHsk4ExtendedLesson(hoi: number): Hoi1ExtendedData {
@@ -2075,8 +2114,9 @@ function buildHsk4ExtendedLesson(hoi: number): Hoi1ExtendedData {
             pose: 'Chốt nhịp trọng điểm ngữ pháp HSK 4',
           };
 
-    const panels: Hoi1StoryPanel[] = bespoke
-      ? bespoke.panels.map((p, pIdx) => ({
+    const panels: Hoi1StoryPanel[] =
+      bespoke?.panels && bespoke.panels.length > 0
+        ? bespoke.panels.map((p, pIdx) => ({
           panelId: `hsk4-${hoi}-${scene.sceneNumber}-${pIdx + 1}`,
           speaker: p.speaker,
           pose: p.pose,

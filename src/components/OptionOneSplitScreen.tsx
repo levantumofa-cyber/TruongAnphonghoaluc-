@@ -106,6 +106,7 @@ interface OptionOneSplitScreenProps {
   onOpenSrs?: () => void;
   onSwitchToVN: () => void;
   onMasterPhrase: (phraseLabel: string) => void;
+  onEarnReputation?: (delta: number) => void;
 }
 
 export default function OptionOneSplitScreen({
@@ -138,6 +139,7 @@ export default function OptionOneSplitScreen({
   onOpenSrs,
   onSwitchToVN,
   onMasterPhrase,
+  onEarnReputation,
 }: OptionOneSplitScreenProps) {
   const [learningStep, setLearningStep] = useState<'lesson' | 'comic' | 'practice'>('lesson');
   const [comicSubTab, setComicSubTab] = useState<'storyboard5' | 'bambooScroll'>('storyboard5');
@@ -1589,6 +1591,7 @@ export default function OptionOneSplitScreen({
             mistakes={mistakes}
             onMarkMistakeReviewed={onMarkMistakeReviewed}
             onMasterPhrase={onMasterPhrase}
+            onEarnReputation={onEarnReputation}
           />
 
           <div className="rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">

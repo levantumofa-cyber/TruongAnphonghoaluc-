@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { Cloud, CloudCheck, Coffee, Download, Eye, EyeOff, Loader2, LogOut, MessageCircle, Pause, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import type { ExploreTab } from './components/ExploreDrawer';
+import type { TeaPlanActionType } from './components/TeaStovePlannerModal';
 import ErrorBoundary from './components/ErrorBoundary';
 import OptionOneSplitScreen from './components/OptionOneSplitScreen';
 import TangBgmPlayer from './components/TangBgmPlayer';
 import { useFirebase } from './contexts/FirebaseContext';
 import { HSK1_EPISODES, HSK_ROADMAP_6_PARTS, type SpeechSpeed } from './data/changanData';
-import { PROTAGONIST, type HeroineId } from './data/heroinesData';
+import { PROTAGONIST, getHeroineById, type HeroineId } from './data/heroinesData';
 
 const ExploreDrawer = lazy(() => import('./components/ExploreDrawer'));
 const OptionTwoVisualNovel = lazy(() => import('./components/OptionTwoVisualNovel'));
+const TeaStovePlannerModal = lazy(() => import('./components/TeaStovePlannerModal'));
 const WritingModal = lazy(() => import('./components/WritingModal'));
 import { HSK2_EPISODES } from './data/hsk2Data';
 import { HSK3_EPISODES } from './data/hsk3EpisodesData';
@@ -124,6 +126,7 @@ export default function App() {
 
   // Modals
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
+  const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
   const [exploreOpen, setExploreOpen] = useState<boolean>(false);
   const [exploreTab, setExploreTab] = useState<ExploreTab>('heroines');
   const [exploreCoreHoi, setExploreCoreHoi] = useState<number>(1);
@@ -879,6 +882,16 @@ export default function App() {
                     ? 'Tạm dừng'
                     : 'Bắt đầu 20p'}
               </button>
+              <button
+                type="button"
+                data-testid="tea-planner-open-btn"
+                onClick={() => setTeaPlannerOpen(true)}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#992425] hover:bg-[#B22B2C] text-[#FFF8EB] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+                title="Mở Cố vấn Bếp Trà 20 Phút cá nhân hóa bằng AI"
+              >
+                <Sparkles className="w-3 h-3 text-[#FFD166]" />
+                <span>Cố vấn AI</span>
+              </button>
             </div>
 
             {/* Focus Mode (Hide/Show Right Sidebar) */}
@@ -973,6 +986,7 @@ export default function App() {
               onOpenSrs={() => handleOpenExplore('srs')}
               onSwitchToVN={() => setMode('dialogue1v1')}
               onMasterPhrase={handleMasterPhrase}
+              onEarnReputation={handleEarnReputation}
             />
           ) : (
             <Suspense
@@ -1142,6 +1156,63 @@ export default function App() {
               onCompleteExam={handleCompleteExam}
               onResetProgress={handleResetProgress}
               onExportMarkdown={handleExportMarkdown}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {teaPlannerOpen && (
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <TeaStovePlannerModal
+              isOpen={teaPlannerOpen}
+              activeArc={activeArc}
+              activeEpisodeTitle={activeEpisode.title}
+              completedCount={
+                activeArc === 'hsk6'
+                  ? completedHsk6EpisodeIds.length
+                  : activeArc === 'hsk5'
+                    ? completedHsk5EpisodeIds.length
+                    : activeArc === 'hsk4'
+                      ? completedHsk4EpisodeIds.length
+                      : activeArc === 'hsk3'
+                        ? completedHsk3EpisodeIds.length
+                        : activeArc === 'hsk2'
+                          ? completedHsk2EpisodeIds.length
+                          : completedEpisodeIds.length
+              }
+              totalEpisodes={12}
+              mistakes={mistakes}
+              activeHeroineName={getHeroineById(activeHeroineId).name}
+              activeBond={heroineBonds[activeHeroineId] ?? getHeroineById(activeHeroineId).defaultBond}
+              teaSecondsRemaining={teaSeconds}
+              speed={speed}
+              onClose={() => setTeaPlannerOpen(false)}
+              onStartTeaTimer={() => {
+                if (teaSeconds === 0) {
+                  setTeaSeconds(DEFAULT_TEA_SECONDS);
+                }
+                setTeaRunning(true);
+              }}
+              onNavigateAction={(action: TeaPlanActionType) => {
+                setTeaPlannerOpen(false);
+                if (action === 'srs') {
+                  handleOpenExplore('srs');
+                } else if (action === 'audio_drama') {
+                  handleOpenExplore('audioDrama');
+                } else if (action === 'vision_lens') {
+                  handleOpenExplore('visionLens');
+                } else if (action === 'roleplay') {
+                  setMode('dialogue1v1');
+                } else if (action === 'mistakes') {
+                  setMode('main');
+                  window.setTimeout(() => {
+                    document.getElementById('taStudioExtension')?.scrollIntoView({ behavior: 'smooth' });
+                  }, 80);
+                } else {
+                  setMode('main');
+                }
+              }}
             />
           </Suspense>
         </ErrorBoundary>
