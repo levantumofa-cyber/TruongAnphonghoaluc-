@@ -821,6 +821,20 @@ export const HSK5_BESPOKE_SCENES: Record<number, Record<number, Hsk5BespokeScene
     2: { image: '/assets/hsk5-hoi2/canh-2.webp' },
     3: { image: '/assets/hsk5-hoi2/canh-3.webp' },
     4: { image: '/assets/hsk5-hoi2/canh-4.webp' },
+    5: { image: '/assets/hsk5-hoi2/canh-5.webp' },
+    6: { image: '/assets/hsk5-hoi2/canh-6.webp' },
+  },
+  3: {
+    1: { image: '/assets/hsk5-hoi3/canh-1.webp' },
+    2: { image: '/assets/hsk5-hoi3/canh-2.webp' },
+    3: { image: '/assets/hsk5-hoi3/canh-3.webp' },
+    4: { image: '/assets/hsk5-hoi3/canh-4.webp' },
+    5: { image: '/assets/hsk5-hoi3/canh-5.webp' },
+    6: { image: '/assets/hsk5-hoi3/canh-6.webp' },
+  },
+  4: {
+    1: { image: '/assets/hsk5-hoi4/canh-1.webp' },
+    2: { image: '/assets/hsk5-hoi4/canh-2.webp' },
   },
 };
 

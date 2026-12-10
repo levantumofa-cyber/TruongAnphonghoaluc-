@@ -1995,8 +1995,22 @@ test('HSK 5 complete 600 words, 12 4-skill packs, 12 episodes (49..60), mileston
     if (ep.id === 50) {
       assert.equal(
         ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        4,
-        'HSK 5 Hồi 2 must have 4 bespoke pages (Cảnh 1–4)'
+        6,
+        'HSK 5 Hồi 2 must have 6 bespoke pages'
+      );
+    }
+    if (ep.id === 51) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        6,
+        'HSK 5 Hồi 3 must have 6 bespoke pages'
+      );
+    }
+    if (ep.id === 52) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        2,
+        'HSK 5 Hồi 4 must have 2 bespoke pages (Cảnh 1–2)'
       );
     }
   });
