@@ -836,6 +836,22 @@ export const HSK5_BESPOKE_SCENES: Record<number, Record<number, Hsk5BespokeScene
     1: { image: '/assets/hsk5-hoi4/canh-1.webp' },
     2: { image: '/assets/hsk5-hoi4/canh-2.webp' },
   },
+  11: {
+    1: { image: '/assets/hsk5-hoi11/canh-1.webp' },
+    2: { image: '/assets/hsk5-hoi11/canh-2.webp' },
+    3: { image: '/assets/hsk5-hoi11/canh-3.webp' },
+    4: { image: '/assets/hsk5-hoi11/canh-4.webp' },
+    5: { image: '/assets/hsk5-hoi11/canh-5.webp' },
+    6: { image: '/assets/hsk5-hoi11/canh-6.webp' },
+  },
+  12: {
+    1: { image: '/assets/hsk5-hoi12/canh-1.webp' },
+    2: { image: '/assets/hsk5-hoi12/canh-2.webp' },
+    3: { image: '/assets/hsk5-hoi12/canh-3.webp' },
+    4: { image: '/assets/hsk5-hoi12/canh-4.webp' },
+    5: { image: '/assets/hsk5-hoi12/canh-5.webp' },
+    6: { image: '/assets/hsk5-hoi12/canh-6.webp' },
+  },
 };
 
 function buildHsk5ExtendedLesson(hoi: number): Hoi1ExtendedData {
