@@ -2244,18 +2244,25 @@ test('HSK 6 complete 600 words, 12 4-skill packs, 12 episodes (61..72), mileston
       });
     });
 
-    if (ep.id === 49) {
+    if (ep.id === 61) {
       assert.equal(
         ext.storyPages.filter((sc) => !sc.composedLayout).length,
         6,
-        'HSK 5 Hồi 1 must have 6 bespoke pages'
+        'HSK 6 Hồi 1 must have 6 bespoke pages'
       );
     }
-    if (ep.id === 50) {
+    if (ep.id === 62) {
       assert.equal(
         ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        4,
-        'HSK 5 Hồi 2 must have 4 bespoke pages (Cảnh 1–4)'
+        6,
+        'HSK 6 Hồi 2 must have 6 bespoke pages'
+      );
+    }
+    if (ep.id === 63) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        6,
+        'HSK 6 Hồi 3 must have 6 bespoke pages'
       );
     }
   });

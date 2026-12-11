@@ -805,6 +805,171 @@ function buildHsk6ComposedLayoutForScene(
   };
 }
 
+interface Hsk6BubbleAnchor {
+  left: number;
+  top: number;
+  maxWidth: number;
+  tail: BubbleTailDirection;
+}
+
+interface Hsk6BespokeSceneConfig {
+  image: string;
+  bubbleAnchors?: [Hsk6BubbleAnchor, Hsk6BubbleAnchor, Hsk6BubbleAnchor];
+}
+
+export const HSK6_BESPOKE_SCENES: Record<number, Record<number, Hsk6BespokeSceneConfig>> = {
+  1: {
+    1: {
+      image: '/assets/hsk6-hoi1/canh-1.webp',
+      bubbleAnchors: [
+        { left: 38, top: 14, maxWidth: 25, tail: 'bottom-right' },
+        { left: 66, top: 15, maxWidth: 26, tail: 'bottom-left' },
+        { left: 70, top: 77, maxWidth: 25, tail: 'top-left' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi1/canh-2.webp',
+      bubbleAnchors: [
+        { left: 37, top: 10, maxWidth: 26, tail: 'bottom-left' },
+        { left: 6, top: 20, maxWidth: 24, tail: 'bottom-left' },
+        { left: 70, top: 20, maxWidth: 24, tail: 'bottom-left' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi1/canh-3.webp',
+      bubbleAnchors: [
+        { left: 7, top: 41, maxWidth: 28, tail: 'bottom-right' },
+        { left: 36, top: 6, maxWidth: 25, tail: 'bottom-left' },
+        { left: 70, top: 41, maxWidth: 24, tail: 'bottom-left' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk6-hoi1/canh-4.webp',
+      bubbleAnchors: [
+        { left: 6, top: 7, maxWidth: 26, tail: 'bottom-right' },
+        { left: 36, top: 79, maxWidth: 26, tail: 'top-left' },
+        { left: 68, top: 7, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi1/canh-5.webp',
+      bubbleAnchors: [
+        { left: 5, top: 7, maxWidth: 26, tail: 'bottom-right' },
+        { left: 35, top: 6, maxWidth: 24, tail: 'bottom-right' },
+        { left: 65, top: 7, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi1/canh-6.webp',
+      bubbleAnchors: [
+        { left: 26, top: 51, maxWidth: 23, tail: 'bottom-left' },
+        { left: 53, top: 6, maxWidth: 27, tail: 'left' },
+        { left: 5, top: 6, maxWidth: 24, tail: 'right' },
+      ],
+    },
+  },
+  2: {
+    1: {
+      image: '/assets/hsk6-hoi2/canh-1.webp',
+      bubbleAnchors: [
+        { left: 52, top: 6, maxWidth: 27, tail: 'left' },
+        { left: 52, top: 53, maxWidth: 24, tail: 'right' },
+        { left: 24, top: 52, maxWidth: 24, tail: 'bottom-right' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi2/canh-2.webp',
+      bubbleAnchors: [
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 52, top: 52, maxWidth: 25, tail: 'bottom-right' },
+        { left: 66, top: 6, maxWidth: 27, tail: 'bottom-left' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi2/canh-3.webp',
+      bubbleAnchors: [
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 36, top: 68, maxWidth: 27, tail: 'bottom-left' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk6-hoi2/canh-4.webp',
+      bubbleAnchors: [
+        { left: 35, top: 5, maxWidth: 24, tail: 'bottom-left' },
+        { left: 36, top: 53, maxWidth: 26, tail: 'top-left' },
+        { left: 5, top: 53, maxWidth: 24, tail: 'top-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi2/canh-5.webp',
+      bubbleAnchors: [
+        { left: 18, top: 38, maxWidth: 26, tail: 'bottom-right' },
+        { left: 53, top: 38, maxWidth: 26, tail: 'bottom-right' },
+        { left: 36, top: 79, maxWidth: 26, tail: 'top-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi2/canh-6.webp',
+      bubbleAnchors: [
+        { left: 31, top: 39, maxWidth: 24, tail: 'bottom-left' },
+        { left: 50, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 5, top: 8, maxWidth: 22, tail: 'bottom-left' },
+      ],
+    },
+  },
+  3: {
+    1: {
+      image: '/assets/hsk6-hoi3/canh-1.webp',
+      bubbleAnchors: [
+        { left: 42, top: 6, maxWidth: 27, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 25, tail: 'bottom-right' },
+        { left: 5, top: 58, maxWidth: 23, tail: 'bottom-left' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi3/canh-2.webp',
+      bubbleAnchors: [
+        { left: 36, top: 38, maxWidth: 27, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi3/canh-3.webp',
+      bubbleAnchors: [
+        { left: 69, top: 42, maxWidth: 26, tail: 'left' },
+        { left: 5, top: 76, maxWidth: 27, tail: 'top-left' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk6-hoi3/canh-4.webp',
+      bubbleAnchors: [
+        { left: 56, top: 6, maxWidth: 25, tail: 'bottom-right' },
+        { left: 5, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 5, top: 52, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi3/canh-5.webp',
+      bubbleAnchors: [
+        { left: 5, top: 47, maxWidth: 27, tail: 'bottom-left' },
+        { left: 68, top: 46, maxWidth: 26, tail: 'bottom-left' },
+        { left: 51, top: 6, maxWidth: 25, tail: 'bottom-right' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi3/canh-6.webp',
+      bubbleAnchors: [
+        { left: 5, top: 52, maxWidth: 26, tail: 'bottom-right' },
+        { left: 40, top: 52, maxWidth: 26, tail: 'bottom-right' },
+        { left: 56, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+  },
+};
+
 function buildHsk6ExtendedLesson(hoi: number): Hoi1ExtendedData {
   const bible = HSK6_SCRIPT_BIBLE[hoi - 1];
   const meta = HSK6_HOI_META[hoi];
@@ -819,7 +984,8 @@ function buildHsk6ExtendedLesson(hoi: number): Hoi1ExtendedData {
   const [bgPrimary, bgSecondary] = HSK6_SCENE_BACKDROPS[hoi] ?? HSK6_SCENE_BACKDROPS[1];
 
   const storyPages: Hoi1StoryPage[] = bible.scenes.map((scene, idx) => {
-    const anchors = PANEL_ANCHOR_SETS[(hoi + idx) % PANEL_ANCHOR_SETS.length];
+    const bespoke = HSK6_BESPOKE_SCENES[hoi]?.[scene.sceneNumber];
+    const anchors = bespoke?.bubbleAnchors ?? PANEL_ANCHOR_SETS[(hoi + idx) % PANEL_ANCHOR_SETS.length];
     const leadSpeaker = scene.dialogue.speaker;
     const replySpeaker = pickSupportingSpeaker(scene.cast, leadSpeaker, 0);
     const thirdSpeaker = pickSupportingSpeaker(scene.cast, leadSpeaker, 1);
@@ -872,18 +1038,22 @@ function buildHsk6ExtendedLesson(hoi: number): Hoi1ExtendedData {
       page: scene.sceneNumber,
       sceneKey: `hsk6-h${hoi}-canh-${scene.sceneNumber}`,
       title: `Cảnh ${scene.sceneNumber} · ${scene.title}`,
-      image: scene.sceneNumber % 2 === 1 ? bgPrimary : bgSecondary,
+      image: bespoke ? bespoke.image : scene.sceneNumber % 2 === 1 ? bgPrimary : bgSecondary,
       frameStyle: scene.artDirection,
       narration: `${scene.beat}${scene.sceneNumber === 6 ? ` ${bible.cliffhanger}` : ''}`,
       vocabFocus: sceneVocabFocus.length > 0 ? sceneVocabFocus : bible.keyVocab.slice(0, 4),
       artPrompt: scene.artDirection,
-      composedLayout: buildHsk6ComposedLayoutForScene(
-        hoi,
-        scene.sceneNumber,
-        scene.cast,
-        leadSpeaker,
-        scene.title
-      ),
+      ...(bespoke
+        ? {}
+        : {
+            composedLayout: buildHsk6ComposedLayoutForScene(
+              hoi,
+              scene.sceneNumber,
+              scene.cast,
+              leadSpeaker,
+              scene.title
+            ),
+          }),
       panels,
     };
   });
