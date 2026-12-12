@@ -833,8 +833,154 @@ export const HSK5_BESPOKE_SCENES: Record<number, Record<number, Hsk5BespokeScene
     6: { image: '/assets/hsk5-hoi3/canh-6.webp' },
   },
   4: {
-    1: { image: '/assets/hsk5-hoi4/canh-1.webp' },
-    2: { image: '/assets/hsk5-hoi4/canh-2.webp' },
+    1: {
+      image: '/assets/hsk5-hoi4/canh-1.webp',
+      bubbleAnchors: [
+        { left: 6, top: 7, maxWidth: 27, tail: 'bottom-right' },
+        { left: 68, top: 7, maxWidth: 26, tail: 'bottom-left' },
+        { left: 52, top: 52, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk5-hoi4/canh-2.webp',
+      bubbleAnchors: [
+        { left: 52, top: 52, maxWidth: 24, tail: 'bottom-right' },
+        { left: 52, top: 6, maxWidth: 24, tail: 'right' },
+        { left: 6, top: 6, maxWidth: 25, tail: 'bottom-right' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk5-hoi4/canh-3.webp',
+      bubbleAnchors: [
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 6, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 52, top: 52, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk5-hoi4/canh-4.webp',
+      bubbleAnchors: [
+        { left: 5, top: 7, maxWidth: 27, tail: 'bottom-right' },
+        { left: 52, top: 7, maxWidth: 25, tail: 'bottom-right' },
+        { left: 70, top: 7, maxWidth: 24, tail: 'bottom-right' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk5-hoi4/canh-5.webp',
+      bubbleAnchors: [
+        { left: 5, top: 45, maxWidth: 25, tail: 'bottom-right' },
+        { left: 66, top: 6, maxWidth: 27, tail: 'bottom-left' },
+        { left: 68, top: 45, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk5-hoi4/canh-6.webp',
+      bubbleAnchors: [
+        { left: 5, top: 6, maxWidth: 25, tail: 'bottom-right' },
+        { left: 48, top: 46, maxWidth: 24, tail: 'right' },
+        { left: 32, top: 55, maxWidth: 23, tail: 'left' },
+      ],
+    },
+  },
+  5: {
+    1: {
+      image: '/assets/hsk5-hoi5/canh-1.webp',
+      bubbleAnchors: [
+        { left: 36, top: 6, maxWidth: 27, tail: 'bottom-left' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk5-hoi5/canh-2.webp',
+      bubbleAnchors: [
+        { left: 26, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 56, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 52, top: 49, maxWidth: 25, tail: 'bottom-right' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk5-hoi5/canh-3.webp',
+      bubbleAnchors: [
+        { left: 5, top: 54, maxWidth: 25, tail: 'bottom-right' },
+        { left: 26, top: 6, maxWidth: 25, tail: 'bottom-left' },
+        { left: 54, top: 48, maxWidth: 26, tail: 'right' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk5-hoi5/canh-4.webp',
+      bubbleAnchors: [
+        { left: 5, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 38, top: 47, maxWidth: 26, tail: 'right' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk5-hoi5/canh-5.webp',
+      bubbleAnchors: [
+        { left: 6, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 37, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk5-hoi5/canh-6.webp',
+      bubbleAnchors: [
+        { left: 40, top: 7, maxWidth: 24, tail: 'bottom-left' },
+        { left: 66, top: 7, maxWidth: 25, tail: 'bottom-right' },
+        { left: 41, top: 64, maxWidth: 24, tail: 'bottom-left' },
+      ],
+    },
+  },
+  6: {
+    1: {
+      image: '/assets/hsk5-hoi6/canh-1.webp',
+      bubbleAnchors: [
+        { left: 60, top: 7, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 51, top: 64, maxWidth: 25, tail: 'right' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk5-hoi6/canh-2.webp',
+      bubbleAnchors: [
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 42, top: 10, maxWidth: 25, tail: 'bottom-right' },
+        { left: 6, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk5-hoi6/canh-3.webp',
+      bubbleAnchors: [
+        { left: 5, top: 34, maxWidth: 24, tail: 'bottom-right' },
+        { left: 36, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk5-hoi6/canh-4.webp',
+      bubbleAnchors: [
+        { left: 6, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 37, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk5-hoi6/canh-5.webp',
+      bubbleAnchors: [
+        { left: 5, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 44, top: 7, maxWidth: 26, tail: 'bottom-right' },
+        { left: 68, top: 58, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk5-hoi6/canh-6.webp',
+      bubbleAnchors: [
+        { left: 36, top: 6, maxWidth: 27, tail: 'bottom-left' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
   },
   7: {
     1: {

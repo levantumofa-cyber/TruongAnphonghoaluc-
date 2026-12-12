@@ -1985,74 +1985,11 @@ test('HSK 5 complete 600 words, 12 4-skill packs, 12 episodes (49..60), mileston
       });
     });
 
-    if (ep.id === 49) {
+    if (ep.id >= 49 && ep.id <= 60) {
       assert.equal(
         ext.storyPages.filter((sc) => !sc.composedLayout).length,
         6,
-        'HSK 5 Hồi 1 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 50) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 2 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 51) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 3 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 52) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        2,
-        'HSK 5 Hồi 4 must have 2 bespoke pages (Cảnh 1–2)'
-      );
-    }
-    if (ep.id === 55) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 7 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 56) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 8 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 57) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 9 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 58) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 10 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 59) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 11 must have 6 bespoke pages'
-      );
-    }
-    if (ep.id === 60) {
-      assert.equal(
-        ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        6,
-        'HSK 5 Hồi 12 must have 6 bespoke pages'
+        `HSK 5 Hồi ${ep.id - 48} must have 6 bespoke pages`
       );
     }
   });
