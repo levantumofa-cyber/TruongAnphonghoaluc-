@@ -2265,6 +2265,13 @@ test('HSK 6 complete 600 words, 12 4-skill packs, 12 episodes (61..72), mileston
         'HSK 6 Hồi 3 must have 6 bespoke pages'
       );
     }
+    if (ep.id >= 64 && ep.id <= 67) {
+      assert.equal(
+        ext.storyPages.filter((sc) => !sc.composedLayout).length,
+        6,
+        `HSK 6 Hồi ${ep.id - 60} must have 6 bespoke pages`
+      );
+    }
   });
   assert.equal(getHsk6ExtendedForEpisodeId(60), null);
   assert.equal(getHsk6ExtendedForEpisodeId(73), null);
