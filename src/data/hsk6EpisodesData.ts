@@ -1293,6 +1293,130 @@ export const HSK6_BESPOKE_SCENES: Record<number, Record<number, Hsk6BespokeScene
         { left: 36, top: 6, maxWidth: 26, tail: 'bottom-left' },
       ],
     },
+    4: {
+      image: '/assets/hsk6-hoi10/canh-4.webp',
+      bubbleAnchors: [
+        { left: 6, top: 7, maxWidth: 28, tail: 'bottom-right' },
+        { left: 49, top: 41, maxWidth: 24, tail: 'bottom-right' },
+        { left: 73, top: 41, maxWidth: 22, tail: 'bottom-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi10/canh-5.webp',
+      bubbleAnchors: [
+        { left: 5, top: 44, maxWidth: 27, tail: 'bottom-right' },
+        { left: 67, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 68, top: 44, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi10/canh-6.webp',
+      bubbleAnchors: [
+        { left: 36, top: 22, maxWidth: 26, tail: 'bottom-left' },
+        { left: 6, top: 10, maxWidth: 26, tail: 'bottom-right' },
+        { left: 66, top: 10, maxWidth: 27, tail: 'bottom-left' },
+      ],
+    },
+  },
+  11: {
+    1: {
+      image: '/assets/hsk6-hoi11/canh-1.webp',
+      bubbleAnchors: [
+        { left: 5, top: 44, maxWidth: 27, tail: 'bottom-right' },
+        { left: 36, top: 44, maxWidth: 26, tail: 'bottom-right' },
+        { left: 68, top: 44, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi11/canh-2.webp',
+      bubbleAnchors: [
+        { left: 10, top: 48, maxWidth: 25, tail: 'bottom-right' },
+        { left: 37, top: 48, maxWidth: 25, tail: 'bottom-right' },
+        { left: 68, top: 48, maxWidth: 25, tail: 'bottom-left' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi11/canh-3.webp',
+      bubbleAnchors: [
+        { left: 36, top: 24, maxWidth: 26, tail: 'bottom-left' },
+        { left: 68, top: 7, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 7, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk6-hoi11/canh-4.webp',
+      bubbleAnchors: [
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 34, top: 6, maxWidth: 25, tail: 'bottom-left' },
+        { left: 62, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi11/canh-5.webp',
+      bubbleAnchors: [
+        { left: 10, top: 7, maxWidth: 27, tail: 'bottom-right' },
+        { left: 54, top: 7, maxWidth: 27, tail: 'bottom-left' },
+        { left: 68, top: 76, maxWidth: 26, tail: 'top-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi11/canh-6.webp',
+      bubbleAnchors: [
+        { left: 46, top: 10, maxWidth: 26, tail: 'bottom-left' },
+        { left: 68, top: 7, maxWidth: 26, tail: 'bottom-left' },
+        { left: 68, top: 78, maxWidth: 26, tail: 'top-left' },
+      ],
+    },
+  },
+  12: {
+    1: {
+      image: '/assets/hsk6-hoi12/canh-1.webp',
+      bubbleAnchors: [
+        { left: 12, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 42, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 69, top: 6, maxWidth: 25, tail: 'bottom-left' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi12/canh-2.webp',
+      bubbleAnchors: [
+        { left: 66, top: 7, maxWidth: 27, tail: 'bottom-left' },
+        { left: 5, top: 68, maxWidth: 26, tail: 'bottom-right' },
+        { left: 46, top: 7, maxWidth: 24, tail: 'bottom-left' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi12/canh-3.webp',
+      bubbleAnchors: [
+        { left: 6, top: 42, maxWidth: 27, tail: 'bottom-right' },
+        { left: 37, top: 42, maxWidth: 26, tail: 'bottom-left' },
+        { left: 68, top: 42, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk6-hoi12/canh-4.webp',
+      bubbleAnchors: [
+        { left: 26, top: 6, maxWidth: 24, tail: 'bottom-right' },
+        { left: 52, top: 7, maxWidth: 25, tail: 'bottom-right' },
+        { left: 69, top: 7, maxWidth: 25, tail: 'bottom-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi12/canh-5.webp',
+      bubbleAnchors: [
+        { left: 52, top: 7, maxWidth: 26, tail: 'bottom-right' },
+        { left: 24, top: 51, maxWidth: 25, tail: 'bottom-left' },
+        { left: 69, top: 7, maxWidth: 25, tail: 'bottom-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi12/canh-6.webp',
+      bubbleAnchors: [
+        { left: 36, top: 36, maxWidth: 26, tail: 'bottom-left' },
+        { left: 66, top: 36, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 36, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
   },
 };
 
