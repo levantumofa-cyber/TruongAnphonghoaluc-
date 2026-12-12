@@ -1168,6 +1168,132 @@ export const HSK6_BESPOKE_SCENES: Record<number, Record<number, Hsk6BespokeScene
       ],
     },
   },
+  8: {
+    1: {
+      image: '/assets/hsk6-hoi8/canh-1.webp',
+      bubbleAnchors: [
+        { left: 68, top: 64, maxWidth: 26, tail: 'left' },
+        { left: 5, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi8/canh-2.webp',
+      bubbleAnchors: [
+        { left: 64, top: 7, maxWidth: 28, tail: 'bottom-left' },
+        { left: 38, top: 7, maxWidth: 24, tail: 'bottom-left' },
+        { left: 6, top: 7, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi8/canh-3.webp',
+      bubbleAnchors: [
+        { left: 6, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 37, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk6-hoi8/canh-4.webp',
+      bubbleAnchors: [
+        { left: 32, top: 7, maxWidth: 26, tail: 'bottom-left' },
+        { left: 64, top: 10, maxWidth: 26, tail: 'bottom-left' },
+        { left: 6, top: 10, maxWidth: 24, tail: 'bottom-right' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi8/canh-5.webp',
+      bubbleAnchors: [
+        { left: 6, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 37, top: 10, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi8/canh-6.webp',
+      bubbleAnchors: [
+        { left: 62, top: 8, maxWidth: 27, tail: 'bottom-left' },
+        { left: 5, top: 78, maxWidth: 26, tail: 'right' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+  },
+  9: {
+    1: {
+      image: '/assets/hsk6-hoi9/canh-1.webp',
+      bubbleAnchors: [
+        { left: 37, top: 27, maxWidth: 26, tail: 'bottom-left' },
+        { left: 68, top: 51, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi9/canh-2.webp',
+      bubbleAnchors: [
+        { left: 36, top: 6, maxWidth: 27, tail: 'bottom-left' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi9/canh-3.webp',
+      bubbleAnchors: [
+        { left: 6, top: 11, maxWidth: 25, tail: 'bottom-right' },
+        { left: 36, top: 11, maxWidth: 25, tail: 'bottom-left' },
+        { left: 68, top: 11, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+    4: {
+      image: '/assets/hsk6-hoi9/canh-4.webp',
+      bubbleAnchors: [
+        { left: 5, top: 44, maxWidth: 26, tail: 'bottom-right' },
+        { left: 35, top: 6, maxWidth: 27, tail: 'bottom-left' },
+        { left: 66, top: 6, maxWidth: 27, tail: 'bottom-left' },
+      ],
+    },
+    5: {
+      image: '/assets/hsk6-hoi9/canh-5.webp',
+      bubbleAnchors: [
+        { left: 38, top: 6, maxWidth: 27, tail: 'bottom-left' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    6: {
+      image: '/assets/hsk6-hoi9/canh-6.webp',
+      bubbleAnchors: [
+        { left: 5, top: 6, maxWidth: 27, tail: 'bottom-right' },
+        { left: 36, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 66, top: 6, maxWidth: 27, tail: 'bottom-left' },
+      ],
+    },
+  },
+  10: {
+    1: {
+      image: '/assets/hsk6-hoi10/canh-1.webp',
+      bubbleAnchors: [
+        { left: 36, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 68, top: 6, maxWidth: 26, tail: 'bottom-left' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    2: {
+      image: '/assets/hsk6-hoi10/canh-2.webp',
+      bubbleAnchors: [
+        { left: 35, top: 42, maxWidth: 26, tail: 'bottom-left' },
+        { left: 66, top: 42, maxWidth: 27, tail: 'bottom-left' },
+        { left: 5, top: 42, maxWidth: 26, tail: 'bottom-right' },
+      ],
+    },
+    3: {
+      image: '/assets/hsk6-hoi10/canh-3.webp',
+      bubbleAnchors: [
+        { left: 62, top: 44, maxWidth: 26, tail: 'bottom-right' },
+        { left: 5, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 36, top: 6, maxWidth: 26, tail: 'bottom-left' },
+      ],
+    },
+  },
 };
 
 function buildHsk6ExtendedLesson(hoi: number): Hoi1ExtendedData {
