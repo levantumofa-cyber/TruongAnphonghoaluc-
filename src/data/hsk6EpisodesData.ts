@@ -1122,9 +1122,9 @@ export const HSK6_BESPOKE_SCENES: Record<number, Record<number, Hsk6BespokeScene
     1: {
       image: '/assets/hsk6-hoi7/canh-1.webp',
       bubbleAnchors: [
-        { left: 5, top: 6, maxWidth: 27, tail: 'bottom-right' },
-        { left: 26, top: 37, maxWidth: 23, tail: 'bottom-left' },
-        { left: 52, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 14, top: 41, maxWidth: 26, tail: 'bottom-left' },
+        { left: 32, top: 6, maxWidth: 26, tail: 'bottom-right' },
+        { left: 66, top: 6, maxWidth: 27, tail: 'bottom-left' },
       ],
     },
     2: {
