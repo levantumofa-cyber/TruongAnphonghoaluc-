@@ -813,7 +813,7 @@ export interface Hsk4BespokeSceneConfig {
 export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeSceneConfig>> = {
   1: {
     1: {
-      image: '/assets/aistudio/H_i_1_C_nh_1_0da319a3.webp',
+      image: '/assets/hsk4-hoi1/canh-1.webp',
       panels: [
         {
           speaker: 'Lý Triêu Tu',
@@ -842,7 +842,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
       ],
     },
     2: {
-      image: '/assets/aistudio/H_i_1_C_nh_2_80b70c40.webp',
+      image: '/assets/hsk4-hoi1/canh-2.webp',
       panels: [
         {
           speaker: 'Hồ Hồng Nhung',
@@ -871,7 +871,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
       ],
     },
     3: {
-      image: '/assets/aistudio/H_i_1_C_nh_3_75850c18.webp',
+      image: '/assets/hsk4-hoi1/canh-3.webp',
       panels: [
         {
           speaker: 'Phó Sứ Ngoại Bang',
@@ -900,7 +900,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
       ],
     },
     4: {
-      image: '/assets/aistudio/H_i_1_C_nh_4_ed935057.webp',
+      image: '/assets/hsk4-hoi1/canh-4.webp',
       panels: [
         {
           speaker: 'Lý Triêu Tu',
@@ -929,7 +929,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
       ],
     },
     5: {
-      image: '/assets/aistudio/H_i_1_C_nh_5_b6a1bd65.webp',
+      image: '/assets/hsk4-hoi1/canh-5.webp',
       panels: [
         {
           speaker: 'Bùi Chiêu Ly',
@@ -958,7 +958,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
       ],
     },
     6: {
-      image: '/assets/aistudio/H_i_1_C_nh_6_49199ee4.webp',
+      image: '/assets/hsk4-hoi1/canh-6.webp',
       panels: [
         {
           speaker: 'Lý Triêu Tu',
@@ -2049,6 +2049,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
     3: { image: '/assets/hsk4-hoi2/canh-3.webp' },
     4: { image: '/assets/hsk4-hoi2/canh-4.webp' },
     5: { image: '/assets/hsk4-hoi2/canh-5.webp' },
+    6: { image: '/assets/hsk4-hoi2/canh-6.webp' },
   },
   9: {
     1: { image: '/assets/hsk4-hoi9/canh-1.webp' },

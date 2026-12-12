@@ -1629,8 +1629,8 @@ test('HSK 4 interactive episodes (IDs 37-48) have 6 scenes, valid composed panel
     if (ep.id === 38) {
       assert.equal(
         ext.storyPages.filter((sc) => !sc.composedLayout).length,
-        5,
-        'HSK 4 Hồi 2 must use 5 bespoke comic pages (Cảnh 1–5)'
+        6,
+        'HSK 4 Hồi 2 must use 6 bespoke comic pages'
       );
     }
   });
