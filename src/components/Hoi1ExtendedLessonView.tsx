@@ -235,8 +235,9 @@ export default function Hoi1ExtendedLessonView({
   const [selectedVocabHanzi, setSelectedVocabHanzi] = useState<string>(
     data.storyPages[initialPageIndex]?.vocabFocus[0] ?? data.vocab12[0].hanzi
   );
-  type StudyTabId = 'scene' | 'vocab' | 'grammar' | 'skills' | 'challenge';
+  type StudyTabId = 'scene' | 'vocab' | 'grammar' | 'skills' | 'challenge' | 'relics';
   const [rightMode, setRightMode] = useState<StudyTabId>('scene');
+  const [relicIdx, setRelicIdx] = useState(0);
   const [vocabTierFilter, setVocabTierFilter] = useState<'core' | 'story' | 'coverage' | 'all'>(
     'core'
   );
@@ -913,7 +914,7 @@ export default function Hoi1ExtendedLessonView({
             role="tablist"
             aria-label="Nội dung bài học"
             data-testid="hoi1-study-tabs"
-            className="ta-study-tabs shrink-0 flex items-stretch gap-1 px-2 py-1.5 bg-[#1A100A] border-b border-[#B87D28]/45"
+            className="ta-study-tabs shrink-0 flex items-stretch gap-0.5 sm:gap-1 px-1 sm:px-2 py-1.5 bg-[#1A100A] border-b border-[#B87D28]/45"
           >
             {(
               [
@@ -929,6 +930,7 @@ export default function Hoi1ExtendedLessonView({
                   ? [{ id: 'skills', glyph: '技', label: 'Kỹ Năng', testId: 'hoi1-right-skills-tab' }]
                   : []),
                 { id: 'challenge', glyph: '试', label: 'Thử Thách', testId: 'episode-challenge-tab' },
+                { id: 'relics', glyph: '宝', label: 'Vật Tín', testId: 'hoi1-right-relics-tab' },
               ] as Array<{ id: StudyTabId; glyph: string; label: string; testId: string }>
             ).map((tab) => {
               const active = rightMode === tab.id;
@@ -945,7 +947,7 @@ export default function Hoi1ExtendedLessonView({
                   }}
                   title={tab.label}
                   aria-label={tab.label}
-                  className={`group relative flex-1 min-w-0 inline-flex flex-col min-[1360px]:flex-row items-center justify-center gap-0.5 min-[1360px]:gap-1.5 px-1.5 py-1 min-[1360px]:py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                  className={`group relative flex-1 min-w-0 inline-flex flex-col min-[1680px]:flex-row items-center justify-center gap-0.5 min-[1680px]:gap-1.5 px-0.5 sm:px-1.5 py-1 min-[1680px]:py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
                     active
                       ? 'bg-gradient-to-b from-[#B3402F] to-[#8E2323] text-[#FFF3D6] border-[#F5CF76]/80 shadow-[inset_0_1px_0_rgba(255,230,170,0.35),0_2px_8px_rgba(0,0,0,0.35)]'
                       : 'bg-transparent text-[#E9D3A6] border-transparent hover:bg-[#2C1B12] hover:border-[#D7A348]/40'
@@ -961,7 +963,7 @@ export default function Hoi1ExtendedLessonView({
                   >
                     {tab.glyph}
                   </span>
-                  <span className="max-w-full truncate text-[10px] min-[1360px]:text-xs leading-tight">{tab.label}</span>
+                  <span className="max-w-full truncate text-[9px] sm:text-[10px] tracking-tight sm:tracking-normal min-[1680px]:text-xs leading-tight">{tab.label}</span>
                   {tab.id === 'challenge' && isEpisodeCompleted && (
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#95D5B2]" />
                   )}
@@ -1162,6 +1164,93 @@ export default function Hoi1ExtendedLessonView({
 
               </>
             )}
+
+          {rightMode === 'relics' && (() => {
+            const current = relicShelfItems[relicIdx] ?? relicShelfItems[0];
+            const { relic } = current;
+            return (
+              <div id="taRelicShelf" data-testid="ta-relic-shelf" className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#9B2C1B]">宝 · Tủ Vật Tín 3 Món</p>
+                    <p className="text-xs text-[#5A3A1E]">Bấm từng món để xem truyền thuyết và manh mối HSK.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onOpenWorld}
+                    className="shrink-0 rounded-full border border-[#9B2C1B]/40 bg-[#FFF7E6] px-3 py-1.5 text-[11px] font-bold text-[#9B2C1B] hover:bg-[#9B2C1B] hover:text-[#FFF7E6] transition"
+                  >
+                    Mở Bối Cảnh &amp; Vật Tín
+                  </button>
+                </div>
+
+                <figure className="relative overflow-hidden rounded-2xl border-4 border-[#3A1F10] bg-[#1F120A] shadow-[0_10px_30px_rgba(58,31,16,0.45)]">
+                  <img
+                    src={relic.imageUrl}
+                    alt={relic.name}
+                    className={`w-full aspect-[4/3] object-cover transition duration-500 ${current.unlocked ? '' : 'grayscale brightness-50 blur-[1px]'}`}
+                  />
+                  <span className="absolute top-3 right-3 rotate-3 flex flex-col items-center rounded-md border-2 border-[#FFE9C2]/70 bg-[#9B2C1B] px-1.5 py-1.5 font-serif text-lg font-black leading-[1.1] text-[#FFE9C2] shadow-lg">
+                    {Array.from(relic.hanzi.slice(-2)).map((ch, i) => (
+                      <span key={i}>{ch}</span>
+                    ))}
+                  </span>
+                  {!current.unlocked && (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="rounded-full border-2 border-[#FFE9C2]/60 bg-[#3A1F10]/80 px-4 py-2 text-sm font-black text-[#FFE9C2]">封 · Niêm phong đến {current.unlockHint}</span>
+                    </div>
+                  )}
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1F120A] via-[#1F120A]/85 to-transparent px-4 pb-3 pt-10">
+                    <div className="flex items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-serif text-xl font-black text-[#FFE9C2] leading-tight">{relic.name}</p>
+                        <p className="font-serif text-base text-[#F2C46D]">{relic.hanzi}</p>
+                      </div>
+                      <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wider ${current.unlocked ? 'bg-[#2F6B3A] text-[#E8F5E0]' : 'bg-[#5A3A1E] text-[#E9D6B5]'}`}>
+                        {current.unlocked ? 'Đã mở' : `Mở ở ${current.unlockHint}`}
+                      </span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <div className="rounded-xl border border-[#C9A46A] bg-[#FFF7E6]/80 p-3 space-y-2">
+                  <p className="text-xs font-bold italic text-[#7A4A22]">{relic.subtitle}</p>
+                  <p className="text-sm leading-relaxed text-[#3A1F10]">
+                    {current.unlocked ? relic.lore : 'Vật tín còn niêm phong. Hoàn thành thêm hồi truyện để mở khóa truyền thuyết của món này.'}
+                  </p>
+                  <p className="text-xs font-semibold text-[#9B2C1B]">线索 · {relic.hskClue}</p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2.5">
+                  {relicShelfItems.map((item, idx) => {
+                    const selected = idx === relicIdx;
+                    return (
+                      <button
+                        key={item.relic.id}
+                        type="button"
+                        data-testid={`ta-relic-thumb-${item.relic.id}`}
+                        onClick={() => {
+                          ancientSfx.playChime(item.unlocked);
+                          setRelicIdx(idx);
+                        }}
+                        className={`group overflow-hidden rounded-xl border-2 bg-[#2A170C] text-left transition ${selected ? 'border-[#C0392B] ring-2 ring-[#F2C46D] -translate-y-0.5 shadow-lg' : 'border-[#7A4A22]/60 hover:border-[#C0392B]'}`}
+                      >
+                        <img
+                          src={item.relic.imageUrl}
+                          alt={item.shortLabel}
+                          className={`w-full aspect-square object-cover ${item.unlocked ? '' : 'grayscale brightness-50'}`}
+                        />
+                        <div className="px-2 py-1.5">
+                          <p className="text-xs font-black text-[#FFE9C2] truncate">{item.shortLabel}</p>
+                          <p className="text-[10px] text-[#E9D6B5]">{item.unlocked ? 'Đã mở' : `🔒 ${item.unlockHint}`}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* TAB 1: Two-Tier 75-Word HSK 1 Vocabulary Grid + Calligraphic Inspector */}
           {rightMode === 'vocab' && (
