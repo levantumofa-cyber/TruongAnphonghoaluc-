@@ -230,7 +230,7 @@ function getGeminiClient(): GoogleGenAI {
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw Object.assign(
       new Error(
-        'Máy chủ chưa có khóa GEMINI_API_KEY. Hãy kiểm tra mục Settings > Secrets để kích hoạt tính năng AI.'
+        'Máy chủ chưa có khóa GEMINI_API_KEY. Quản trị viên cần thêm biến môi trường GEMINI_API_KEY (Vercel → Settings → Environment Variables) để bật tính năng AI.'
       ),
       { statusCode: 503, code: 'MISSING_API_KEY' }
     );

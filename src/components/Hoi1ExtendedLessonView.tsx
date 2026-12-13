@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import {
   BookOpen,
   CheckCircle2,
@@ -606,32 +607,8 @@ export default function Hoi1ExtendedLessonView({
         </div>
 
         {/* Unobstructed 4:3 Comic Artwork Stage Inside 3-Stage Bamboo Scroll */}
-        <div className="ta-scroll-viewport relative aspect-[4/3] w-full bg-[#1D120C]">
-          <div
-            aria-hidden="true"
-            className={`ta-scroll-moving-rod ${
-              rollPhase === 'rolling-in'
-                ? 'is-rolling-in'
-                : rollPhase === 'coiled'
-                  ? 'is-coiled'
-                  : rollPhase === 'unrolling-out'
-                    ? 'is-unrolling-out'
-                    : ''
-            }`}
-          />
-          <div
-            data-testid="option1-stage-bamboo-sheet"
-            data-roll-state={rollPhase}
-            className={`ta-scroll-body w-full h-full ${
-              rollPhase === 'rolling-in'
-                ? 'is-rolling-in'
-                : rollPhase === 'coiled'
-                  ? 'is-coiled'
-                  : rollPhase === 'unrolling-out'
-                    ? 'is-unrolling-out'
-                    : ''
-            }`}
-          >
+        <BambooScrollStage phase={rollPhase} className="relative aspect-[4/3] w-full bg-[#1D120C]">
+          <BambooScrollSheet data-testid="option1-stage-bamboo-sheet" className="w-full h-full">
             {currentPage.composedLayout ? (
               <ParchmentComicComposer
                 key={currentPage.sceneKey}
@@ -805,7 +782,7 @@ export default function Hoi1ExtendedLessonView({
                   </div>
                 )
               ))}
-          </div>
+          </BambooScrollSheet>
 
           {/* Right-Edge Bamboo Scroll Roller Spindle to Roll & Unroll Next Scene */}
           <button
@@ -836,7 +813,7 @@ export default function Hoi1ExtendedLessonView({
               className="ta-bamboo-curl-corner absolute bottom-0 right-0 w-7 h-7 rounded-tl-xl border-t border-l border-[#F5D68B]/80 transition-transform duration-200 origin-bottom-right group-hover:scale-110"
             />
           </button>
-        </div>
+        </BambooScrollStage>
 
         {/* Docked Below Artwork: Scene Narration, 2–3 Dialogue Panels (Hanzi + Pinyin + Vi + Audio) & 6-Scene Bar */}
         <div className="flex-1 bg-[#FFFDF8] border-t-2 border-[#B87D28]/75 px-4 py-3.5 space-y-3">

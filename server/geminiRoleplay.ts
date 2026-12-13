@@ -180,7 +180,7 @@ function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw Object.assign(
-      new Error('Chưa cấu hình GEMINI_API_KEY trên máy chủ. Hãy kiểm tra mục Settings > Secrets.'),
+      new Error('Chưa cấu hình GEMINI_API_KEY trên máy chủ. Quản trị viên cần thêm GEMINI_API_KEY trong Environment Variables.'),
       { statusCode: 503, code: 'MISSING_API_KEY' }
     );
   }

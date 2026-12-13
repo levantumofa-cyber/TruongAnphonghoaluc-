@@ -32,6 +32,19 @@ export default defineConfig(() => {
       // On Vercel, copy public/ into dist/ so Vercel Edge CDN serves all 432 scene images.
       // Locally & in Docker, Express serves public/ directly to avoid duplicating assets.
       copyPublicDir: process.env.VERCEL === '1',
+      chunkSizeWarningLimit: 1200,
+      rolldownOptions: {
+        output: {
+          // Split libraries out of the former single 3.4 MB bundle so they download in
+          // parallel and stay cached between app releases (lazy chunks are unaffected).
+          codeSplitting: {
+            groups: [
+              { name: 'vendor-firebase', test: /node_modules[\\/](@firebase|firebase)[\\/]/, priority: 30 },
+              { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 25 },
+            ],
+          },
+        },
+      },
     },
     resolve: {
       alias: {

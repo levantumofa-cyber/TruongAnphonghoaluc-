@@ -5,9 +5,9 @@
  */
 
 export const BAMBOO_SCROLL_TIMINGS = {
-  rollInMs: 620,
-  coiledPauseMs: 160,
-  unrollOutMs: 780,
+  rollInMs: 820,
+  coiledPauseMs: 200,
+  unrollOutMs: 1000,
   get unrollStartMs() {
     return this.rollInMs + this.coiledPauseMs;
   },
@@ -337,6 +337,67 @@ class AncientSoundFX {
         osc.start(t0);
         osc.stop(t0 + 0.5);
       });
+    } catch {
+      // Ignore audio failures
+    }
+  }
+
+  /**
+   * One dry bamboo-slip "lách cách" click: a slip being picked up into (or laid down
+   * from) the roll. Called once per slip by BambooScrollStage, so it is kept tiny.
+   */
+  public playBambooSlatTick(intensity = 0.7): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const dur = 0.045;
+      const noise = ctx.createBufferSource();
+      noise.buffer = this.getRustleBuffer(ctx, 0.06);
+      noise.playbackRate.setValueAtTime(0.9 + Math.random() * 0.35, now);
+
+      const band = ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.setValueAtTime(1700 + Math.random() * 1500, now);
+      band.Q.setValueAtTime(5.5, now);
+
+      const clickGain = ctx.createGain();
+      const peak = 0.05 * Math.max(0.2, Math.min(1, intensity));
+      clickGain.gain.setValueAtTime(0.0001, now);
+      clickGain.gain.exponentialRampToValueAtTime(peak, now + 0.003);
+      clickGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      // Hollow wooden body of the slip
+      const body = ctx.createOscillator();
+      body.type = 'triangle';
+      body.frequency.setValueAtTime(420 + Math.random() * 220, now);
+      body.frequency.exponentialRampToValueAtTime(260, now + 0.04);
+      const bodyGain = ctx.createGain();
+      bodyGain.gain.setValueAtTime(0.0001, now);
+      bodyGain.gain.exponentialRampToValueAtTime(peak * 0.45, now + 0.004);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+      noise.connect(band);
+      band.connect(clickGain);
+      clickGain.connect(ctx.destination);
+      body.connect(bodyGain);
+      bodyGain.connect(ctx.destination);
+
+      noise.start(now);
+      noise.stop(now + dur + 0.01);
+      body.start(now);
+      body.stop(now + 0.06);
+      body.onended = () => {
+        try {
+          noise.disconnect();
+          band.disconnect();
+          clickGain.disconnect();
+          body.disconnect();
+          bodyGain.disconnect();
+        } catch {
+          // Ignore
+        }
+      };
     } catch {
       // Ignore audio failures
     }

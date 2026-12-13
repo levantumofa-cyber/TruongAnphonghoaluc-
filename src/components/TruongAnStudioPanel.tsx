@@ -38,6 +38,7 @@ import {
   type MistakeRecord,
   type SentenceTile,
 } from '../utils/studioEngine';
+import LessonAiQuiz from './LessonAiQuiz';
 import MistakeQuestPanel from './MistakeQuestPanel';
 
 interface TruongAnStudioPanelProps {
@@ -179,7 +180,10 @@ export default function TruongAnStudioPanel({
     const lines = challenge.dialogue;
     if (!lines.length) return;
     const activeLine = lines[dialogueIndex % lines.length];
-    const tokens = tokenizeChineseSentence(activeLine.hanzi);
+    const tokens = tokenizeChineseSentence(activeLine.hanzi, [
+      ...episodeVocab,
+      ...vocabCards.map((card) => card.hanzi),
+    ]);
     setTargetTokens(tokens);
     setSelectedTiles([]);
     setPoolTiles(buildShuffledTiles(tokens));
@@ -870,6 +874,20 @@ export default function TruongAnStudioPanel({
           </div>
         </article>
       </div>
+
+      <LessonAiQuiz
+        hskLevel={hskLevel}
+        episodeId={episode.id}
+        episodeTitle={episode.title}
+        vocab={Array.from(new Set([...episodeVocab, ...vocabCards.map((card) => card.hanzi)])).slice(0, 24)}
+        sentences={challenge.dialogue.map((d) => `${d.hanzi} (${d.vi})`).slice(0, 10)}
+        weakSpots={mistakes
+          .filter((m) => m.chapterId === episode.id)
+          .map((m) => `${m.prompt} → đúng: ${m.correctOption}`)
+          .slice(0, 6)}
+        speed={speed}
+        onEarnReputation={onEarnReputation}
+      />
 
       <MistakeQuestPanel
         hskLevel={hskLevel}

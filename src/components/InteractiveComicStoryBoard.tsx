@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import {
   BookOpen,
   ChevronLeft,
@@ -358,35 +359,8 @@ export const InteractiveComicStoryBoard: React.FC<InteractiveComicStoryBoardProp
       <p className="text-xs text-[#5C4938] mb-2.5">{page.subtitle}</p>
 
       {/* Bamboo Scroll Viewport: True Roll-In (Cuốn Vào) & Unroll-Out (Giở Ra) */}
-      <div className="ta-scroll-viewport rounded-[14px] border-[2.5px] border-[#2B1A12] shadow-[0_10px_26px_rgba(0,0,0,0.22)]">
-        {/* Moving 3D Cylindrical Lacquered Bamboo & Jade Scroll Rod */}
-        <div
-          aria-hidden="true"
-          className={`ta-scroll-moving-rod ${
-            rollPhase === 'rolling-in'
-              ? 'is-rolling-in'
-              : rollPhase === 'coiled'
-                ? 'is-coiled'
-                : rollPhase === 'unrolling-out'
-                  ? 'is-unrolling-out'
-                  : ''
-          }`}
-        />
-
-        {/* Rolling Comic Sheet */}
-        <div
-          data-testid="comic-bamboo-page-sheet"
-          data-roll-state={rollPhase}
-          className={`ta-scroll-body ${
-            rollPhase === 'rolling-in'
-              ? 'is-rolling-in'
-              : rollPhase === 'coiled'
-                ? 'is-coiled'
-                : rollPhase === 'unrolling-out'
-                  ? 'is-unrolling-out'
-                  : ''
-          }`}
-        >
+      <BambooScrollStage phase={rollPhase} className="rounded-[14px] border-[2.5px] border-[#2B1A12] shadow-[0_10px_26px_rgba(0,0,0,0.22)]">
+        <BambooScrollSheet data-testid="comic-bamboo-page-sheet">
           <img
             src={page.image}
             alt={page.tabTitle}
@@ -499,7 +473,7 @@ export const InteractiveComicStoryBoard: React.FC<InteractiveComicStoryBoardProp
               );
             })}
           </div>
-        </div>
+        </BambooScrollSheet>
 
         {/* Fixed Right-Edge Bamboo Scroll Spindle & Roll/Unroll Handle */}
         <button
@@ -538,7 +512,7 @@ export const InteractiveComicStoryBoard: React.FC<InteractiveComicStoryBoardProp
             className="ta-bamboo-curl-corner absolute bottom-0 right-0 w-7 h-7 sm:w-8 sm:h-8 rounded-tl-xl border-t border-l border-[#F5D68B]/80 transition-transform duration-200 origin-bottom-right group-hover:scale-110"
           />
         </button>
-      </div>
+      </BambooScrollStage>
 
       {/* Dark Lacquer Visual Novel Dialogue + Spotlight Character Portrait + Linked Vocabulary Card */}
       <div

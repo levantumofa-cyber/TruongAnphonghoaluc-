@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import { ChevronLeft, ChevronRight, ScrollText, Tablet, Volume2, VolumeX } from 'lucide-react';
 import type { Hsk1Episode, SpeechSpeed } from '../data/changanData';
 import { getEpisodeChallenge } from '../data/episodeChallenges';
@@ -148,31 +149,8 @@ export default function BambooComicReader({
       aria-label="Khung Đọc Truyện Tranh Thẻ Tre iPad"
       className="ta-bamboo-perspective rounded-[24px] p-3 sm:p-4 bg-gradient-to-br from-[#3A2316] via-[#1D120C] to-[#4A2D1B] border-[3px] border-[#C99B42] shadow-[0_18px_40px_rgba(24,14,8,0.28)]"
     >
-      <div className="ta-scroll-viewport rounded-2xl border border-[#D4B275]">
-        <div
-          aria-hidden="true"
-          className={`ta-scroll-moving-rod ${
-            rollPhase === 'rolling-in'
-              ? 'is-rolling-in'
-              : rollPhase === 'coiled'
-                ? 'is-coiled'
-                : rollPhase === 'unrolling-out'
-                  ? 'is-unrolling-out'
-                  : ''
-          }`}
-        />
-        <div
-          data-roll-state={rollPhase}
-          className={`ta-scroll-body ta-bamboo-sheet rounded-2xl p-4 sm:p-5 ${
-            rollPhase === 'rolling-in'
-              ? 'is-rolling-in'
-              : rollPhase === 'coiled'
-                ? 'is-coiled'
-                : rollPhase === 'unrolling-out'
-                  ? 'is-unrolling-out'
-                  : ''
-          }`}
-        >
+      <BambooScrollStage phase={rollPhase} className="rounded-2xl border border-[#D4B275]">
+        <BambooScrollSheet className="ta-bamboo-sheet rounded-2xl p-4 sm:p-5">
         {/* Scroll Header */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3 border-b-2 border-double border-[#C89F56]">
           <div className="inline-flex items-center gap-2 bg-[#2B1A12] text-[#FFE3A3] px-3.5 py-1.5 rounded-full text-xs font-bold border border-[#D4A84F]">
@@ -403,8 +381,8 @@ export default function BambooComicReader({
             <strong>Ghi chú ngôn ngữ:</strong> {activeRelic.studyNote}
           </p>
         </div>
-        </div>
-      </div>
+        </BambooScrollSheet>
+      </BambooScrollStage>
     </section>
   );
 }

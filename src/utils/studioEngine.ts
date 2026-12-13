@@ -92,34 +92,111 @@ export function getRoleplayProfileByName(name: string): RoleplayProfile {
   );
 }
 
-/**
- * Splits a Chinese sentence into compact learning tiles (1-2 chars per chunk for longer lines).
- */
-export function tokenizeChineseSentence(hanzi: string): string[] {
-  const clean = (hanzi || '')
-    .replace(/[！!？?。.,，、：:“”"（）()·—]/g, ' ')
-    .trim();
-  if (!clean) return [];
+/** Story-specific words a generic segmenter does not know (names, Tang offices, places). */
+const STORY_LEXICON = [
+  '李昭岫', '沈清鸾', '裴昭璃', '苏明月', '叶清瑶', '慕容霜',
+  '录事', '长安', '西市', '东市', '朱雀', '大人', '小姐', '公子', '府衙', '京兆府',
+  '玉佩', '密诏', '令牌', '档案', '账本', '茶馆', '药铺',
+];
 
-  const rawParts = clean.includes(' ')
-    ? clean.split(/\s+/).flatMap((segment) => (segment.length > 4 ? Array.from(segment) : [segment]))
-    : Array.from(clean);
+const PARTICLES = new Set(['的', '了', '吗', '呢', '吧', '啊', '着', '过', '地', '得']);
 
-  const merged: string[] = [];
-  for (let i = 0; i < rawParts.length; i += 1) {
-    if (
-      rawParts[i].length === 1 &&
-      i + 1 < rawParts.length &&
-      rawParts[i + 1].length === 1 &&
-      rawParts.length > 6
-    ) {
-      merged.push(rawParts[i] + rawParts[i + 1]);
-      i += 1;
-    } else {
-      merged.push(rawParts[i]);
+function segmentClause(clause: string): string[] {
+  const Seg = (Intl as unknown as { Segmenter?: typeof Intl.Segmenter }).Segmenter;
+  if (typeof Seg === 'function') {
+    try {
+      const seg = new Seg('zh', { granularity: 'word' });
+      return Array.from(seg.segment(clause))
+        .map((part) => part.segment.trim())
+        .filter(Boolean);
+    } catch {
+      // fall through to the character fallback
     }
   }
-  return merged;
+  return Array.from(clause);
+}
+
+/**
+ * Splits a Chinese sentence into word-level learning tiles.
+ *
+ * Uses the browser's dictionary-based word segmenter (Intl.Segmenter) so a word such as
+ * 录事 or 准备 is never cut in half, then lets story/lesson vocabulary override the
+ * segmenter (names, offices…). Long lines are kept to a comfortable number of tiles by
+ * attaching particles (的/了/吗…) to the word before them.
+ */
+export function tokenizeChineseSentence(hanzi: string, knownWords: string[] = []): string[] {
+  const clauses = (hanzi || '')
+    .split(/[！!？?。.,，、：:；;“”"‘’'（）()《》·—…\s]+/)
+    .map((c) => c.trim())
+    .filter(Boolean);
+  if (!clauses.length) return [];
+
+  const lexicon = new Set(
+    [...STORY_LEXICON, ...knownWords]
+      .map((w) => (w || '').replace(/[^\u3400-\u9fff]/g, ''))
+      .filter((w) => w.length >= 2 && w.length <= 6)
+  );
+  const maxLexLen = Math.max(2, ...Array.from(lexicon, (w) => w.length));
+
+  const tokens: string[] = [];
+  for (const clause of clauses) {
+    const segments = segmentClause(clause);
+    // Boundaries proposed by the segmenter, as character offsets in the clause.
+    const boundaries = new Set<number>([0]);
+    let offset = 0;
+    for (const seg of segments) {
+      offset += Array.from(seg).length;
+      boundaries.add(offset);
+    }
+    const chars = Array.from(clause);
+    let i = 0;
+    while (i < chars.length) {
+      let taken = 0;
+      for (let len = Math.min(maxLexLen, chars.length - i); len >= 2; len -= 1) {
+        if (lexicon.has(chars.slice(i, i + len).join(''))) {
+          taken = len;
+          break;
+        }
+      }
+      if (!taken) {
+        let j = i + 1;
+        while (j < chars.length && !boundaries.has(j)) j += 1;
+        taken = j - i;
+      }
+      tokens.push(chars.slice(i, i + taken).join(''));
+      i += taken;
+    }
+  }
+
+  // ICU often glues a pronoun to the verb after it (你是, 我想…); split those back.
+  const PRONOUNS = '我你他她它您';
+  const SPLIT_VERBS = '是想要叫在有去来会能看说';
+  for (let k = tokens.length - 1; k >= 0; k -= 1) {
+    const tok = tokens[k];
+    if (tok.length === 2 && PRONOUNS.includes(tok[0]) && SPLIT_VERBS.includes(tok[1]) && !lexicon.has(tok)) {
+      tokens.splice(k, 1, tok[0], tok[1]);
+    }
+  }
+
+  // Keep the puzzle readable: glue particles onto the previous word when the line is long.
+  if (tokens.length > 8) {
+    const glued: string[] = [];
+    for (const tok of tokens) {
+      if (PARTICLES.has(tok) && glued.length > 0 && glued[glued.length - 1].length < 4) {
+        glued[glued.length - 1] += tok;
+      } else {
+        glued.push(tok);
+      }
+    }
+    // Still very long: pair up neighbouring single characters (我都, 请多…).
+    for (let k = 0; glued.length > 10 && k < glued.length - 1; k += 1) {
+      if (glued[k].length === 1 && glued[k + 1].length === 1) {
+        glued.splice(k, 2, glued[k] + glued[k + 1]);
+      }
+    }
+    return glued;
+  }
+  return tokens;
 }
 
 /**

@@ -30,6 +30,12 @@ import {
   validateNuanceBridgePayload,
   validateVisionLensPayload,
 } from './geminiAdvancedAi.ts';
+import {
+  explainSelectedText,
+  generateLessonQuiz,
+  validateExplainTextPayload,
+  validateLessonQuizPayload,
+} from './geminiStudyHelpers.ts';
 
 // Lightweight sliding-window rate limiter per IP for AI endpoints
 const RATE_WINDOW_MS = 60_000;
@@ -77,7 +83,7 @@ function sendGeminiError(
       'Máy chủ AI đang tạm thời có nhiều lượt truy cập. Vui lòng bấm Thử lại sau vài giây nhé.';
   } else if (status === 429 || rawMessage.includes('RESOURCE_EXHAUSTED')) {
     userMessage =
-      'Hạn mức lượt gọi AI tạm thời đạt giới hạn. Bạn có thể đợi một lát hoặc nâng cấp khóa API trong mục Settings > Secrets.';
+      'Hạn mức lượt gọi AI tạm thời đạt giới hạn. Bạn vui lòng đợi khoảng một phút rồi thử lại nhé.';
   } else if (
     status === 401 ||
     status === 403 ||
@@ -85,7 +91,7 @@ function sendGeminiError(
     rawMessage.includes('PERMISSION_DENIED')
   ) {
     userMessage =
-      'Khóa Gemini API chưa hợp lệ hoặc chưa được cấp quyền. Hãy kiểm tra lại trong mục Settings > Secrets.';
+      'Khóa Gemini API chưa hợp lệ hoặc chưa được cấp quyền. Vui lòng báo quản trị viên kiểm tra biến môi trường GEMINI_API_KEY.';
   } else if (status === 502) {
     userMessage = rawMessage;
   }
@@ -181,6 +187,22 @@ export function createApiApp(): express.Express {
     'Bạn đang chấm phát âm quá nhanh. Vui lòng đợi vài giây rồi thử lại nhé.',
     validatePronunciationPayload,
     evaluatePronunciation
+  );
+
+  registerAiPostRoute(
+    '/api/ai/explain-text',
+    textJsonParser,
+    'Bạn đang tra quá nhanh. Vui lòng đợi vài giây rồi bôi đen tiếp nhé.',
+    validateExplainTextPayload,
+    explainSelectedText
+  );
+
+  registerAiPostRoute(
+    '/api/ai/lesson-quiz',
+    textJsonParser,
+    'Bạn đang tạo đề quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateLessonQuizPayload,
+    generateLessonQuiz
   );
 
   registerAiPostRoute(

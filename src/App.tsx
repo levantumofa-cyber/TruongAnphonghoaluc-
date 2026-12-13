@@ -13,6 +13,7 @@ const ExploreDrawer = lazy(() => import('./components/ExploreDrawer'));
 const OptionTwoVisualNovel = lazy(() => import('./components/OptionTwoVisualNovel'));
 const TeaStovePlannerModal = lazy(() => import('./components/TeaStovePlannerModal'));
 const WritingModal = lazy(() => import('./components/WritingModal'));
+const AiSelectionExplainer = lazy(() => import('./components/AiSelectionExplainer'));
 import { HSK2_EPISODES } from './data/hsk2Data';
 import { HSK3_EPISODES } from './data/hsk3EpisodesData';
 import { HSK4_EPISODES } from './data/hsk4EpisodesData';
@@ -1217,6 +1218,10 @@ export default function App() {
           </Suspense>
         </ErrorBoundary>
       )}
+
+      <Suspense fallback={null}>
+        <AiSelectionExplainer hskLevel={Number(activeArc.slice(3)) || 1} speed={speed} />
+      </Suspense>
     </div>
   );
 }

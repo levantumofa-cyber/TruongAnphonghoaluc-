@@ -220,7 +220,7 @@ const HEROINE_LIVE_VOICES: Record<AllowedHeroineId, string> = {
 const ALLOWED_VISION_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_VISION_BASE64_LENGTH = 4_500_000;
 
-function sanitizeText(raw: unknown, maxLen: number): string {
+export function sanitizeText(raw: unknown, maxLen: number): string {
   if (typeof raw !== 'string') return '';
   return raw
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
@@ -229,7 +229,7 @@ function sanitizeText(raw: unknown, maxLen: number): string {
     .slice(0, maxLen);
 }
 
-function parseHskLevel(raw: unknown): HskLevelNumber {
+export function parseHskLevel(raw: unknown): HskLevelNumber {
   const num = Number(raw);
   if (num === 6) return 6;
   if (num === 5) return 5;
@@ -249,7 +249,7 @@ function getApiKeyOrThrow(): string {
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw Object.assign(
       new Error(
-        'Máy chủ chưa có khóa GEMINI_API_KEY. Hãy kiểm tra tệp .env hoặc mục Settings > Secrets để kích hoạt tính năng AI.'
+        'Máy chủ chưa có khóa GEMINI_API_KEY. Quản trị viên cần thêm biến môi trường GEMINI_API_KEY (tệp .env hoặc Vercel → Environment Variables) để bật tính năng AI.'
       ),
       { statusCode: 503, code: 'MISSING_API_KEY' }
     );
@@ -285,7 +285,7 @@ function isTransientError(err: unknown): boolean {
   );
 }
 
-async function generateStructuredJson(params: {
+export async function generateStructuredJson(params: {
   contents: unknown;
   systemInstruction: string;
   responseSchema: Record<string, unknown>;

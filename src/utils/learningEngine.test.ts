@@ -2457,3 +2457,47 @@ test('new AI feature validators (live-token, mistake-quest, daily-plan, audio-dr
 
 
 
+
+test('sentence-builder tiles never split a word (录事, 准备…) and honour lesson vocabulary', async () => {
+  const { tokenizeChineseSentence } = await import('./studioEngine');
+  const tiles = tokenizeChineseSentence('你好！你是新来的录事吗？');
+  assert.ok(tiles.includes('录事'));
+  assert.ok(!tiles.includes('的录') && !tiles.includes('事吗'));
+  assert.equal(tiles.join(''), '你好你是新来的录事吗');
+
+  const long = tokenizeChineseSentence('大人，账本和档案我都已经准备好了，您随时可以看。');
+  assert.ok(long.includes('准备') && long.includes('档案'));
+  assert.ok(long.length <= 12);
+
+  const withVocab = tokenizeChineseSentence('我叫裴昭璃，请多关照。', ['多关照']);
+  assert.ok(withVocab.includes('裴昭璃'));
+  assert.ok(withVocab.includes('多关照'));
+});
+
+test('explain-text and lesson-quiz validators reject bad input and clamp sizes', async () => {
+  const { validateExplainTextPayload, validateLessonQuizPayload } = await import(
+    '../../server/geminiStudyHelpers.ts'
+  );
+  assert.equal(validateExplainTextPayload({ text: 'hello' }).ok, false);
+  assert.equal(validateExplainTextPayload(null).ok, false);
+  const ok = validateExplainTextPayload({ text: ' 这是哪里？ ', context: 'x'.repeat(900), hskLevel: 9 });
+  assert.equal(ok.ok, true);
+  if (ok.ok) {
+    assert.equal(ok.data.text, '这是哪里？');
+    assert.equal(ok.data.context.length, 300);
+    assert.equal(ok.data.hskLevel, 1);
+  }
+
+  assert.equal(validateLessonQuizPayload({ vocab: [], sentences: [] }).ok, false);
+  const quiz = validateLessonQuizPayload({
+    hskLevel: 2,
+    episodeTitle: 'Hồi 13',
+    vocab: Array.from({ length: 40 }, (_, i) => `词${i}`),
+    sentences: ['你好'],
+  });
+  assert.equal(quiz.ok, true);
+  if (quiz.ok) {
+    assert.equal(quiz.data.vocab.length, 24);
+    assert.equal(quiz.data.hskLevel, 2);
+  }
+});

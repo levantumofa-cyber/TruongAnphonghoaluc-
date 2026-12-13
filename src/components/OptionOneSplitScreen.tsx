@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import {
   ArrowRight,
   BookOpen,
@@ -735,32 +736,8 @@ export default function OptionOneSplitScreen({
           } flex flex-col bg-[#1D120C] overflow-hidden border-[#3B2416]/25`}
         >
           {/* Top Visual Canvas: 100% Unobstructed HD Artwork with Bamboo Scroll Roll-In / Unroll-Out */}
-          <div className="ta-scroll-viewport relative flex-1 aspect-[4/3] lg:aspect-auto lg:min-h-[455px] bg-[#1D120C]">
-            <div
-              aria-hidden="true"
-              className={`ta-scroll-moving-rod ${
-                stageRollPhase === 'rolling-in'
-                  ? 'is-rolling-in'
-                  : stageRollPhase === 'coiled'
-                    ? 'is-coiled'
-                    : stageRollPhase === 'unrolling-out'
-                      ? 'is-unrolling-out'
-                      : ''
-              }`}
-            />
-            <div
-              data-testid="option1-stage-bamboo-sheet"
-              data-roll-state={stageRollPhase}
-              className={`ta-scroll-body h-full ${
-                stageRollPhase === 'rolling-in'
-                  ? 'is-rolling-in'
-                  : stageRollPhase === 'coiled'
-                    ? 'is-coiled'
-                    : stageRollPhase === 'unrolling-out'
-                      ? 'is-unrolling-out'
-                      : ''
-              }`}
-            >
+          <BambooScrollStage phase={stageRollPhase} className="relative flex-1 aspect-[4/3] lg:aspect-auto lg:min-h-[455px] bg-[#1D120C]">
+            <BambooScrollSheet data-testid="option1-stage-bamboo-sheet" className="h-full">
             {!imgError ? (
               stageBackdropMode === 'comic' ? (
                 <img
@@ -922,7 +899,7 @@ export default function OptionOneSplitScreen({
                 <span>Hồi {episode.id} · {activeScene.label}/4</span>
               </div>
             </div>
-            </div>
+            </BambooScrollSheet>
 
             {/* Fixed Right-Edge Bamboo Scroll Spindle to Roll & Unroll Next Episode */}
             {nextArcEpisode && (
@@ -955,7 +932,7 @@ export default function OptionOneSplitScreen({
                 />
               </button>
             )}
-          </div>
+          </BambooScrollStage>
 
           {/* Docked Below Artwork: Crisp Story Caption, Linked Relic & Timeline Scrubber */}
           <div className="bg-[#FFFDF8] border-t-2 border-[#B87D28]/75 px-4 py-3.5 space-y-2.5">
