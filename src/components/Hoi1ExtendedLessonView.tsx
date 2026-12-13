@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import {
   BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Compass,
   EyeOff,
   Lightbulb,
   MessageSquare,
@@ -519,7 +518,7 @@ export default function Hoi1ExtendedLessonView({
       data-testid="option1-split-grid"
       data-hoi1-page={currentPage.page}
       className={`grid grid-cols-1 ${
-        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:grid-cols-[minmax(0,min(58.333%,max(50%,calc((100vh_-_400px)*4/3))))_minmax(0,1fr)]'
+        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:grid-cols-[minmax(0,16fr)_minmax(0,9fr)]'
       } items-stretch rounded-2xl overflow-hidden border border-[#3B2416]/25 bg-[#FAF3E3] shadow-[0_18px_42px_rgba(59,36,22,0.12)]`}
     >
       {/* LEFT STAGE (~58.3%): 6-Scene Hồi 1 Interactive Story Comic with Slow Bamboo Scroll */}
@@ -918,25 +917,24 @@ export default function Hoi1ExtendedLessonView({
           >
             {(
               [
-                { id: 'scene', glyph: '景', label: 'Lời Thoại', testId: 'hoi1-right-scene-tab' },
-                {
-                  id: 'vocab',
-                  glyph: '词',
-                  label: 'Từ Vựng',
-                  testId: 'hoi1-right-vocab-tab',
-                },
-                { id: 'grammar', glyph: '法', label: 'Ngữ Pháp', testId: 'hoi1-right-grammar-tab' },
+                { id: 'scene', glyph: '景', label: 'Lời Thoại', testId: 'hoi1-right-scene-tab', group: 'learn' },
+                { id: 'vocab', glyph: '词', label: 'Từ Vựng', testId: 'hoi1-right-vocab-tab', group: 'learn' },
+                { id: 'grammar', glyph: '法', label: 'Ngữ Pháp', testId: 'hoi1-right-grammar-tab', group: 'learn' },
                 ...(hasFourSkills
-                  ? [{ id: 'skills', glyph: '技', label: 'Kỹ Năng', testId: 'hoi1-right-skills-tab' }]
+                  ? [{ id: 'skills', glyph: '技', label: 'Kỹ Năng', testId: 'hoi1-right-skills-tab', group: 'practice' }]
                   : []),
-                { id: 'challenge', glyph: '试', label: 'Thử Thách', testId: 'episode-challenge-tab' },
-                { id: 'relics', glyph: '宝', label: 'Vật Tín', testId: 'hoi1-right-relics-tab' },
-              ] as Array<{ id: StudyTabId; glyph: string; label: string; testId: string }>
-            ).map((tab) => {
+                { id: 'challenge', glyph: '试', label: 'Thử Thách', testId: 'episode-challenge-tab', group: 'practice' },
+                { id: 'relics', glyph: '宝', label: 'Vật Tín', testId: 'hoi1-right-relics-tab', group: 'collect' },
+              ] as Array<{ id: StudyTabId; glyph: string; label: string; testId: string; group: string }>
+            ).map((tab, idx, all) => {
               const active = rightMode === tab.id;
+              const startsGroup = idx > 0 && all[idx - 1].group !== tab.group;
               return (
+                <Fragment key={tab.id}>
+                {startsGroup && (
+                  <span aria-hidden="true" className="self-center mx-0.5 sm:mx-1 h-7 w-px shrink-0 bg-gradient-to-b from-transparent via-[#D7A348]/70 to-transparent" />
+                )}
                 <button
-                  key={tab.id}
                   type="button"
                   role="tab"
                   aria-selected={active}
@@ -963,11 +961,12 @@ export default function Hoi1ExtendedLessonView({
                   >
                     {tab.glyph}
                   </span>
-                  <span className="max-w-full truncate text-[9px] sm:text-[10px] tracking-tight sm:tracking-normal min-[1680px]:text-xs leading-tight">{tab.label}</span>
+                  <span className="max-w-full truncate text-[9px] sm:text-[10px] xl:text-[11px] tracking-tight sm:tracking-normal min-[1680px]:text-xs leading-tight">{tab.label}</span>
                   {tab.id === 'challenge' && isEpisodeCompleted && (
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#95D5B2]" />
                   )}
                 </button>
+                </Fragment>
               );
             })}
           </div>
@@ -1641,38 +1640,9 @@ export default function Hoi1ExtendedLessonView({
           </div>
 
           <div className="shrink-0 px-3 py-2 lg:min-h-[72px] lg:flex lg:flex-col lg:justify-center bg-[#F5E8CD] border-t-2 border-[#B87D28]/60">
-          {/* Bottom 3 Primary Action Buttons & Progress */}
-          <div className="space-y-1.5">
-            <div className="grid grid-cols-3 gap-1.5">
-              <button
-                type="button"
-                onClick={handleSpeakWholeScene}
-                className="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full bg-[#5F7A61] hover:bg-[#4F6851] text-[#FAF3E3] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Volume2 className="w-4 h-4 shrink-0" />
-                <span>Nghe lại</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenWriting(getPrimaryStrokeChar(selectedVocab.hanzi))}
-                className="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full bg-[#B84233] hover:bg-[#9E3527] text-[#FAF3E3] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <PenTool className="w-4 h-4 shrink-0" />
-                <span>Học chữ &amp; Viết</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenExplore}
-                className="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full bg-[#C88A2E] hover:bg-[#AE7522] text-[#FAF3E3] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Compass className="w-4 h-4 shrink-0" />
-                <span>Khám phá</span>
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 text-[12px] text-[#4A301F]">
+          {/* Footer: progress + the one action not already in the comic toolbar */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 text-[12px] text-[#4A301F]">
               <span className="truncate">
                 Tiến độ HSK {hskLevel}:{' '}
                 <strong className="font-mono-tabular font-bold text-[#1F120A]">
@@ -1695,14 +1665,15 @@ export default function Hoi1ExtendedLessonView({
                     : 'Thiên tử Đại Đường'}
                 </strong>
               </span>
-              <button
-                type="button"
-                onClick={onSwitchToVN}
-                className="font-bold text-[#A33325] hover:text-[#7D2217] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Vào Hội thoại 1:1
-              </button>
             </div>
+            <button
+              type="button"
+              onClick={() => onOpenWriting(getPrimaryStrokeChar(selectedVocab.hanzi))}
+              className="inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-full bg-[#B84233] hover:bg-[#9E3527] text-[#FAF3E3] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <PenTool className="w-4 h-4 shrink-0" />
+              <span>Học chữ &amp; Viết</span>
+            </button>
           </div>
           </div>
         </div>
