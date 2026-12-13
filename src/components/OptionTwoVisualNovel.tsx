@@ -327,7 +327,7 @@ export default function OptionTwoVisualNovel({
   return (
     <section
       aria-label="Chế độ Hội Thoại 1:1 — Sân Khấu Visual Novel"
-      className="w-full max-w-[1360px] mx-auto"
+      className="w-full max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto"
     >
       {/* Workspace Context Bar: Back · Arc Toggle · Reputation · Tâm Ý · 5-Heroine Switcher & Outfit Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">

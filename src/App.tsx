@@ -616,7 +616,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col paper-grain text-[#1F120A]">
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#FAF3E3]/98 border-b border-[#3B2416]/18">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+        <div className="max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
@@ -740,7 +740,7 @@ export default function App() {
         data-testid="ta-course-topbar"
         className="border-b border-[#C88A2E]/30 bg-[#F5E9D2]/85"
       >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-2 flex flex-col items-stretch gap-1.5">
+        <div className="max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto px-4 sm:px-6 py-2 flex flex-col items-stretch gap-1.5">
           <div
             role="group"
             aria-label="Thanh chuyển nhanh cấp độ HSK 1 đến HSK 6"
@@ -1024,7 +1024,7 @@ export default function App() {
 
       {/* Quiet Editorial Footer with Bếp Trà 20 Phút Timer & Markdown Export */}
       <footer className="border-t border-[#3B2416]/18 bg-[#F3E5CA]/75 px-4 sm:px-6 py-4">
-        <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#4A301F]">
+        <div className="max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#4A301F]">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-bold text-[#1F120A]">
               <Coffee className="w-4 h-4 text-[#A46716]" />

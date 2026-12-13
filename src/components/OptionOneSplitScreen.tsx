@@ -454,7 +454,7 @@ export default function OptionOneSplitScreen({
   return (
     <section
       aria-label="Màn hình học chính — Truyện Tranh Động & Bối Cảnh Trường An"
-      className="w-full max-w-[1360px] mx-auto"
+      className="w-full max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto"
     >
       {/* Guided 4-Step Learning Flow Bar (Eliminates Vertical Pileup) */}
       <nav

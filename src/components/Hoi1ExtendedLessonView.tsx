@@ -518,7 +518,7 @@ export default function Hoi1ExtendedLessonView({
       data-testid="option1-split-grid"
       data-hoi1-page={currentPage.page}
       className={`grid grid-cols-1 ${
-        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:grid-cols-[minmax(0,16fr)_minmax(0,9fr)]'
+        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:max-xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:max-[1699px]:grid-cols-[minmax(0,16fr)_minmax(0,9fr)] min-[1700px]:grid-cols-[minmax(0,min(64%,max(55%,calc((100vh_-_390px)*4/3))))_minmax(0,1fr)]'
       } items-stretch rounded-2xl overflow-hidden border border-[#3B2416]/25 bg-[#FAF3E3] shadow-[0_18px_42px_rgba(59,36,22,0.12)]`}
     >
       {/* LEFT STAGE (~58.3%): 6-Scene Hồi 1 Interactive Story Comic with Slow Bamboo Scroll */}
