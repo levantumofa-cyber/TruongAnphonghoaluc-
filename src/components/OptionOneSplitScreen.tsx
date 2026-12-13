@@ -460,7 +460,7 @@ export default function OptionOneSplitScreen({
       <nav
         aria-label="Lộ trình 4 bước học mỗi Hồi"
         data-testid="learning-step-tabs"
-        className="mb-3.5 rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 p-1.5 shadow-[0_6px_18px_rgba(59,36,22,0.06)]"
+        className="mb-2.5 rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 p-1.5 shadow-[0_6px_18px_rgba(59,36,22,0.06)]"
       >
         <div role="tablist" className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
           <button
@@ -576,7 +576,7 @@ export default function OptionOneSplitScreen({
       </nav>
 
       {/* Compact Single-Row Episode & Audio Utility Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 mb-2.5 px-1">
         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#4A301F] min-w-0 max-w-full">
           <span className="font-bold text-[#1F120A]" data-testid="rank-display">
             {PROTAGONIST.name} · {rank.title}

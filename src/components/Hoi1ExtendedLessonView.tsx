@@ -519,17 +519,17 @@ export default function Hoi1ExtendedLessonView({
       data-testid="option1-split-grid"
       data-hoi1-page={currentPage.page}
       className={`grid grid-cols-1 ${
-        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:grid-cols-12'
+        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:grid-cols-[minmax(0,min(58.333%,max(50%,calc((100vh_-_400px)*4/3))))_minmax(0,1fr)]'
       } items-stretch rounded-2xl overflow-hidden border border-[#3B2416]/25 bg-[#FAF3E3] shadow-[0_18px_42px_rgba(59,36,22,0.12)]`}
     >
       {/* LEFT STAGE (~58.3%): 6-Scene Hồi 1 Interactive Story Comic with Slow Bamboo Scroll */}
       <div
         className={`${
-          focusMode ? 'lg:col-span-1' : 'lg:col-span-7 border-b lg:border-b-0 lg:border-r'
+          focusMode ? 'lg:col-span-1' : 'border-b lg:border-b-0 lg:border-r'
         } flex flex-col bg-[#1D120C] overflow-hidden border-[#3B2416]/25`}
       >
         {/* Top Utility Strip (Never Covers the Artwork's Speech Bubbles) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#1A100A] border-b border-[#B87D28]/35">
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 px-3 py-2 lg:min-h-[58px] bg-[#1A100A] border-b border-[#B87D28]/45">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -565,7 +565,7 @@ export default function Hoi1ExtendedLessonView({
               ) : (
                 <MessageSquare className="w-3.5 h-3.5 text-[#F5CF76]" />
               )}
-              <span>{showBubbles ? 'Ẩn bong bóng chữ' : 'Hiện bong bóng chữ'}</span>
+              <span className="lg:hidden min-[1400px]:inline">{showBubbles ? 'Ẩn bong bóng chữ' : 'Hiện bong bóng chữ'}</span>
             </button>
 
             <button
@@ -579,7 +579,7 @@ export default function Hoi1ExtendedLessonView({
               }`}
             >
               <Volume2 className="w-3.5 h-3.5" />
-              <span>Nghe cả cảnh</span>
+              <span className="lg:hidden min-[1400px]:inline">Nghe cả cảnh</span>
             </button>
 
             <button
@@ -815,7 +815,7 @@ export default function Hoi1ExtendedLessonView({
         </BambooScrollStage>
 
         {/* Scene jump bar sits right under the artwork */}
-        <div className="bg-[#F5E8CD] border-t-2 border-[#B87D28]/60 px-3 py-2">
+        <div className="bg-[#F5E8CD] border-t-2 border-[#B87D28]/60 px-3 py-2 lg:min-h-[72px] lg:flex lg:flex-col lg:justify-center">
           {/* Scene Quick Jump Bar (2-Act Switcher for 12-Scene Unified HSK Structure) */}
           <div className="pt-1 space-y-2">
             {totalPages === 12 && (
@@ -901,7 +901,7 @@ export default function Hoi1ExtendedLessonView({
       <div
         data-testid="hoi1-scene-explain-column"
         className={`${
-          focusMode ? 'lg:col-span-1' : 'lg:col-span-5 lg:relative lg:min-h-[520px]'
+          focusMode ? 'lg:col-span-1' : 'lg:relative lg:min-h-[480px]'
         } bg-[#FFFDF8] border-t-2 lg:border-t-0 border-[#B87D28]/75`}
       >
         <div
@@ -914,7 +914,7 @@ export default function Hoi1ExtendedLessonView({
             role="tablist"
             aria-label="Nội dung bài học"
             data-testid="hoi1-study-tabs"
-            className="ta-study-tabs shrink-0 flex items-stretch gap-0.5 sm:gap-1 px-1 sm:px-2 py-1.5 bg-[#1A100A] border-b border-[#B87D28]/45"
+            className="ta-study-tabs shrink-0 flex items-stretch gap-0.5 sm:gap-1 px-1 sm:px-2 py-1.5 lg:h-[58px] bg-[#1A100A] border-b border-[#B87D28]/45"
           >
             {(
               [
@@ -1188,7 +1188,7 @@ export default function Hoi1ExtendedLessonView({
                   <img
                     src={relic.imageUrl}
                     alt={relic.name}
-                    className={`w-full aspect-[4/3] object-cover transition duration-500 ${current.unlocked ? '' : 'grayscale brightness-50 blur-[1px]'}`}
+                    className={`w-full aspect-[16/10] xl:aspect-[16/9] object-cover transition duration-500 ${current.unlocked ? '' : 'grayscale brightness-50 blur-[1px]'}`}
                   />
                   <span className="absolute top-3 right-3 rotate-3 flex flex-col items-center rounded-md border-2 border-[#FFE9C2]/70 bg-[#9B2C1B] px-1.5 py-1.5 font-serif text-lg font-black leading-[1.1] text-[#FFE9C2] shadow-lg">
                     {Array.from(relic.hanzi.slice(-2)).map((ch, i) => (
@@ -1238,7 +1238,7 @@ export default function Hoi1ExtendedLessonView({
                         <img
                           src={item.relic.imageUrl}
                           alt={item.shortLabel}
-                          className={`w-full aspect-square object-cover ${item.unlocked ? '' : 'grayscale brightness-50'}`}
+                          className={`w-full aspect-[4/3] object-cover ${item.unlocked ? '' : 'grayscale brightness-50'}`}
                         />
                         <div className="px-2 py-1.5">
                           <p className="text-xs font-black text-[#FFE9C2] truncate">{item.shortLabel}</p>
@@ -1640,7 +1640,7 @@ export default function Hoi1ExtendedLessonView({
 
           </div>
 
-          <div className="shrink-0 px-3 py-2 bg-[#F5E8CD] border-t-2 border-[#B87D28]/60">
+          <div className="shrink-0 px-3 py-2 lg:min-h-[72px] lg:flex lg:flex-col lg:justify-center bg-[#F5E8CD] border-t-2 border-[#B87D28]/60">
           {/* Bottom 3 Primary Action Buttons & Progress */}
           <div className="space-y-1.5">
             <div className="grid grid-cols-3 gap-1.5">

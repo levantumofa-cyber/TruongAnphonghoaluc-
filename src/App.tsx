@@ -740,11 +740,11 @@ export default function App() {
         data-testid="ta-course-topbar"
         className="border-b border-[#C88A2E]/30 bg-[#F5E9D2]/85"
       >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-2 flex flex-col items-stretch gap-1.5">
           <div
             role="group"
             aria-label="Thanh chuyển nhanh cấp độ HSK 1 đến HSK 6"
-            className="flex flex-wrap items-center gap-1"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5"
           >
             {HSK_ROADMAP_6_PARTS.map((item, idx) => {
               const partNum = idx + 1;
@@ -802,7 +802,7 @@ export default function App() {
                       handleOpenExplore('coreExams', (partNum - 1) * 2 + 1);
                     }
                   }}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all whitespace-nowrap cursor-pointer ${
+                  className={`w-full min-w-0 truncate text-center px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all whitespace-nowrap cursor-pointer ${
                     isActive
                       ? isHsk6
                         ? 'bg-gradient-to-r from-[#13263E] to-[#0B1726] text-[#FFF8EB] border-[#F5CF76] shadow-[0_2px_10px_rgba(19,38,62,0.38)]'
@@ -951,7 +951,7 @@ export default function App() {
       </div>
 
       {/* Main Workspace: Finalized Option 1 (Main) & Option 2 (Hội Thoại 1:1 Visual Novel) */}
-      <main className="flex-1 px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 px-4 sm:px-6 py-3 sm:py-4">
         <ErrorBoundary
           scopeLabel={mode === 'main' ? 'OptionOneSplitScreen' : 'OptionTwoVisualNovel'}
           onReset={() => setMode('main')}
