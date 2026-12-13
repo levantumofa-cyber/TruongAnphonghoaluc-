@@ -576,9 +576,9 @@ export default function OptionOneSplitScreen({
       </nav>
 
       {/* Compact Single-Row Episode & Audio Utility Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 mb-2.5 px-1">
-        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#4A301F] min-w-0 max-w-full">
-          <span className="font-bold text-[#1F120A]" data-testid="rank-display">
+      <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 mb-2.5 px-1">
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 text-xs sm:text-sm text-[#4A301F] min-w-0 max-w-full xl:flex-1">
+          <span className="font-bold text-[#1F120A] whitespace-nowrap xl:truncate xl:min-w-0" data-testid="rank-display">
             {PROTAGONIST.name} · {rank.title}
           </span>
           <span aria-hidden="true">·</span>
@@ -589,7 +589,7 @@ export default function OptionOneSplitScreen({
           <label htmlFor="episode-select" className="sr-only">
             Chọn hồi học
           </label>
-          <div className="inline-flex items-center gap-1 w-full sm:w-auto max-w-full min-w-0">
+          <div className="inline-flex items-center gap-1 w-full sm:w-auto max-w-full min-w-0 xl:shrink-0">
             <button
               type="button"
               data-testid="prev-episode-btn"
@@ -604,7 +604,7 @@ export default function OptionOneSplitScreen({
               id="episode-select"
               value={episode.id}
               onChange={(e) => onSelectEpisode(Number(e.target.value))}
-              className="min-w-0 flex-1 sm:flex-none bg-[#FFFDF8] border border-[#3B2416]/30 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold text-[#1F120A] cursor-pointer sm:max-w-[310px]"
+              className="min-w-0 flex-1 sm:flex-none bg-[#FFFDF8] border border-[#3B2416]/30 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold text-[#1F120A] cursor-pointer sm:max-w-[310px] xl:max-w-[280px]"
             >
               {arcEpisodes.map((ep) => {
                 const done = arcCompletedIds.includes(ep.id);
@@ -629,13 +629,13 @@ export default function OptionOneSplitScreen({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-1.5 xl:shrink-0">
           <button
             type="button"
             onClick={onOpenHeroines}
             className="px-2.5 py-1.5 rounded-lg bg-[#FFFDF8] hover:bg-[#EFE0C2] border border-[#B87D28]/65 text-xs font-semibold text-[#1F120A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Hồng Nhan: {getHeroineById(activeHeroineId).name}
+            <span className="xl:hidden min-[1500px]:inline">Hồng Nhan: </span>{getHeroineById(activeHeroineId).name}
           </button>
 
           <button
@@ -644,7 +644,7 @@ export default function OptionOneSplitScreen({
             onClick={onOpenCast}
             className="px-2.5 py-1.5 rounded-lg bg-[#FFF8EB] hover:bg-[#EFE0C2] border border-[#992425]/45 text-xs font-semibold text-[#992425] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Tuyến Nhân Vật (12)
+            Nhân Vật (12)
           </button>
 
           {onOpenSrs && (
@@ -654,7 +654,7 @@ export default function OptionOneSplitScreen({
               onClick={onOpenSrs}
               className="px-2.5 py-1.5 rounded-lg bg-[#ECF6F0] hover:bg-[#D5ECDF] border border-[#28664B]/50 text-xs font-bold text-[#1E4F3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Thẻ Nhớ SRS (2.400)
+              Thẻ SRS (2.400)
             </button>
           )}
 
@@ -663,7 +663,7 @@ export default function OptionOneSplitScreen({
             onClick={onOpenTones}
             className="px-2.5 py-1.5 rounded-lg bg-[#EFE0C2] hover:bg-[#E4CCA1] border border-[#3B2416]/25 text-xs font-semibold text-[#1F120A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            4 Thanh Điệu
+            Thanh Điệu
           </button>
 
           <div

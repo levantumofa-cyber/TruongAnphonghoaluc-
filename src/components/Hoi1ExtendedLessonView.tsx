@@ -1642,8 +1642,8 @@ export default function Hoi1ExtendedLessonView({
           <div className="shrink-0 px-3 py-2 lg:min-h-[72px] lg:flex lg:flex-col lg:justify-center bg-[#F5E8CD] border-t-2 border-[#B87D28]/60">
           {/* Footer: progress + the one action not already in the comic toolbar */}
           <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 text-[12px] text-[#4A301F]">
-              <span className="truncate">
+            <div className="min-w-0 flex-1 text-[12px] leading-snug text-[#4A301F]">
+              <span className="block truncate">
                 Tiến độ HSK {hskLevel}:{' '}
                 <strong className="font-mono-tabular font-bold text-[#1F120A]">
                   {hskLevel === 6
@@ -1657,8 +1657,10 @@ export default function Hoi1ExtendedLessonView({
                           : hskLevel === 2
                             ? activeArcCompletedIds.filter((id) => id >= 13 && id < 13 + totalArcEpisodes).length
                             : activeArcCompletedIds.filter((id) => id <= totalArcEpisodes).length}/{totalArcEpisodes} hồi
-                </strong>{' '}
-                · Kế tiếp:{' '}
+                </strong>
+              </span>
+              <span className="block truncate">
+                Kế tiếp:{' '}
                 <strong className="font-semibold text-[#1F120A]">
                   {rank.nextRankTitle
                     ? `${rank.nextRankTitle} (${rank.nextThreshold} đ)`
