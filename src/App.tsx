@@ -6,7 +6,8 @@ import ErrorBoundary from './components/ErrorBoundary';
 import OptionOneSplitScreen from './components/OptionOneSplitScreen';
 import TangBgmPlayer from './components/TangBgmPlayer';
 import { useFirebase } from './contexts/FirebaseContext';
-import { HSK1_EPISODES, HSK_ROADMAP_6_PARTS, type SpeechSpeed } from './data/changanData';
+import { HSK1_EPISODES, type SpeechSpeed } from './data/changanData';
+import BrocadePouchMenu from './components/BrocadePouchMenu';
 import { PROTAGONIST, getHeroineById, type HeroineId } from './data/heroinesData';
 
 const ExploreDrawer = lazy(() => import('./components/ExploreDrawer'));
@@ -670,7 +671,137 @@ export default function App() {
           </nav>
 
           {/* Zone 3: 1 Primary CTA Button — Launches Option 2 Visual Novel 1:1 Dialogue */}
-          <div className="shrink-0">
+          <div className="shrink-0 flex items-center gap-2">
+            <BrocadePouchMenu
+              testId="an-thu-btn"
+              glyph="案"
+              label={
+                <>
+                  <span className="hidden sm:inline">Án thư</span>
+                  {(teaRunning || teaSeconds === 0) && (
+                    <span className="font-mono-tabular sm:ml-1.5 text-[#A33325]">{formatTeaTimer(teaSeconds)}</span>
+                  )}
+                </>
+              }
+              items={[]}
+              footer={
+                  <div data-testid="ta-course-topbar" className="flex flex-col items-start gap-2">
+                    {/* Tang Dynasty Ambient Background Music (4 Selectable Pentatonic Tracks) */}
+                    <TangBgmPlayer />
+
+                    {/* Gemini AI Voice vs Browser Fast Voice Toggle */}
+                    <button
+                      type="button"
+                      data-testid="tts-mode-toggle"
+                      aria-pressed={ttsMode === 'gemini'}
+                      title={
+                        ttsMode === 'gemini'
+                          ? 'Đang dùng giọng đọc Gemini AI chuẩn tự nhiên (bấm để chuyển giọng máy)'
+                          : 'Đang dùng giọng trình duyệt nhanh (bấm để bật giọng Gemini AI)'
+                      }
+                      onClick={() => {
+                        const next: TtsEngineMode = ttsMode === 'gemini' ? 'browser' : 'gemini';
+                        setTtsMode(next);
+                        saveTtsMode(next);
+                      }}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors whitespace-nowrap cursor-pointer ${
+                        ttsMode === 'gemini'
+                          ? 'bg-[#B84233] text-[#FFFDF8] border-[#B84233] shadow-xs'
+                          : 'bg-[#FFFDF8] hover:bg-[#EFE0C2] text-[#1F120A] border-[#3B2416]/25'
+                      }`}
+                    >
+                      {ttsMode === 'gemini' ? (
+                        <Sparkles className="w-3 h-3" />
+                      ) : (
+                        <Volume2 className="w-3 h-3" />
+                      )}
+                      <span>{ttsMode === 'gemini' ? 'Giọng Gemini AI' : 'Giọng máy'}</span>
+                    </button>
+
+                    {/* 20-Minute Daily Study Timer Chip */}
+                    <div className="inline-flex items-center gap-1.5 bg-[#FFF8EB] border border-[#C18B2C] text-[#5B3C11] pl-2.5 pr-1 py-0.5 rounded-full text-[11px] font-bold">
+                      <Coffee className="w-3.5 h-3.5 text-[#A46716]" />
+                      <span id="taTimerDisplay" className="font-mono-tabular text-[#1F120A]">
+                        {formatTeaTimer(teaSeconds)}
+                      </span>
+                      <button
+                        type="button"
+                        data-testid="topbar-timer-toggle"
+                        onClick={() => setTeaRunning((prev) => !prev)}
+                        className="px-2 py-0.5 rounded-full bg-[#3B2416] hover:bg-[#992425] text-[#FFF8EB] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        {teaSeconds === 0
+                          ? 'Xong 20p ✓'
+                          : teaRunning
+                            ? 'Tạm dừng'
+                            : 'Bắt đầu 20p'}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="tea-planner-open-btn"
+                        onClick={() => setTeaPlannerOpen(true)}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#992425] hover:bg-[#B22B2C] text-[#FFF8EB] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+                        title="Mở Cố vấn Bếp Trà 20 Phút cá nhân hóa bằng AI"
+                      >
+                        <Sparkles className="w-3 h-3 text-[#FFD166]" />
+                        <span>Cố vấn AI</span>
+                      </button>
+                    </div>
+
+                    {/* Focus Mode (Hide/Show Right Sidebar) */}
+                    <button
+                      type="button"
+                      data-testid="focus-mode-toggle"
+                      aria-pressed={focusMode}
+                      onClick={() => setFocusMode((prev) => !prev)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors whitespace-nowrap cursor-pointer ${
+                        focusMode
+                          ? 'bg-[#28664B] text-[#FFFDF8] border-[#28664B]'
+                          : 'bg-[#FFFDF8] hover:bg-[#EFE0C2] text-[#1F120A] border-[#3B2416]/25'
+                      }`}
+                    >
+                      {focusMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                      <span>{focusMode ? 'Thoát Tập trung' : 'Tập trung'}</span>
+                    </button>
+
+                    {/* Cloud Account & Progress Sync (Google Sign-In + Firestore) */}
+                    {user ? (
+                      <div className="inline-flex items-center gap-1 bg-[#FFFDF8] border border-[#28664B]/55 rounded-full pl-2.5 pr-1 py-0.5 text-[11px] font-bold text-[#1F120A]">
+                        {syncState === 'syncing' ? (
+                          <Loader2 className="w-3.5 h-3.5 text-[#A46716] animate-spin shrink-0" />
+                        ) : (
+                          <CloudCheck className="w-3.5 h-3.5 text-[#28664B] shrink-0" />
+                        )}
+                        <span className="max-w-[96px] truncate" title={user.email ?? user.displayName ?? 'Đã đồng bộ'}>
+                          {syncState === 'syncing' ? 'Đang đồng bộ...' : user.displayName?.split(' ')[0] || 'Đã đồng bộ'}
+                        </span>
+                        <button
+                          type="button"
+                          data-testid="cloud-signout-btn"
+                          onClick={() => void signOutUser()}
+                          aria-label="Đăng xuất đồng bộ đám mây"
+                          title="Đăng xuất tài khoản đồng bộ"
+                          className="p-1 rounded-full hover:bg-[#F3E5CA] text-[#6B4C35] hover:text-[#B84233] cursor-pointer"
+                        >
+                          <LogOut className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        data-testid="cloud-auth-btn"
+                        disabled={!authReady}
+                        onClick={() => void signInWithGoogle()}
+                        title={authError || 'Đăng nhập Google để lưu và đồng bộ tiến độ học HSK 1–6 lên đám mây'}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFDF8] hover:bg-[#EFE0C2] border border-[#22577A]/45 text-[#163B54] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        <Cloud className="w-3.5 h-3.5 text-[#22577A]" />
+                        <span>Đồng bộ Cloud</span>
+                      </button>
+                    )}
+                  </div>
+              }
+            />
             <button
               type="button"
               onClick={() => setMode((prev) => (prev === 'dialogue1v1' ? 'main' : 'dialogue1v1'))}
@@ -681,7 +812,7 @@ export default function App() {
               }`}
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
-              <span>{mode === 'dialogue1v1' ? 'Quay Về Học Chính' : 'Hội Thoại 1:1'}</span>
+              <span className="hidden xl:inline">{mode === 'dialogue1v1' ? 'Quay Về Học Chính' : 'Hội Thoại 1:1'}</span>
             </button>
           </div>
         </div>
@@ -732,222 +863,6 @@ export default function App() {
         >
           Hội Thoại 1:1
         </button>
-      </div>
-
-      {/* TruongAnUIPolisher Course Bar: HSK 1–6 Quick Switcher · 20-Min Session Timer · Focus Mode */}
-      <div
-        id="taCourseTopBar"
-        data-testid="ta-course-topbar"
-        className="border-b border-[#C88A2E]/30 bg-[#F5E9D2]/85"
-      >
-        <div className="max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto px-4 sm:px-6 py-2 flex flex-col items-stretch gap-1.5">
-          <div
-            role="group"
-            aria-label="Thanh chuyển nhanh cấp độ HSK 1 đến HSK 6"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5"
-          >
-            {HSK_ROADMAP_6_PARTS.map((item, idx) => {
-              const partNum = idx + 1;
-              const isHsk1 = partNum === 1;
-              const isHsk2 = partNum === 2;
-              const isHsk3 = partNum === 3;
-              const isHsk4 = partNum === 4;
-              const isHsk5 = partNum === 5;
-              const isHsk6 = partNum === 6;
-              const isActive =
-                (isHsk1 && activeArc === 'hsk1') ||
-                (isHsk2 && activeArc === 'hsk2') ||
-                (isHsk3 && activeArc === 'hsk3') ||
-                (isHsk4 && activeArc === 'hsk4') ||
-                (isHsk5 && activeArc === 'hsk5') ||
-                (isHsk6 && activeArc === 'hsk6');
-              const isPlayable = isHsk1 || isHsk2 || isHsk3 || isHsk4 || isHsk5 || isHsk6;
-              const shortTitle = item.title.replace(/^Thiên\s+\d+:\s*/i, '');
-              return (
-                <button
-                  key={item.level}
-                  type="button"
-                  data-testid={`course-pill-hsk${partNum}`}
-                  title={
-                    isHsk6
-                      ? `${item.level}: ${shortTitle} · Học tương tác 12 Hồi (600 từ mới · tích lũy 2.400 từ + 4 kỹ năng)`
-                      : isHsk5
-                        ? `${item.level}: ${shortTitle} · Học tương tác 12 Hồi (600 từ mới · tích lũy 1.800 từ + 4 kỹ năng)`
-                        : isHsk4
-                          ? `${item.level}: ${shortTitle} · Học tương tác 12 Hồi (600 từ mới · tích lũy 1.200 từ + 4 kỹ năng)`
-                          : isHsk3
-                            ? `${item.level}: ${shortTitle} · Học tương tác 12 Hồi (300 từ + 4 kỹ năng)`
-                            : `${item.level}: ${shortTitle}`
-                  }
-                  onClick={() => {
-                    if (isHsk1) {
-                      handleSelectArc('hsk1');
-                      setMode('main');
-                    } else if (isHsk2) {
-                      handleSelectArc('hsk2');
-                      setMode('main');
-                    } else if (isHsk3) {
-                      handleSelectArc('hsk3');
-                      setMode('main');
-                    } else if (isHsk4) {
-                      handleSelectArc('hsk4');
-                      setMode('main');
-                    } else if (isHsk5) {
-                      handleSelectArc('hsk5');
-                      setMode('main');
-                    } else if (isHsk6) {
-                      handleSelectArc('hsk6');
-                      setMode('main');
-                    } else {
-                      handleOpenExplore('coreExams', (partNum - 1) * 2 + 1);
-                    }
-                  }}
-                  className={`w-full min-w-0 truncate text-center px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all whitespace-nowrap cursor-pointer ${
-                    isActive
-                      ? isHsk6
-                        ? 'bg-gradient-to-r from-[#13263E] to-[#0B1726] text-[#FFF8EB] border-[#F5CF76] shadow-[0_2px_10px_rgba(19,38,62,0.38)]'
-                        : isHsk5
-                          ? 'bg-gradient-to-r from-[#581C4C] to-[#2E0D28] text-[#FFF8EB] border-[#F3C969] shadow-[0_2px_10px_rgba(88,28,76,0.36)]'
-                          : isHsk4
-                            ? 'bg-gradient-to-r from-[#7C2D12] to-[#4A1A0A] text-[#FFF8EB] border-[#E5B85B] shadow-[0_2px_8px_rgba(124,45,18,0.32)]'
-                            : isHsk3
-                              ? 'bg-gradient-to-r from-[#22577A] to-[#163B54] text-[#FFF8EB] border-[#D7A348] shadow-[0_2px_8px_rgba(34,87,122,0.28)]'
-                              : 'bg-gradient-to-r from-[#992425] to-[#6E191A] text-[#FFF8EB] border-[#C18B2C] shadow-[0_2px_8px_rgba(153,36,37,0.24)]'
-                      : isPlayable
-                        ? isHsk6
-                          ? 'bg-[#FFFDF8] hover:bg-[#EBF2FA] text-[#13263E] border-[#13263E]/55'
-                          : isHsk5
-                            ? 'bg-[#FFFDF8] hover:bg-[#F5E8F1] text-[#581C4C] border-[#581C4C]/55'
-                            : isHsk4
-                              ? 'bg-[#FFFDF8] hover:bg-[#F8EAE2] text-[#7C2D12] border-[#7C2D12]/55'
-                              : isHsk3
-                                ? 'bg-[#FFFDF8] hover:bg-[#E7F1F6] text-[#163B54] border-[#22577A]/55'
-                                : 'bg-[#FFFDF8] hover:bg-[#F7EBD4] text-[#241C18] border-[#C88A2E]/55'
-                        : 'bg-[#FFFDF8]/70 hover:bg-[#F7EBD4] text-[#5C3D24] border-[#E2D1B5]'
-                  }`}
-                >
-                  {isPlayable ? `${item.level}: ${shortTitle}` : item.level}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
-            {/* Tang Dynasty Ambient Background Music (4 Selectable Pentatonic Tracks) */}
-            <TangBgmPlayer />
-
-            {/* Gemini AI Voice vs Browser Fast Voice Toggle */}
-            <button
-              type="button"
-              data-testid="tts-mode-toggle"
-              aria-pressed={ttsMode === 'gemini'}
-              title={
-                ttsMode === 'gemini'
-                  ? 'Đang dùng giọng đọc Gemini AI chuẩn tự nhiên (bấm để chuyển giọng máy)'
-                  : 'Đang dùng giọng trình duyệt nhanh (bấm để bật giọng Gemini AI)'
-              }
-              onClick={() => {
-                const next: TtsEngineMode = ttsMode === 'gemini' ? 'browser' : 'gemini';
-                setTtsMode(next);
-                saveTtsMode(next);
-              }}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors whitespace-nowrap cursor-pointer ${
-                ttsMode === 'gemini'
-                  ? 'bg-[#B84233] text-[#FFFDF8] border-[#B84233] shadow-xs'
-                  : 'bg-[#FFFDF8] hover:bg-[#EFE0C2] text-[#1F120A] border-[#3B2416]/25'
-              }`}
-            >
-              {ttsMode === 'gemini' ? (
-                <Sparkles className="w-3 h-3" />
-              ) : (
-                <Volume2 className="w-3 h-3" />
-              )}
-              <span>{ttsMode === 'gemini' ? 'Giọng Gemini AI' : 'Giọng máy'}</span>
-            </button>
-
-            {/* 20-Minute Daily Study Timer Chip */}
-            <div className="inline-flex items-center gap-1.5 bg-[#FFF8EB] border border-[#C18B2C] text-[#5B3C11] pl-2.5 pr-1 py-0.5 rounded-full text-[11px] font-bold">
-              <Coffee className="w-3.5 h-3.5 text-[#A46716]" />
-              <span id="taTimerDisplay" className="font-mono-tabular text-[#1F120A]">
-                {formatTeaTimer(teaSeconds)}
-              </span>
-              <button
-                type="button"
-                data-testid="topbar-timer-toggle"
-                onClick={() => setTeaRunning((prev) => !prev)}
-                className="px-2 py-0.5 rounded-full bg-[#3B2416] hover:bg-[#992425] text-[#FFF8EB] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {teaSeconds === 0
-                  ? 'Xong 20p ✓'
-                  : teaRunning
-                    ? 'Tạm dừng'
-                    : 'Bắt đầu 20p'}
-              </button>
-              <button
-                type="button"
-                data-testid="tea-planner-open-btn"
-                onClick={() => setTeaPlannerOpen(true)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#992425] hover:bg-[#B22B2C] text-[#FFF8EB] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
-                title="Mở Cố vấn Bếp Trà 20 Phút cá nhân hóa bằng AI"
-              >
-                <Sparkles className="w-3 h-3 text-[#FFD166]" />
-                <span>Cố vấn AI</span>
-              </button>
-            </div>
-
-            {/* Focus Mode (Hide/Show Right Sidebar) */}
-            <button
-              type="button"
-              data-testid="focus-mode-toggle"
-              aria-pressed={focusMode}
-              onClick={() => setFocusMode((prev) => !prev)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors whitespace-nowrap cursor-pointer ${
-                focusMode
-                  ? 'bg-[#28664B] text-[#FFFDF8] border-[#28664B]'
-                  : 'bg-[#FFFDF8] hover:bg-[#EFE0C2] text-[#1F120A] border-[#3B2416]/25'
-              }`}
-            >
-              {focusMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-              <span>{focusMode ? 'Thoát Tập trung' : 'Tập trung'}</span>
-            </button>
-
-            {/* Cloud Account & Progress Sync (Google Sign-In + Firestore) */}
-            {user ? (
-              <div className="inline-flex items-center gap-1 bg-[#FFFDF8] border border-[#28664B]/55 rounded-full pl-2.5 pr-1 py-0.5 text-[11px] font-bold text-[#1F120A]">
-                {syncState === 'syncing' ? (
-                  <Loader2 className="w-3.5 h-3.5 text-[#A46716] animate-spin shrink-0" />
-                ) : (
-                  <CloudCheck className="w-3.5 h-3.5 text-[#28664B] shrink-0" />
-                )}
-                <span className="max-w-[96px] truncate" title={user.email ?? user.displayName ?? 'Đã đồng bộ'}>
-                  {syncState === 'syncing' ? 'Đang đồng bộ...' : user.displayName?.split(' ')[0] || 'Đã đồng bộ'}
-                </span>
-                <button
-                  type="button"
-                  data-testid="cloud-signout-btn"
-                  onClick={() => void signOutUser()}
-                  aria-label="Đăng xuất đồng bộ đám mây"
-                  title="Đăng xuất tài khoản đồng bộ"
-                  className="p-1 rounded-full hover:bg-[#F3E5CA] text-[#6B4C35] hover:text-[#B84233] cursor-pointer"
-                >
-                  <LogOut className="w-3 h-3" />
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                data-testid="cloud-auth-btn"
-                disabled={!authReady}
-                onClick={() => void signInWithGoogle()}
-                title={authError || 'Đăng nhập Google để lưu và đồng bộ tiến độ học HSK 1–6 lên đám mây'}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFDF8] hover:bg-[#EFE0C2] border border-[#22577A]/45 text-[#163B54] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <Cloud className="w-3.5 h-3.5 text-[#22577A]" />
-                <span>Đồng bộ Cloud</span>
-              </button>
-            )}
-          </div>
-        </div>
       </div>
 
       {/* Main Workspace: Finalized Option 1 (Main) & Option 2 (Hội Thoại 1:1 Visual Novel) */}

@@ -522,3 +522,13 @@ dialog.ta-native-dialog::backdrop {
 
 
 
+
+/* Official-rank seal: stamp-down when the learner is promoted */
+@keyframes ta-seal-stamp {
+  0% { transform: scale(1.9) rotate(-12deg); opacity: 0; }
+  55% { transform: scale(0.92) rotate(2deg); opacity: 1; }
+  75% { transform: scale(1.06) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.ta-seal-stamp { animation: ta-seal-stamp 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@media (prefers-reduced-motion: reduce) { .ta-seal-stamp { animation: none; } }

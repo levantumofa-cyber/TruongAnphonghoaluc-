@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
+import ChangAnWardMap from './ChangAnWardMap';
+import BrocadePouchMenu from './BrocadePouchMenu';
 import {
   ArrowRight,
   BookOpen,
@@ -457,12 +459,26 @@ export default function OptionOneSplitScreen({
       className="w-full max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto"
     >
       {/* Guided 4-Step Learning Flow Bar (Eliminates Vertical Pileup) */}
+      <div
+        data-testid="learning-bar"
+        className="mb-2.5 flex flex-wrap xl:flex-nowrap items-center gap-2 rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 p-1.5 shadow-[0_6px_18px_rgba(59,36,22,0.06)]"
+      >
+      <ChangAnWardMap
+        activeArc={activeArc}
+        episodes={arcEpisodes}
+        completedIds={arcCompletedIds}
+        currentId={episode.id}
+        prevId={prevArcEpisode ? prevArcEpisode.id : null}
+        nextId={nextArcEpisode ? nextArcEpisode.id : null}
+        onSelectEpisode={onSelectEpisode}
+        onSelectArc={_onSelectArc}
+      />
       <nav
         aria-label="Lộ trình 4 bước học mỗi Hồi"
         data-testid="learning-step-tabs"
-        className="mb-2.5 rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 p-1.5 shadow-[0_6px_18px_rgba(59,36,22,0.06)]"
+        className="order-last w-full xl:order-none xl:w-auto xl:flex-1 min-w-0"
       >
-        <div role="tablist" className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
+        <div role="tablist" className="grid grid-cols-4 gap-1">
           <button
             type="button"
             role="tab"
@@ -472,14 +488,14 @@ export default function OptionOneSplitScreen({
               setComicOnlyView(false);
               setLearningStep('lesson');
             }}
-            className={`flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
               learningStep === 'lesson'
                 ? 'bg-gradient-to-r from-[#8E2323] to-[#6E191A] text-[#FFFDF8] shadow-sm'
                 : 'text-[#3B2416] hover:bg-[#F5E8CD]'
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold shrink-0 ${
+              className={`w-5 h-5 rounded-full hidden sm:inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold shrink-0 ${
                 learningStep === 'lesson'
                   ? 'bg-[#D7A348] text-[#1F120A]'
                   : 'bg-[#EFE0C2] text-[#5C3A21]'
@@ -488,7 +504,7 @@ export default function OptionOneSplitScreen({
               1
             </span>
             <BookOpen className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
-            <span className="truncate">Bài Học & Từ Mới</span>
+            <span className="truncate">Bài học</span>
           </button>
 
           <button
@@ -500,14 +516,14 @@ export default function OptionOneSplitScreen({
               setComicOnlyView(false);
               setLearningStep('comic');
             }}
-            className={`flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
               learningStep === 'comic'
                 ? 'bg-gradient-to-r from-[#8E2323] to-[#6E191A] text-[#FFFDF8] shadow-sm'
                 : 'text-[#3B2416] hover:bg-[#F5E8CD]'
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold shrink-0 ${
+              className={`w-5 h-5 rounded-full hidden sm:inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold shrink-0 ${
                 learningStep === 'comic'
                   ? 'bg-[#D7A348] text-[#1F120A]'
                   : 'bg-[#EFE0C2] text-[#5C3A21]'
@@ -516,7 +532,7 @@ export default function OptionOneSplitScreen({
               2
             </span>
             <ScrollText className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
-            <span className="truncate">Truyện 5 Trang & Thẻ Tre</span>
+            <span className="truncate">Truyện tranh</span>
           </button>
 
           <button
@@ -528,14 +544,14 @@ export default function OptionOneSplitScreen({
               setComicOnlyView(false);
               setLearningStep('practice');
             }}
-            className={`flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
               learningStep === 'practice'
                 ? 'bg-gradient-to-r from-[#8E2323] to-[#6E191A] text-[#FFFDF8] shadow-sm'
                 : 'text-[#3B2416] hover:bg-[#F5E8CD]'
             }`}
           >
             <span
-              className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold shrink-0 ${
+              className={`w-5 h-5 rounded-full hidden sm:inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold shrink-0 ${
                 learningStep === 'practice'
                   ? 'bg-[#D7A348] text-[#1F120A]'
                   : 'bg-[#EFE0C2] text-[#5C3A21]'
@@ -544,7 +560,7 @@ export default function OptionOneSplitScreen({
               3
             </span>
             <Layers className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
-            <span className="truncate">Luyện Tập & Sổ Lỗi</span>
+            <span className="truncate">Luyện tập</span>
             {mistakes.length > 0 && (
               <span
                 className={`ml-auto px-1.5 py-0.5 rounded-full text-[10px] font-mono-tabular font-bold shrink-0 ${
@@ -564,137 +580,57 @@ export default function OptionOneSplitScreen({
             aria-selected={false}
             data-testid="step-tab-vn"
             onClick={onSwitchToVN}
-            className="flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-bold text-[#3B2416] hover:bg-[#F5E8CD] transition-all cursor-pointer"
+            className="flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold text-[#3B2416] hover:bg-[#F5E8CD] transition-all cursor-pointer"
           >
-            <span className="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold bg-[#EFE0C2] text-[#5C3A21] shrink-0">
+            <span className="w-5 h-5 rounded-full hidden sm:inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold bg-[#EFE0C2] text-[#5C3A21] shrink-0">
               4
             </span>
             <MessageSquare className="w-3.5 h-3.5 shrink-0 hidden sm:inline text-[#A33325]" />
-            <span className="truncate">Hội Thoại 1:1</span>
+            <span className="truncate">Hội thoại 1:1</span>
           </button>
         </div>
       </nav>
-
-      {/* Compact Single-Row Episode & Audio Utility Bar */}
-      <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 mb-2.5 px-1">
-        <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 text-xs sm:text-sm text-[#4A301F] min-w-0 max-w-full xl:flex-1">
-          <span className="font-bold text-[#1F120A] whitespace-nowrap xl:truncate xl:min-w-0" data-testid="rank-display">
-            {PROTAGONIST.name} · {rank.title}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono-tabular font-semibold text-[#A33325]" data-testid="reputation-display">
-            {reputation} đ
-          </span>
-          <span aria-hidden="true">·</span>
-          <label htmlFor="episode-select" className="sr-only">
-            Chọn hồi học
-          </label>
-          <div className="inline-flex items-center gap-1 w-full sm:w-auto max-w-full min-w-0 xl:shrink-0">
-            <button
-              type="button"
-              data-testid="prev-episode-btn"
-              disabled={!prevArcEpisode}
-              onClick={() => prevArcEpisode && onSelectEpisode(prevArcEpisode.id)}
-              aria-label="Hồi trước"
-              className="w-7 h-7 shrink-0 rounded-lg bg-[#FFFDF8] hover:bg-[#EFE0C2] disabled:opacity-40 border border-[#3B2416]/30 flex items-center justify-center text-[#1F120A] cursor-pointer disabled:cursor-not-allowed"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <select
-              id="episode-select"
-              value={episode.id}
-              onChange={(e) => onSelectEpisode(Number(e.target.value))}
-              className="min-w-0 flex-1 sm:flex-none bg-[#FFFDF8] border border-[#3B2416]/30 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold text-[#1F120A] cursor-pointer sm:max-w-[310px] xl:max-w-[280px]"
-            >
-              {arcEpisodes.map((ep) => {
-                const done = arcCompletedIds.includes(ep.id);
-                return (
-                  <option key={ep.id} value={ep.id}>
-                    {ep.title}
-                    {done ? ' ✓' : ''}
-                  </option>
-                );
-              })}
-            </select>
-            <button
-              type="button"
-              data-testid="next-episode-btn"
-              disabled={!nextArcEpisode}
-              onClick={() => nextArcEpisode && onSelectEpisode(nextArcEpisode.id)}
-              aria-label="Hồi tiếp theo"
-              className="w-7 h-7 shrink-0 rounded-lg bg-[#FFFDF8] hover:bg-[#EFE0C2] disabled:opacity-40 border border-[#3B2416]/30 flex items-center justify-center text-[#1F120A] cursor-pointer disabled:cursor-not-allowed"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap xl:flex-nowrap items-center gap-1.5 xl:shrink-0">
-          <button
-            type="button"
-            onClick={onOpenHeroines}
-            className="px-2.5 py-1.5 rounded-lg bg-[#FFFDF8] hover:bg-[#EFE0C2] border border-[#B87D28]/65 text-xs font-semibold text-[#1F120A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span className="xl:hidden min-[1500px]:inline">Hồng Nhan: </span>{getHeroineById(activeHeroineId).name}
-          </button>
-
-          <button
-            type="button"
-            data-testid="open-supporting-cast-btn"
-            onClick={onOpenCast}
-            className="px-2.5 py-1.5 rounded-lg bg-[#FFF8EB] hover:bg-[#EFE0C2] border border-[#992425]/45 text-xs font-semibold text-[#992425] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Nhân Vật (12)
-          </button>
-
-          {onOpenSrs && (
-            <button
-              type="button"
-              data-testid="open-srs-flashcards-btn"
-              onClick={onOpenSrs}
-              className="px-2.5 py-1.5 rounded-lg bg-[#ECF6F0] hover:bg-[#D5ECDF] border border-[#28664B]/50 text-xs font-bold text-[#1E4F3A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Thẻ SRS (2.400)
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={onOpenTones}
-            className="px-2.5 py-1.5 rounded-lg bg-[#EFE0C2] hover:bg-[#E4CCA1] border border-[#3B2416]/25 text-xs font-semibold text-[#1F120A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Thanh Điệu
-          </button>
-
+      <div className="flex items-center gap-1.5 shrink-0 ml-auto xl:ml-0">
+      <BrocadePouchMenu
+        testId="brocade-pouch-btn"
+        glyph="囊"
+        label="Túi gấm"
+        items={[
+          { key: 'heroine', glyph: '红', label: `Hồng Nhan: ${getHeroineById(activeHeroineId).name}`, hint: 'Chọn người đồng hành', onClick: onOpenHeroines },
+          { key: 'cast', glyph: '人', label: 'Nhân vật (12)', hint: 'Tuyến nhân vật Trường An', testId: 'open-supporting-cast-btn', onClick: onOpenCast },
+          ...(onOpenSrs ? [{ key: 'srs', glyph: '卡', label: 'Thẻ nhớ SRS (2.400)', hint: 'Ôn thẻ đến hạn hôm nay', testId: 'open-srs-flashcards-btn', onClick: onOpenSrs }] : []),
+          { key: 'tones', glyph: '声', label: 'Bốn thanh điệu', hint: 'Luyện thanh & biến điệu', onClick: onOpenTones },
+        ]}
+      />
           <div
-            className="inline-flex items-center p-0.5 rounded-lg bg-[#EFE0C2] border border-[#3B2416]/25"
-            role="group"
-            aria-label="Tốc độ phát âm tiếng Trung"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeSpeed(0.75)}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                speed === 0.75
-                  ? 'bg-[#1F120A] text-[#FFFDF8]'
-                  : 'text-[#3B2416] hover:text-[#1F120A]'
-              }`}
-            >
-              0.75x
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeSpeed(1.0)}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                speed === 1.0
-                  ? 'bg-[#1F120A] text-[#FFFDF8]'
-                  : 'text-[#3B2416] hover:text-[#1F120A]'
-              }`}
-            >
-              1.0x
-            </button>
-          </div>
-        </div>
+        className="inline-flex items-center p-0.5 rounded-lg bg-[#EFE0C2] border border-[#3B2416]/25"
+        role="group"
+        aria-label="Tốc độ phát âm tiếng Trung"
+      >
+        <button
+          type="button"
+          onClick={() => onChangeSpeed(0.75)}
+          className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            speed === 0.75
+              ? 'bg-[#1F120A] text-[#FFFDF8]'
+              : 'text-[#3B2416] hover:text-[#1F120A]'
+          }`}
+        >
+          0.75x
+        </button>
+        <button
+          type="button"
+          onClick={() => onChangeSpeed(1.0)}
+          className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            speed === 1.0
+              ? 'bg-[#1F120A] text-[#FFFDF8]'
+              : 'text-[#3B2416] hover:text-[#1F120A]'
+          }`}
+        >
+          1.0x
+        </button>
+      </div>
+      </div>
       </div>
 
       {/* BƯỚC 1: Main 60/40 Interactive Split-Screen Frame (Hồi 1 & Hồi 2 use 6-Scene Extended Story Comic) */}

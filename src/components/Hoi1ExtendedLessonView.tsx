@@ -24,6 +24,7 @@ import {
 import { PROTAGONIST } from '../data/heroinesData';
 import { TANG_RELICS } from '../data/worldAssets';
 import { ancientSfx, BAMBOO_SCROLL_TIMINGS } from '../utils/ancientSound';
+import QuanPhamSeal from './QuanPhamSeal';
 import { evaluateSocraticAnswer, getRankByReputation } from '../utils/learningEngine';
 import { speakChinese } from '../utils/speech';
 import type { MistakeRecord } from '../utils/studioEngine';
@@ -518,7 +519,7 @@ export default function Hoi1ExtendedLessonView({
       data-testid="option1-split-grid"
       data-hoi1-page={currentPage.page}
       className={`grid grid-cols-1 ${
-        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:max-xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:max-[1699px]:grid-cols-[minmax(0,16fr)_minmax(0,9fr)] min-[1700px]:grid-cols-[minmax(0,min(64%,max(55%,calc((100vh_-_390px)*4/3))))_minmax(0,1fr)]'
+        focusMode ? 'lg:grid-cols-1 max-w-[960px] mx-auto' : 'lg:max-xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:max-[1699px]:grid-cols-[minmax(0,16fr)_minmax(0,9fr)] min-[1700px]:grid-cols-[minmax(0,min(64%,max(55%,calc((100vh_-_280px)*4/3))))_minmax(0,1fr)]'
       } items-stretch rounded-2xl overflow-hidden border border-[#3B2416]/25 bg-[#FAF3E3] shadow-[0_18px_42px_rgba(59,36,22,0.12)]`}
     >
       {/* LEFT STAGE (~58.3%): 6-Scene Hồi 1 Interactive Story Comic with Slow Bamboo Scroll */}
@@ -1642,11 +1643,11 @@ export default function Hoi1ExtendedLessonView({
           <div className="shrink-0 px-3 py-2 lg:min-h-[72px] lg:flex lg:flex-col lg:justify-center bg-[#F5E8CD] border-t-2 border-[#B87D28]/60">
           {/* Footer: progress + the one action not already in the comic toolbar */}
           <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 flex-1 text-[12px] leading-snug text-[#4A301F]">
-              <span className="block truncate">
-                Tiến độ HSK {hskLevel}:{' '}
-                <strong className="font-mono-tabular font-bold text-[#1F120A]">
-                  {hskLevel === 6
+            <QuanPhamSeal
+              reputation={reputation}
+              hskLevel={hskLevel}
+              total={totalArcEpisodes}
+              completed={hskLevel === 6
                     ? activeArcCompletedIds.filter((id) => id >= 61 && id < 61 + totalArcEpisodes).length
                     : hskLevel === 5
                       ? activeArcCompletedIds.filter((id) => id >= 49 && id < 49 + totalArcEpisodes).length
@@ -1656,18 +1657,8 @@ export default function Hoi1ExtendedLessonView({
                           ? activeArcCompletedIds.filter((id) => id >= 25 && id < 25 + totalArcEpisodes).length
                           : hskLevel === 2
                             ? activeArcCompletedIds.filter((id) => id >= 13 && id < 13 + totalArcEpisodes).length
-                            : activeArcCompletedIds.filter((id) => id <= totalArcEpisodes).length}/{totalArcEpisodes} hồi
-                </strong>
-              </span>
-              <span className="block truncate">
-                Kế tiếp:{' '}
-                <strong className="font-semibold text-[#1F120A]">
-                  {rank.nextRankTitle
-                    ? `${rank.nextRankTitle} (${rank.nextThreshold} đ)`
-                    : 'Thiên tử Đại Đường'}
-                </strong>
-              </span>
-            </div>
+                            : activeArcCompletedIds.filter((id) => id <= totalArcEpisodes).length}
+            />
             <button
               type="button"
               onClick={() => onOpenWriting(getPrimaryStrokeChar(selectedVocab.hanzi))}
