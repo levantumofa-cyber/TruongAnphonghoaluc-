@@ -815,8 +815,98 @@ export default function Hoi1ExtendedLessonView({
           </button>
         </BambooScrollStage>
 
-        {/* Docked Below Artwork: Scene Narration, 2–3 Dialogue Panels (Hanzi + Pinyin + Vi + Audio) & 6-Scene Bar */}
-        <div className="flex-1 bg-[#FFFDF8] border-t-2 border-[#B87D28]/75 px-4 py-3.5 space-y-3">
+        {/* Scene jump bar sits right under the artwork */}
+        <div className="bg-[#FFFDF8] border-t-2 border-[#B87D28]/75 px-4 py-3">
+          {/* Scene Quick Jump Bar (2-Act Switcher for 12-Scene Unified HSK Structure) */}
+          <div className="pt-1 space-y-2">
+            {totalPages === 12 && (
+              <div
+                role="group"
+                aria-label="Chọn chặng học trong hồi"
+                className="flex items-center justify-between gap-2"
+              >
+                <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#EFE0C2] border border-[#3B2416]/20">
+                  <button
+                    type="button"
+                    data-testid="hoi-act-1-btn"
+                    onClick={() => {
+                      if (pageIndex >= 6) transitionToPage(0, false);
+                    }}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                      pageIndex < 6
+                        ? 'bg-[#1F120A] text-[#FFFDF8]'
+                        : 'text-[#3B2416] hover:text-[#1F120A]'
+                    }`}
+                  >
+                    Chặng 1 (Cảnh 1–6)
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="hoi-act-2-btn"
+                    onClick={() => {
+                      if (pageIndex < 6) transitionToPage(6, false);
+                    }}
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                      pageIndex >= 6
+                        ? 'bg-[#8E2323] text-[#FFFDF8]'
+                        : 'text-[#3B2416] hover:text-[#1F120A]'
+                    }`}
+                  >
+                    Chặng 2 (Cảnh 7–12)
+                  </button>
+                </div>
+                <span className="text-[11px] font-semibold text-[#6B4A32] whitespace-nowrap">
+                  {pageIndex < 6 ? 'Chặng 1/2' : 'Chặng 2/2'} · {currentPage.page}/12 cảnh
+                </span>
+              </div>
+            )}
+
+            <div
+              role="tablist"
+              aria-label={`Chọn ${totalPages} cảnh Hồi ${data.number}`}
+              className="grid grid-cols-3 sm:grid-cols-6 gap-1.5"
+            >
+              {(totalPages === 12
+                ? data.storyPages.slice(pageIndex < 6 ? 0 : 6, pageIndex < 6 ? 6 : 12)
+                : data.storyPages
+              ).map((pg) => {
+                const idx = pg.page - 1;
+                const isActive = idx === pageIndex;
+                return (
+                  <button
+                    key={pg.sceneKey}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    data-testid={`hoi1-scene-tab-${pg.page}`}
+                    onClick={() => transitionToPage(idx, false)}
+                    className={`px-2 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer border text-center whitespace-nowrap ${
+                      isActive
+                        ? 'bg-[#1F120A] text-[#FFFDF8] border-[#1F120A] shadow-sm'
+                        : 'bg-[#F3E5CA] text-[#1F120A] border-[#3B2416]/20 hover:bg-[#E7D1A9]'
+                    }`}
+                  >
+                    Cảnh {pg.page}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Landscape: scene narration & dialogue panels sit beside the comic so the learner reads both at once */}
+      <div
+        data-testid="hoi1-scene-explain-column"
+        className={`${
+          focusMode ? 'lg:col-span-1' : 'lg:col-span-5 lg:relative lg:min-h-[420px]'
+        } bg-[#FFFDF8] border-t-2 lg:border-t-0 border-[#B87D28]/75`}
+      >
+        <div
+          className={`${
+            focusMode ? '' : 'lg:absolute lg:inset-0 lg:overflow-y-auto overscroll-contain'
+          } px-4 py-3.5 space-y-3`}
+        >
           {/* Scene Title, Narration & Focus Vocab Chips */}
           <div className="space-y-1.5 pb-2.5 border-b border-[#3B2416]/15">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -870,7 +960,7 @@ export default function Hoi1ExtendedLessonView({
                       : 'bg-[#FAF3E3]/75 border-[#3B2416]/15 hover:border-[#B87D28]/60'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex items-start justify-between gap-2.5 lg:flex-col lg:items-stretch">
                     <div className="flex items-start gap-2.5 min-w-0 flex-1">
                       <img
                         src={getHoi1SpeakerPortrait(panel.speaker)}
@@ -899,7 +989,7 @@ export default function Hoi1ExtendedLessonView({
                       </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
+                    <div className="flex flex-col sm:flex-row items-end sm:items-center lg:flex-wrap lg:pl-[46px] gap-1.5 shrink-0">
                       <button
                         type="button"
                         data-testid={`hoi1-speak-${panel.panelId}`}
@@ -1001,89 +1091,14 @@ export default function Hoi1ExtendedLessonView({
             })}
           </div>
 
-          {/* Scene Quick Jump Bar (2-Act Switcher for 12-Scene Unified HSK Structure) */}
-          <div className="pt-1 space-y-2">
-            {totalPages === 12 && (
-              <div
-                role="group"
-                aria-label="Chọn chặng học trong hồi"
-                className="flex items-center justify-between gap-2"
-              >
-                <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#EFE0C2] border border-[#3B2416]/20">
-                  <button
-                    type="button"
-                    data-testid="hoi-act-1-btn"
-                    onClick={() => {
-                      if (pageIndex >= 6) transitionToPage(0, false);
-                    }}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                      pageIndex < 6
-                        ? 'bg-[#1F120A] text-[#FFFDF8]'
-                        : 'text-[#3B2416] hover:text-[#1F120A]'
-                    }`}
-                  >
-                    Chặng 1 (Cảnh 1–6)
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="hoi-act-2-btn"
-                    onClick={() => {
-                      if (pageIndex < 6) transitionToPage(6, false);
-                    }}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                      pageIndex >= 6
-                        ? 'bg-[#8E2323] text-[#FFFDF8]'
-                        : 'text-[#3B2416] hover:text-[#1F120A]'
-                    }`}
-                  >
-                    Chặng 2 (Cảnh 7–12)
-                  </button>
-                </div>
-                <span className="text-[11px] font-semibold text-[#6B4A32] whitespace-nowrap">
-                  {pageIndex < 6 ? 'Chặng 1/2' : 'Chặng 2/2'} · {currentPage.page}/12 cảnh
-                </span>
-              </div>
-            )}
-
-            <div
-              role="tablist"
-              aria-label={`Chọn ${totalPages} cảnh Hồi ${data.number}`}
-              className="grid grid-cols-3 sm:grid-cols-6 gap-1.5"
-            >
-              {(totalPages === 12
-                ? data.storyPages.slice(pageIndex < 6 ? 0 : 6, pageIndex < 6 ? 6 : 12)
-                : data.storyPages
-              ).map((pg) => {
-                const idx = pg.page - 1;
-                const isActive = idx === pageIndex;
-                return (
-                  <button
-                    key={pg.sceneKey}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    data-testid={`hoi1-scene-tab-${pg.page}`}
-                    onClick={() => transitionToPage(idx, false)}
-                    className={`px-2 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer border text-center whitespace-nowrap ${
-                      isActive
-                        ? 'bg-[#1F120A] text-[#FFFDF8] border-[#1F120A] shadow-sm'
-                        : 'bg-[#F3E5CA] text-[#1F120A] border-[#3B2416]/20 hover:bg-[#E7D1A9]'
-                    }`}
-                  >
-                    Cảnh {pg.page}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* RIGHT STUDY PANEL (~41.7%): 12 Vocab Words, Grammar (是/不是/吗) & Promotion Challenge */}
+      {/* STUDY PANEL (full width under the comic + explanations): 12 Vocab Words, Grammar (是/不是/吗) & Promotion Challenge */}
       {!focusMode && (
         <div
           data-testid="option1-sidebar"
-          className="lg:col-span-5 relative paper-grain p-5 sm:p-6 flex flex-col justify-between"
+          className="lg:col-span-12 lg:border-t-2 lg:border-[#B87D28]/40 relative paper-grain p-5 sm:p-6 lg:px-[max(1.5rem,calc((100%-920px)/2))] flex flex-col justify-between"
         >
           <div>
             {/* Section Title + Compact Switcher (Từ Vựng | Ngữ Pháp | 4 Kỹ Năng | Thử Thách) */}
