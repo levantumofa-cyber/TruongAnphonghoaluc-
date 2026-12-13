@@ -29,7 +29,9 @@ export default defineConfig(() => {
       },
     ],
     build: {
-      copyPublicDir: false,
+      // On Vercel, copy public/ into dist/ so Vercel Edge CDN serves all 432 scene images.
+      // Locally & in Docker, Express serves public/ directly to avoid duplicating assets.
+      copyPublicDir: process.env.VERCEL === '1',
     },
     resolve: {
       alias: {
