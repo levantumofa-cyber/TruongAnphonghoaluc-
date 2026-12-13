@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import ChangAnWardMap from './ChangAnWardMap';
 import BrocadePouchMenu from './BrocadePouchMenu';
+import ThuDongGuide from './ThuDongGuide';
 import {
   ArrowRight,
   BookOpen,
@@ -461,8 +462,9 @@ export default function OptionOneSplitScreen({
       {/* Guided 4-Step Learning Flow Bar (Eliminates Vertical Pileup) */}
       <div
         data-testid="learning-bar"
-        className="mb-2.5 flex flex-wrap xl:flex-nowrap items-center gap-2 rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 p-1.5 shadow-[0_6px_18px_rgba(59,36,22,0.06)]"
+        className="relative mb-2.5 flex flex-wrap xl:flex-nowrap items-center gap-2 rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 p-1.5 pt-2.5 shadow-[0_6px_18px_rgba(59,36,22,0.06)] overflow-visible"
       >
+      <span aria-hidden="true" className="ta-baoxiang-rule pointer-events-none absolute inset-x-6 top-0.5 opacity-70" />
       <ChangAnWardMap
         activeArc={activeArc}
         episodes={arcEpisodes}
@@ -1370,8 +1372,16 @@ export default function OptionOneSplitScreen({
       {/* Next-Step Guide Footer for Bước 1 */}
       {learningStep === 'lesson' && !comicOnlyView && (
         <div className="mt-4 rounded-2xl bg-[#FFFDF8] border border-[#B87D28]/45 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-          <p className="text-xs sm:text-sm text-[#4A301F]">
-            <strong className="text-[#1F120A]">Mẹo học nhanh:</strong>{' '}
+          <ThuDongGuide
+            course={`HSK ${activeArc.slice(3)}` as MistakeRecord['course']}
+            mistakes={mistakes}
+            episodeCompleted={isEpisodeCompleted}
+            nextEpisodeTitle={nextArcEpisode ? nextArcEpisode.title.replace(/\s*\(\d+\s*Cảnh\)\s*$/i, '') : null}
+            onReviewMistakes={() => setLearningStep('practice')}
+            onOpenSrs={onOpenSrs}
+            onNextEpisode={nextArcEpisode ? () => onSelectEpisode(nextArcEpisode.id) : undefined}
+            defaultTip={
+              <>
             {extendedEpisodeData ? (
               <>
                 Xem đủ {extendedEpisodeData.storyPages.length} cảnh (Cảnh 1 → Cảnh{' '}
@@ -1390,7 +1400,9 @@ export default function OptionOneSplitScreen({
                 Truyện 5 Trang bấm khung để ôn trong bối cảnh.
               </>
             )}
-          </p>
+              </>
+            }
+          />
           <button
             type="button"
             data-testid="goto-step-comic"

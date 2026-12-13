@@ -4,6 +4,7 @@ import type { SpeechSpeed } from '../data/changanData';
 import type { SrsHskLevel } from '../data/hskMasterDeck';
 import { addCustomSrsCards } from '../utils/customSrsStorage';
 import { speakChinese } from '../utils/speech';
+import { glazeFor } from '../utils/sancai';
 
 interface ExplainWord {
   hanzi: string;
@@ -308,7 +309,11 @@ export default function AiSelectionExplainer({ hskLevel, speed }: AiSelectionExp
                         <span className="block text-[#3D2A1E]">{w.meaningVi}</span>
                       </span>
                       {w.hskLevel > 0 && (
-                        <span className="text-[10px] font-bold text-[#992425] border border-[#E2B6A6] rounded px-1">
+                        <span
+                          className="text-[10px] font-bold border rounded px-1"
+                          style={{ color: glazeFor(w.hskLevel).ink, background: glazeFor(w.hskLevel).light, borderColor: glazeFor(w.hskLevel).base }}
+                          title={`Men tam thái ${glazeFor(w.hskLevel).name}`}
+                        >
                           HSK{w.hskLevel}
                         </span>
                       )}

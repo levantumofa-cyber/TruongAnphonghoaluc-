@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { HSK_ROADMAP_6_PARTS } from '../data/changanData';
 import { ancientSfx } from '../utils/ancientSound';
+import { glazeFor } from '../utils/sancai';
 
 export type ArcId = 'hsk1' | 'hsk2' | 'hsk3' | 'hsk4' | 'hsk5' | 'hsk6';
 
@@ -155,7 +156,7 @@ export default function ChangAnWardMap({
           坊
         </span>
         <span className="min-w-0 leading-tight">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#F5CF76]">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: glazeFor(arcIdx + 1).light }}>
             {arcPart.level} · Hồi {current ? hoiNumber(current.title, currentIdx + 1) : 1}/{episodes.length}
           </span>
           <span className="block max-w-[180px] xl:max-w-[240px] truncate text-xs font-bold">
@@ -182,6 +183,7 @@ export default function ChangAnWardMap({
           data-testid="ward-map-panel"
           className="ta-ward-map absolute left-0 top-full z-50 mt-2 w-[min(760px,calc(100vw-2rem))] overflow-hidden rounded-2xl border-2 border-[#3B2416] bg-[#F3E4C4] shadow-[0_24px_60px_rgba(31,18,10,0.45)]"
         >
+          <div className="ta-baoxiang-rule bg-[#1A100A]" aria-hidden="true" />
           {/* 6 districts = HSK 1–6 */}
           <div className="flex items-stretch gap-1 overflow-x-auto bg-[#1A100A] px-2 py-1.5">
             {ARCS.map((arc, i) => {
@@ -204,7 +206,14 @@ export default function ChangAnWardMap({
                       : 'border-transparent text-[#E9D3A6] hover:bg-[#2C1B12] hover:border-[#D7A348]/40'
                   }`}
                 >
-                  <span className="text-[11px] font-black">{part?.level}</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-black">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-2 w-2 rounded-full border border-[#FFE9C2]/60"
+                      style={{ background: glazeFor(i + 1).base }}
+                    />
+                    {part?.level}
+                  </span>
                   <span className="max-w-full truncate text-[10px] opacity-90">
                     {part?.title.replace(/^Thiên\s+\d+:\s*/i, '')}
                   </span>

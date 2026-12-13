@@ -8,6 +8,7 @@ import TangBgmPlayer from './components/TangBgmPlayer';
 import { useFirebase } from './contexts/FirebaseContext';
 import { HSK1_EPISODES, type SpeechSpeed } from './data/changanData';
 import BrocadePouchMenu from './components/BrocadePouchMenu';
+import { getCanh, type CanhInfo, type CanhPhase } from './utils/canhGio';
 import { PROTAGONIST, getHeroineById, type HeroineId } from './data/heroinesData';
 
 const ExploreDrawer = lazy(() => import('./components/ExploreDrawer'));
@@ -113,6 +114,17 @@ export default function App() {
   const [hsk6Passed, setHsk6Passed] = useState<boolean>(initialProgress.hsk6Passed);
 
   // Tea Stove 20-minute daily learning rhythm timer
+  const [canh, setCanh] = useState<CanhInfo>(() => {
+    const info = getCanh();
+    const forced = new URLSearchParams(window.location.search).get('canh') as CanhPhase | null;
+    return forced && ['dawn', 'day', 'dusk', 'night'].includes(forced) ? { ...info, phase: forced } : info;
+  });
+  useEffect(() => {
+    const forced = new URLSearchParams(window.location.search).get('canh');
+    if (forced) return;
+    const t = window.setInterval(() => setCanh(getCanh()), 60_000);
+    return () => window.clearInterval(t);
+  }, []);
   const [teaSeconds, setTeaSeconds] = useState<number>(() =>
     Math.max(0, DEFAULT_TEA_SECONDS - initialProgress.teaMinutesElapsed * 60)
   );
@@ -614,7 +626,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col paper-grain text-[#1F120A]">
+    <div className="ta-canh min-h-screen flex flex-col paper-grain text-[#1F120A]" data-canh={canh.phase}>
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#FAF3E3]/98 border-b border-[#3B2416]/18">
         <div className="max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
@@ -626,6 +638,14 @@ export default function App() {
           >
             Trường An Phong Hoa Lục
           </button>
+          <span
+            data-testid="canh-gio-chip"
+            title={`Bây giờ là ${canh.name} ở Trường An`}
+            className="hidden lg:inline-flex items-center gap-1.5 -ml-2 xl:-ml-4 shrink-0 rounded-full border border-[#C88A2E]/50 bg-[#FFF8EB]/80 px-2 py-0.5 text-[11px] font-bold text-[#5C3A21]"
+          >
+            <span className="font-hanzi text-[#8E2323]">{canh.hanzi}</span>
+            <span className="hidden xl:inline">{canh.name}</span>
+          </span>
 
           {/* Zone 2: 4 Clean Single-Line Nav Controls */}
           <nav
@@ -720,7 +740,17 @@ export default function App() {
 
                     {/* 20-Minute Daily Study Timer Chip */}
                     <div className="inline-flex items-center gap-1.5 bg-[#FFF8EB] border border-[#C18B2C] text-[#5B3C11] pl-2.5 pr-1 py-0.5 rounded-full text-[11px] font-bold">
-                      <Coffee className="w-3.5 h-3.5 text-[#A46716]" />
+                      <span
+                        aria-hidden="true"
+                        title="Khắc lậu: nước rút dần theo 20 phút học"
+                        className="relative inline-block h-4 w-3 overflow-hidden rounded-b-[4px] rounded-t-[2px] border border-[#7A5A1E] bg-[#FFF8EB]"
+                      >
+                        <span
+                          className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-[#7FB2C9] to-[#3F7894] transition-[height] duration-1000"
+                          style={{ height: `${Math.round((teaSeconds / DEFAULT_TEA_SECONDS) * 100)}%` }}
+                        />
+                      </span>
+                      <span className="whitespace-nowrap text-[10px] font-black text-[#5B3C11]">Khắc lậu</span>
                       <span id="taTimerDisplay" className="font-mono-tabular text-[#1F120A]">
                         {formatTeaTimer(teaSeconds)}
                       </span>

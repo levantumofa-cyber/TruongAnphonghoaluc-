@@ -25,6 +25,7 @@ import { PROTAGONIST } from '../data/heroinesData';
 import { TANG_RELICS } from '../data/worldAssets';
 import { ancientSfx, BAMBOO_SCROLL_TIMINGS } from '../utils/ancientSound';
 import QuanPhamSeal from './QuanPhamSeal';
+import { glazeFor } from '../utils/sancai';
 import { evaluateSocraticAnswer, getRankByReputation } from '../utils/learningEngine';
 import { speakChinese } from '../utils/speech';
 import type { MistakeRecord } from '../utils/studioEngine';
@@ -1003,11 +1004,21 @@ export default function Hoi1ExtendedLessonView({
                         key={word}
                         type="button"
                         onClick={() => handleSelectVocab(word)}
+                        title={`HSK ${hskLevel} · men tam thái ${glazeFor(hskLevel).name}`}
                         className={`px-2 py-0.5 rounded-md font-hanzi text-xs font-bold transition-colors cursor-pointer border ${
                           isSelected
                             ? 'bg-[#8E2323] text-[#FFFDF8] border-[#8E2323]'
-                            : 'bg-[#FAF3E3] hover:bg-[#EFE0C2] text-[#1F120A] border-[#C88A2E]/45'
+                            : 'hover:brightness-95 text-[#1F120A]'
                         }`}
+                        style={
+                          isSelected
+                            ? undefined
+                            : {
+                                background: glazeFor(hskLevel).light,
+                                borderColor: glazeFor(hskLevel).base,
+                                boxShadow: `inset 0 -2px 0 ${glazeFor(hskLevel).base}`,
+                              }
+                        }
                       >
                         {word}
                       </button>

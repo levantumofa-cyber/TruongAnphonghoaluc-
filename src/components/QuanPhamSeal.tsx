@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { getRankByReputation } from '../utils/learningEngine';
+import { glazeFor } from '../utils/sancai';
 
 interface QuanPhamSealProps {
   reputation: number;
@@ -79,10 +80,13 @@ export default function QuanPhamSeal({ reputation, completed, total, hskLevel }:
             <span
               key={i}
               className={`flex-1 rounded-[2px] ${
-                i < completed
-                  ? 'bg-gradient-to-b from-[#C9A24A] to-[#7A5A1E]'
-                  : 'bg-[#E4D3B0] shadow-[inset_0_0_0_1px_rgba(122,90,30,0.25)]'
+                i < completed ? '' : 'bg-[#E4D3B0] shadow-[inset_0_0_0_1px_rgba(122,90,30,0.25)]'
               }`}
+              style={
+                i < completed
+                  ? { background: `linear-gradient(180deg, ${glazeFor(hskLevel).light}, ${glazeFor(hskLevel).base})` }
+                  : undefined
+              }
             />
           ))}
         </div>
