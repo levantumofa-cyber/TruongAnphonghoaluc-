@@ -54,6 +54,29 @@
     radial-gradient(circle at 86% 82%, rgba(184, 66, 51, 0.06), transparent 42%);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes parchment-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.parchment-shimmer {
+  background: linear-gradient(90deg, #F3E5CA 25%, #FAF3E3 50%, #EFE0C2 75%);
+  background-size: 200% 100%;
+  animation: parchment-shimmer 1.6s ease-in-out infinite;
+}
+
 @keyframes petal-drift {
   0% {
     transform: translate3d(0, -10%, 0) rotate(0deg);

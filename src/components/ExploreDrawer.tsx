@@ -1032,10 +1032,10 @@ export default function ExploreDrawer({
                       龙
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-[#F5CF76] font-medium">
+                      <p className="text-[11px] text-[#F5CF76] font-medium leading-snug">
                         Ngọc Bội Mây Rồng · HSK 1 → HSK 6 (2.400 Từ)
                       </p>
-                      <p className="text-sm font-bold truncate">
+                      <p className="text-sm font-bold leading-snug">
                         {hsk6Passed
                           ? 'Thiên tử Đại Đường'
                           : hsk5Passed
@@ -1053,10 +1053,14 @@ export default function ExploreDrawer({
                                       : rank.title}
                       </p>
                     </div>
-                    <div className="text-right font-mono-tabular text-[11px] font-bold text-[#F5CF76]">
-                      <div>HSK 1: {completedEpisodeIds.length}/12 · HSK 2: {completedHsk2EpisodeIds.length}/12 · HSK 3: {completedHsk3EpisodeIds.length}/12</div>
-                      <div>HSK 4: {completedHsk4EpisodeIds.length}/12 · HSK 5: {completedHsk5EpisodeIds.length}/12 · HSK 6: {completedHsk6EpisodeIds.length}/12</div>
-                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-white/10 font-mono-tabular text-[11px] font-bold text-[#F5CF76]">
+                    <div className="rounded-md bg-white/8 px-2 py-1 text-center">HSK 1: {completedEpisodeIds.length}/12</div>
+                    <div className="rounded-md bg-white/8 px-2 py-1 text-center">HSK 2: {completedHsk2EpisodeIds.length}/12</div>
+                    <div className="rounded-md bg-white/8 px-2 py-1 text-center">HSK 3: {completedHsk3EpisodeIds.length}/12</div>
+                    <div className="rounded-md bg-white/8 px-2 py-1 text-center">HSK 4: {completedHsk4EpisodeIds.length}/12</div>
+                    <div className="rounded-md bg-white/8 px-2 py-1 text-center">HSK 5: {completedHsk5EpisodeIds.length}/12</div>
+                    <div className="rounded-md bg-white/8 px-2 py-1 text-center">HSK 6: {completedHsk6EpisodeIds.length}/12</div>
                   </div>
                   <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
                     <div

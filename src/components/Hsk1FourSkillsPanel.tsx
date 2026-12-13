@@ -166,7 +166,7 @@ export default function Hsk1FourSkillsPanel({
       {/* 4-Skill Sub-Tabs */}
       <div
         role="tablist"
-        aria-label="Luyện 4 kỹ năng HSK 1: Nghe, Nói, Đọc, Viết"
+        aria-label={`Luyện 4 kỹ năng HSK ${hskLevel}: Nghe, Nói, Đọc, Viết`}
         className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-[#F3E5CA]/80 border border-[#C88A2E]/35"
       >
         {(
@@ -684,11 +684,11 @@ export default function Hsk1FourSkillsPanel({
         </div>
       )}
 
-      {/* Shortcut to Full 6-Part HSK 1 Exam */}
+      {/* Shortcut to Full 6-Part HSK Exam */}
       {onOpenCoreExam && (
-        <div className="pt-2 border-t border-[#B87D28]/30 flex items-center justify-between gap-2">
+        <div className="pt-2 border-t border-[#B87D28]/30 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-medium text-[#5C3A21]">
-            Sẵn sàng tổng duyệt 6 hợp phần HSK 1?
+            Sẵn sàng tổng duyệt 6 hợp phần HSK {hskLevel}?
           </span>
           <button
             type="button"
@@ -696,7 +696,9 @@ export default function Hsk1FourSkillsPanel({
             onClick={() => onOpenCoreExam(pack.hoi <= 6 ? 1 : 2)}
             className="px-2.5 py-1 rounded-lg bg-[#1F120A] hover:bg-[#8E2323] text-[#FFE3A3] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer"
           >
-            {pack.hoi <= 6 ? 'Thi Giữa kỳ HSK 1 (Hồi 1–6)' : 'Thi Cuối kỳ HSK 1 (Hồi 7–12)'}
+            {pack.hoi <= 6
+              ? `Thi Giữa kỳ HSK ${hskLevel} (Hồi 1–6)`
+              : `Thi Cuối kỳ HSK ${hskLevel} (Hồi 7–12)`}
           </button>
         </div>
       )}

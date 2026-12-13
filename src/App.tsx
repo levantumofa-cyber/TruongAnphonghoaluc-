@@ -629,12 +629,12 @@ export default function App() {
     <div className="ta-canh min-h-screen flex flex-col paper-grain text-[#1F120A]" data-canh={canh.phase}>
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-40 bg-[#FAF3E3]/98 border-b border-[#3B2416]/18">
-        <div className="max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+        <div className="max-w-[1360px] min-[1700px]:max-w-[1760px] min-[2200px]:max-w-[2240px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => setMode('main')}
-            className="font-display text-xl sm:text-2xl font-bold text-[#1F120A] tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-base sm:text-2xl font-bold text-[#1F120A] tracking-tight truncate min-w-0 cursor-pointer"
           >
             Trường An Phong Hoa Lục
           </button>
@@ -835,7 +835,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMode((prev) => (prev === 'dialogue1v1' ? 'main' : 'dialogue1v1'))}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              aria-label={mode === 'dialogue1v1' ? 'Quay Về Học Chính' : 'Hội Thoại 1:1'}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === 'dialogue1v1'
                   ? 'bg-[#5F7A61] hover:bg-[#4D664F] text-[#FAF3E3]'
                   : 'bg-[#B84233] hover:bg-[#9E3527] text-[#FAF3E3]'
@@ -849,7 +850,7 @@ export default function App() {
       </header>
 
       {/* Mobile Clean Navigation Strip (< md) */}
-      <div className="md:hidden border-b border-[#3B2416]/10 bg-[#F3E5CA]/70 px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <div className="md:hidden border-b border-[#3B2416]/10 bg-[#F3E5CA]/70 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button
           type="button"
           onClick={() => setMode('main')}

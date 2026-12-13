@@ -249,6 +249,7 @@ export default function Hoi1ExtendedLessonView({
   const [challengePassedLocal, setChallengePassedLocal] = useState<boolean>(false);
   const [tutorContext, setTutorContext] = useState<AiTutorContext | null>(null);
   const [nuanceTarget, setNuanceTarget] = useState<NuanceBridgeTarget | null>(null);
+  const [loadedImageSrc, setLoadedImageSrc] = useState<string>('');
 
   const pronunciation = useAiPronunciation((target) => {
     onMasterPhrase(`${target.hanzi} (${target.pinyin}) — ${target.vi}`);
@@ -284,6 +285,19 @@ export default function Hoi1ExtendedLessonView({
   const currentPage = data.storyPages[pageIndex] ?? data.storyPages[0];
   const hasMultiTierWords = Boolean(data.masterWords && data.masterWords.length > 20);
   const hasFourSkills = Boolean(data.fourSkillPack);
+
+  // Preload adjacent scene artwork so turning pages feels instantaneous
+  useEffect(() => {
+    const candidates = [
+      data.storyPages[pageIndex + 1]?.image,
+      data.storyPages[pageIndex - 1]?.image,
+    ].filter((src): src is string => Boolean(src));
+    for (const src of candidates) {
+      const preload = new Image();
+      preload.decoding = 'async';
+      preload.src = src;
+    }
+  }, [data.storyPages, pageIndex]);
 
   const resolveVocabItem = (hanzi: string) => {
     const masterMatch = data.masterWords?.find((w) => w.hanzi === hanzi);
@@ -607,7 +621,7 @@ export default function Hoi1ExtendedLessonView({
         </div>
 
         {/* Unobstructed 4:3 Comic Artwork Stage Inside 3-Stage Bamboo Scroll */}
-        <BambooScrollStage phase={rollPhase} className="relative aspect-[4/3] w-full bg-[#1D120C]">
+        <BambooScrollStage phase={rollPhase} className="relative aspect-[4/3] w-full bg-[#F3E5CA]">
           <BambooScrollSheet data-testid="option1-stage-bamboo-sheet" className="w-full h-full">
             {currentPage.composedLayout ? (
               <ParchmentComicComposer
@@ -616,21 +630,32 @@ export default function Hoi1ExtendedLessonView({
                 sceneTitle={currentPage.title}
               />
             ) : (
-              <img
-                key={currentPage.image}
-                data-testid="option1-stage-img"
-                src={currentPage.image}
-                alt={currentPage.title}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-contain bg-[#1D120C]"
-              />
+              <div className="relative w-full h-full bg-[#F3E5CA]">
+                {loadedImageSrc !== currentPage.image && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 parchment-shimmer pointer-events-none"
+                  />
+                )}
+                <img
+                  key={currentPage.image}
+                  data-testid="option1-stage-img"
+                  src={currentPage.image}
+                  alt={currentPage.title}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onLoad={() => setLoadedImageSrc(currentPage.image)}
+                  onError={() => setLoadedImageSrc(currentPage.image)}
+                  className={`w-full h-full object-contain bg-[#F3E5CA] transition-opacity duration-200 ${
+                    loadedImageSrc === currentPage.image ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </div>
             )}
 
-            {/* Toggleable Interactive Comic Speech Bubbles (Mouth-Anchored when bubbleAnchor exists, else bottom-left) */}
-            {showBubbles &&
-              (currentPage.panels.some((p) => Boolean(p.bubbleAnchor)) ? (
-                <div data-testid="mouth-anchored-bubbles-layer" className="pointer-events-none absolute inset-0 z-20">
+            {/* Toggleable Interactive Comic Speech Bubbles (Mouth-Anchored on sm+, compact single dock on mobile <sm to prevent overlap) */}
+            {showBubbles && currentPage.panels.some((p) => Boolean(p.bubbleAnchor)) && (
+              <div data-testid="mouth-anchored-bubbles-layer" className="hidden sm:block pointer-events-none absolute inset-0 z-20">
                   {currentPage.panels.map((panel) => {
                     if (!panel.bubbleAnchor) return null;
                     const isActive = activePanel?.panelId === panel.panelId;
@@ -687,9 +712,13 @@ export default function Hoi1ExtendedLessonView({
                     );
                   })}
                 </div>
-              ) : (
-                activePanel && (
-                  <div className="absolute left-3 bottom-3 z-20 max-w-[calc(100%-3.5rem)] sm:max-w-[78%] flex items-end gap-1.5">
+              )}
+            {showBubbles && activePanel && (
+              <div
+                className={`${
+                  currentPage.panels.some((p) => Boolean(p.bubbleAnchor)) ? 'sm:hidden' : ''
+                } absolute left-2.5 right-9 sm:right-auto sm:left-3 bottom-2.5 sm:bottom-3 z-20 sm:max-w-[78%] flex items-end gap-1.5`}
+              >
                     <button
                       type="button"
                       data-testid="comic-speech-bubble"
@@ -780,8 +809,7 @@ export default function Hoi1ExtendedLessonView({
                       </button>
                     )}
                   </div>
-                )
-              ))}
+                )}
           </BambooScrollSheet>
 
           {/* Right-Edge Bamboo Scroll Roller Spindle to Roll & Unroll Next Scene */}
@@ -915,7 +943,7 @@ export default function Hoi1ExtendedLessonView({
             role="tablist"
             aria-label="Nội dung bài học"
             data-testid="hoi1-study-tabs"
-            className="ta-study-tabs shrink-0 flex items-stretch gap-0.5 sm:gap-1 px-1 sm:px-2 py-1.5 lg:h-[58px] bg-[#1A100A] border-b border-[#B87D28]/45"
+            className="ta-study-tabs shrink-0 flex items-stretch gap-0.5 px-1 sm:px-1.5 py-1.5 lg:h-[58px] bg-[#1A100A] border-b border-[#B87D28]/45"
           >
             {(
               [
@@ -934,7 +962,7 @@ export default function Hoi1ExtendedLessonView({
               return (
                 <Fragment key={tab.id}>
                 {startsGroup && (
-                  <span aria-hidden="true" className="self-center mx-0.5 sm:mx-1 h-7 w-px shrink-0 bg-gradient-to-b from-transparent via-[#D7A348]/70 to-transparent" />
+                  <span aria-hidden="true" className="self-center mx-0.5 h-7 w-px shrink-0 bg-gradient-to-b from-transparent via-[#D7A348]/70 to-transparent" />
                 )}
                 <button
                   type="button"
@@ -947,7 +975,7 @@ export default function Hoi1ExtendedLessonView({
                   }}
                   title={tab.label}
                   aria-label={tab.label}
-                  className={`group relative flex-1 min-w-0 inline-flex flex-col min-[1680px]:flex-row items-center justify-center gap-0.5 min-[1680px]:gap-1.5 px-0.5 sm:px-1.5 py-1 min-[1680px]:py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                  className={`group relative flex-1 min-w-0 inline-flex flex-col min-[1680px]:flex-row items-center justify-center gap-0.5 min-[1680px]:gap-1.5 px-0.5 sm:px-1 py-1 min-[1680px]:py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
                     active
                       ? 'bg-gradient-to-b from-[#B3402F] to-[#8E2323] text-[#FFF3D6] border-[#F5CF76]/80 shadow-[inset_0_1px_0_rgba(255,230,170,0.35),0_2px_8px_rgba(0,0,0,0.35)]'
                       : 'bg-transparent text-[#E9D3A6] border-transparent hover:bg-[#2C1B12] hover:border-[#D7A348]/40'
@@ -963,7 +991,7 @@ export default function Hoi1ExtendedLessonView({
                   >
                     {tab.glyph}
                   </span>
-                  <span className="max-w-full truncate text-[9px] sm:text-[10px] xl:text-[11px] tracking-tight sm:tracking-normal min-[1680px]:text-xs leading-tight">{tab.label}</span>
+                  <span className="max-w-full text-[9px] sm:text-[10px] xl:text-[10.5px] tracking-tight min-[1680px]:text-xs leading-tight">{tab.label}</span>
                   {tab.id === 'challenge' && isEpisodeCompleted && (
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#95D5B2]" />
                   )}
@@ -1029,9 +1057,12 @@ export default function Hoi1ExtendedLessonView({
 
               {/* 2–3 Dialogue Panels for Active Scene */}
               <div data-testid="hoi1-scene-panels" className="space-y-2">
-                {currentPage.panels.map((panel) => {
+                {currentPage.panels.map((panel, panelIdx) => {
                   const isActive = activePanel?.panelId === panel.panelId;
                   const isSpeaking = isSpeakingId === panel.panelId;
+                  const displayPanelLabel = /^hsk\d+-/i.test(panel.panelId)
+                    ? `${currentPage.page}-${panelIdx + 1}`
+                    : panel.panelId;
                   return (
                     <div
                       key={panel.panelId}
@@ -1042,7 +1073,7 @@ export default function Hoi1ExtendedLessonView({
                           : 'bg-[#FAF3E3]/75 border-[#3B2416]/15 hover:border-[#B87D28]/60'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2.5 lg:flex-col lg:items-stretch">
+                      <div className="flex flex-col items-stretch gap-2">
                         <div className="flex items-start gap-2.5 min-w-0 flex-1">
                           <img
                             src={getHoi1SpeakerPortrait(panel.speaker)}
@@ -1054,7 +1085,7 @@ export default function Hoi1ExtendedLessonView({
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="px-1.5 py-0.5 rounded bg-[#1F120A] text-[#FFE3A3] text-[10px] font-mono-tabular font-bold">
-                                Khung {panel.panelId}
+                                Khung {displayPanelLabel}
                               </span>
                               <span className="text-xs font-bold text-[#A33325]">{panel.speaker}</span>
                               <span className="text-[11px] text-[#6B4A32]">· {panel.pose}</span>
@@ -1071,7 +1102,7 @@ export default function Hoi1ExtendedLessonView({
                           </div>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-end sm:items-center lg:flex-wrap lg:pl-[46px] gap-1.5 shrink-0">
+                        <div className="flex flex-wrap items-center pl-0 sm:pl-[46px] gap-1.5">
                           <button
                             type="button"
                             data-testid={`hoi1-speak-${panel.panelId}`}
