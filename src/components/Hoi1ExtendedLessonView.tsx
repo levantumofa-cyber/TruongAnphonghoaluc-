@@ -235,7 +235,8 @@ export default function Hoi1ExtendedLessonView({
   const [selectedVocabHanzi, setSelectedVocabHanzi] = useState<string>(
     data.storyPages[initialPageIndex]?.vocabFocus[0] ?? data.vocab12[0].hanzi
   );
-  const [rightMode, setRightMode] = useState<'vocab' | 'grammar' | 'skills' | 'challenge'>('vocab');
+  type StudyTabId = 'scene' | 'vocab' | 'grammar' | 'skills' | 'challenge';
+  const [rightMode, setRightMode] = useState<StudyTabId>('scene');
   const [vocabTierFilter, setVocabTierFilter] = useState<'core' | 'story' | 'coverage' | 'all'>(
     'core'
   );
@@ -269,7 +270,7 @@ export default function Hoi1ExtendedLessonView({
     const firstPage = data.storyPages[initialPageIndex] ?? data.storyPages[0];
     setActivePanelId(firstPage?.panels[0]?.panelId ?? '');
     setSelectedVocabHanzi(firstPage?.vocabFocus[0] ?? data.vocab12[0].hanzi);
-    setRightMode('vocab');
+    setRightMode('scene');
     setVocabTierFilter('core');
     setIsSpeakingId(null);
     setChallengeWrongCount(0);
@@ -375,11 +376,8 @@ export default function Hoi1ExtendedLessonView({
     if (nextPage.vocabFocus.length > 0) {
       setSelectedVocabHanzi(nextPage.vocabFocus[0]);
     }
-    if (nextPage.page === totalPages) {
-      setRightMode('challenge');
-    } else if (nextPage.page === grammarPageNumber) {
-      setRightMode('grammar');
-    }
+    // Turning the scroll always brings the learner back to the scene's dialogue.
+    setRightMode('scene');
   };
 
   const transitionToPage = (targetIdx: number, useBambooRoll: boolean) => {
@@ -816,7 +814,7 @@ export default function Hoi1ExtendedLessonView({
         </BambooScrollStage>
 
         {/* Scene jump bar sits right under the artwork */}
-        <div className="bg-[#FFFDF8] border-t-2 border-[#B87D28]/75 px-4 py-3">
+        <div className="bg-[#F5E8CD] border-t-2 border-[#B87D28]/60 px-3 py-2">
           {/* Scene Quick Jump Bar (2-Act Switcher for 12-Scene Unified HSK Structure) */}
           <div className="pt-1 space-y-2">
             {totalPages === 12 && (
@@ -886,6 +884,9 @@ export default function Hoi1ExtendedLessonView({
                         : 'bg-[#F3E5CA] text-[#1F120A] border-[#3B2416]/20 hover:bg-[#E7D1A9]'
                     }`}
                   >
+                    <span aria-hidden="true" className="font-hanzi mr-1 opacity-70">
+                      {['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾', '拾壹', '拾贰'][pg.page - 1]}
+                    </span>
                     Cảnh {pg.page}
                   </button>
                 );
@@ -895,119 +896,226 @@ export default function Hoi1ExtendedLessonView({
         </div>
       </div>
 
-      {/* Landscape: scene narration & dialogue panels sit beside the comic so the learner reads both at once */}
+      {/* Right column: one tabbed panel beside the comic (Cảnh & Thoại | Từ vựng | Ngữ pháp | 4 Kỹ năng | Thử thách) so a whole lesson fits on one screen */}
       <div
         data-testid="hoi1-scene-explain-column"
         className={`${
-          focusMode ? 'lg:col-span-1' : 'lg:col-span-5 lg:relative lg:min-h-[420px]'
+          focusMode ? 'lg:col-span-1' : 'lg:col-span-5 lg:relative lg:min-h-[520px]'
         } bg-[#FFFDF8] border-t-2 lg:border-t-0 border-[#B87D28]/75`}
       >
         <div
           className={`${
-            focusMode ? '' : 'lg:absolute lg:inset-0 lg:overflow-y-auto overscroll-contain'
-          } px-4 py-3.5 space-y-3`}
+            focusMode ? '' : 'lg:absolute lg:inset-0'
+          } flex flex-col`}
         >
-          {/* Scene Title, Narration & Focus Vocab Chips */}
-          <div className="space-y-1.5 pb-2.5 border-b border-[#3B2416]/15">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3
-                data-testid="hoi1-scene-title"
-                className="text-sm sm:text-[15px] font-bold text-[#1F120A] leading-snug"
-              >
-                {currentPage.title}
-              </h3>
-              <span className="text-[11px] font-semibold text-[#734610] bg-[#F5E8CD] px-2 py-0.5 rounded-md border border-[#C88A2E]/35">
-                {currentPage.panels.length} khung thoại
-              </span>
-            </div>
-            <p className="text-[12.5px] text-[#3B2416] leading-relaxed">
-              {currentPage.narration}
-            </p>
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-bold text-[#734610]">Từ trọng tâm:</span>
-              {currentPage.vocabFocus.map((word) => {
-                const isSelected = selectedVocab.hanzi === word;
-                return (
-                  <button
-                    key={word}
-                    type="button"
-                    onClick={() => handleSelectVocab(word)}
-                    className={`px-2 py-0.5 rounded-md font-hanzi text-xs font-bold transition-colors cursor-pointer border ${
-                      isSelected
-                        ? 'bg-[#8E2323] text-[#FFFDF8] border-[#8E2323]'
-                        : 'bg-[#FAF3E3] hover:bg-[#EFE0C2] text-[#1F120A] border-[#C88A2E]/45'
-                    }`}
-                  >
-                    {word}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 2–3 Dialogue Panels for Active Scene */}
-          <div data-testid="hoi1-scene-panels" className="space-y-2">
-            {currentPage.panels.map((panel) => {
-              const isActive = activePanel?.panelId === panel.panelId;
-              const isSpeaking = isSpeakingId === panel.panelId;
+          {/* Lacquer tab strip, mirroring the comic's toolbar: each tab carries a seal glyph */}
+          <div
+            role="tablist"
+            aria-label="Nội dung bài học"
+            data-testid="hoi1-study-tabs"
+            className="ta-study-tabs shrink-0 flex items-stretch gap-1 px-2 py-1.5 bg-[#1A100A] border-b border-[#B87D28]/45"
+          >
+            {(
+              [
+                { id: 'scene', glyph: '景', label: 'Lời Thoại', testId: 'hoi1-right-scene-tab' },
+                {
+                  id: 'vocab',
+                  glyph: '词',
+                  label: 'Từ Vựng',
+                  testId: 'hoi1-right-vocab-tab',
+                },
+                { id: 'grammar', glyph: '法', label: 'Ngữ Pháp', testId: 'hoi1-right-grammar-tab' },
+                ...(hasFourSkills
+                  ? [{ id: 'skills', glyph: '技', label: 'Kỹ Năng', testId: 'hoi1-right-skills-tab' }]
+                  : []),
+                { id: 'challenge', glyph: '试', label: 'Thử Thách', testId: 'episode-challenge-tab' },
+              ] as Array<{ id: StudyTabId; glyph: string; label: string; testId: string }>
+            ).map((tab) => {
+              const active = rightMode === tab.id;
               return (
-                <div
-                  key={panel.panelId}
-                  data-testid={`hoi1-panel-${panel.panelId}`}
-                  className={`rounded-xl p-2.5 sm:p-3 border transition-all ${
-                    isActive
-                      ? 'bg-[#FFF8EA] border-[#B87D28] shadow-[0_4px_12px_rgba(184,125,40,0.14)]'
-                      : 'bg-[#FAF3E3]/75 border-[#3B2416]/15 hover:border-[#B87D28]/60'
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-testid={tab.testId}
+                  onClick={() => {
+                    ancientSfx.playPanelRustle();
+                    setRightMode(tab.id);
+                  }}
+                  title={tab.label}
+                  aria-label={tab.label}
+                  className={`group relative flex-1 min-w-0 inline-flex flex-col min-[1360px]:flex-row items-center justify-center gap-0.5 min-[1360px]:gap-1.5 px-1.5 py-1 min-[1360px]:py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                    active
+                      ? 'bg-gradient-to-b from-[#B3402F] to-[#8E2323] text-[#FFF3D6] border-[#F5CF76]/80 shadow-[inset_0_1px_0_rgba(255,230,170,0.35),0_2px_8px_rgba(0,0,0,0.35)]'
+                      : 'bg-transparent text-[#E9D3A6] border-transparent hover:bg-[#2C1B12] hover:border-[#D7A348]/40'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2.5 lg:flex-col lg:items-stretch">
-                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                      <img
-                        src={getHoi1SpeakerPortrait(panel.speaker)}
-                        alt={panel.speaker}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-9 h-9 rounded-full object-cover object-top border border-[#B87D28]/75 shrink-0 mt-0.5"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="px-1.5 py-0.5 rounded bg-[#1F120A] text-[#FFE3A3] text-[10px] font-mono-tabular font-bold">
-                            Khung {panel.panelId}
-                          </span>
-                          <span className="text-xs font-bold text-[#A33325]">{panel.speaker}</span>
-                          <span className="text-[11px] text-[#6B4A32]">· {panel.pose}</span>
-                        </div>
-                        <p className="font-hanzi text-base sm:text-[17px] font-bold text-[#1F120A] mt-1 leading-snug">
-                          {panel.hanzi}
-                        </p>
-                        <p className="text-xs sm:text-[13px] font-semibold text-[#2F5233] mt-0.5">
-                          {panel.pinyin}
-                        </p>
-                        <p className="text-xs sm:text-[13px] text-[#3B2416] mt-0.5 leading-snug">
-                          {panel.vi}
-                        </p>
-                      </div>
-                    </div>
+                  <span
+                    aria-hidden="true"
+                    className={`font-hanzi inline-flex items-center justify-center w-5 h-5 rounded-[5px] text-[12px] leading-none border transition-colors ${
+                      active
+                        ? 'bg-[#FFF3D6] text-[#8E2323] border-[#F5CF76]'
+                        : 'bg-[#2C1B12] text-[#F5CF76] border-[#D7A348]/50 group-hover:border-[#F5CF76]'
+                    }`}
+                  >
+                    {tab.glyph}
+                  </span>
+                  <span className="max-w-full truncate text-[10px] min-[1360px]:text-xs leading-tight">{tab.label}</span>
+                  {tab.id === 'challenge' && isEpisodeCompleted && (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#95D5B2]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-                    <div className="flex flex-col sm:flex-row items-end sm:items-center lg:flex-wrap lg:pl-[46px] gap-1.5 shrink-0">
+          <div
+            data-testid="hoi1-study-tab-body"
+            className="ta-study-body paper-grain flex-1 min-h-0 lg:overflow-y-auto overscroll-contain px-4 py-3.5 space-y-3"
+          >
+            {rightMode === 'scene' && (
+              <>
+              {/* Scene Title, Narration & Focus Vocab Chips */}
+              <div className="space-y-1.5 pb-2.5 border-b border-[#3B2416]/15">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3
+                    data-testid="hoi1-scene-title"
+                    className="text-sm sm:text-[15px] font-bold text-[#1F120A] leading-snug"
+                  >
+                    {currentPage.title}
+                  </h3>
+                  <span className="text-[11px] font-semibold text-[#734610] bg-[#F5E8CD] px-2 py-0.5 rounded-md border border-[#C88A2E]/35">
+                    {currentPage.panels.length} khung thoại
+                  </span>
+                </div>
+                <p className="text-[12.5px] text-[#3B2416] leading-relaxed">
+                  {currentPage.narration}
+                </p>
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[11px] font-bold text-[#734610]">Từ trọng tâm:</span>
+                  {currentPage.vocabFocus.map((word) => {
+                    const isSelected = selectedVocab.hanzi === word;
+                    return (
                       <button
+                        key={word}
                         type="button"
-                        data-testid={`hoi1-speak-${panel.panelId}`}
-                        onClick={() =>
-                          handleSpeakPanel(panel.panelId, panel.hanzi, panel.pinyin, panel.vi)
-                        }
-                        aria-label={`Nghe khung ${panel.panelId}: ${panel.hanzi}`}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors shrink-0 cursor-pointer ${
-                          isSpeaking
-                            ? 'bg-[#A33325] text-[#FFFDF8] border-[#A33325]'
-                            : 'bg-[#EFE0C2] hover:bg-[#E4CCA1] text-[#1F120A] border-[#B87D28]/55'
+                        onClick={() => handleSelectVocab(word)}
+                        className={`px-2 py-0.5 rounded-md font-hanzi text-xs font-bold transition-colors cursor-pointer border ${
+                          isSelected
+                            ? 'bg-[#8E2323] text-[#FFFDF8] border-[#8E2323]'
+                            : 'bg-[#FAF3E3] hover:bg-[#EFE0C2] text-[#1F120A] border-[#C88A2E]/45'
                         }`}
                       >
-                        <Volume2 className="w-3.5 h-3.5" />
-                        <span>Nghe</span>
+                        {word}
                       </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-                      <AiMicButton
+              {/* 2–3 Dialogue Panels for Active Scene */}
+              <div data-testid="hoi1-scene-panels" className="space-y-2">
+                {currentPage.panels.map((panel) => {
+                  const isActive = activePanel?.panelId === panel.panelId;
+                  const isSpeaking = isSpeakingId === panel.panelId;
+                  return (
+                    <div
+                      key={panel.panelId}
+                      data-testid={`hoi1-panel-${panel.panelId}`}
+                      className={`rounded-xl p-2.5 sm:p-3 border transition-all ${
+                        isActive
+                          ? 'bg-[#FFF8EA] border-[#B87D28] shadow-[0_4px_12px_rgba(184,125,40,0.14)]'
+                          : 'bg-[#FAF3E3]/75 border-[#3B2416]/15 hover:border-[#B87D28]/60'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2.5 lg:flex-col lg:items-stretch">
+                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                          <img
+                            src={getHoi1SpeakerPortrait(panel.speaker)}
+                            alt={panel.speaker}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-9 h-9 rounded-full object-cover object-top border border-[#B87D28]/75 shrink-0 mt-0.5"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="px-1.5 py-0.5 rounded bg-[#1F120A] text-[#FFE3A3] text-[10px] font-mono-tabular font-bold">
+                                Khung {panel.panelId}
+                              </span>
+                              <span className="text-xs font-bold text-[#A33325]">{panel.speaker}</span>
+                              <span className="text-[11px] text-[#6B4A32]">· {panel.pose}</span>
+                            </div>
+                            <p className="font-hanzi text-base sm:text-[17px] font-bold text-[#1F120A] mt-1 leading-snug">
+                              {panel.hanzi}
+                            </p>
+                            <p className="text-xs sm:text-[13px] font-semibold text-[#2F5233] mt-0.5">
+                              {panel.pinyin}
+                            </p>
+                            <p className="text-xs sm:text-[13px] text-[#3B2416] mt-0.5 leading-snug">
+                              {panel.vi}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row items-end sm:items-center lg:flex-wrap lg:pl-[46px] gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            data-testid={`hoi1-speak-${panel.panelId}`}
+                            onClick={() =>
+                              handleSpeakPanel(panel.panelId, panel.hanzi, panel.pinyin, panel.vi)
+                            }
+                            aria-label={`Nghe khung ${panel.panelId}: ${panel.hanzi}`}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors shrink-0 cursor-pointer ${
+                              isSpeaking
+                                ? 'bg-[#A33325] text-[#FFFDF8] border-[#A33325]'
+                                : 'bg-[#EFE0C2] hover:bg-[#E4CCA1] text-[#1F120A] border-[#B87D28]/55'
+                            }`}
+                          >
+                            <Volume2 className="w-3.5 h-3.5" />
+                            <span>Nghe</span>
+                          </button>
+
+                          <AiMicButton
+                            target={{
+                              id: `comic-${data.id}-${panel.panelId}`,
+                              hanzi: panel.hanzi,
+                              pinyin: panel.pinyin,
+                              vi: panel.vi,
+                              toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
+                              hskLevel,
+                            }}
+                            isRecording={pronunciation.recordingId === `comic-${data.id}-${panel.panelId}`}
+                            isGrading={pronunciation.gradingId === `comic-${data.id}-${panel.panelId}`}
+                            secondsLeft={pronunciation.secondsLeft}
+                            hasScore={pronunciation.resultsById[`comic-${data.id}-${panel.panelId}`]?.overallScore}
+                            onClick={() =>
+                              void pronunciation.startOrStopMic({
+                                id: `comic-${data.id}-${panel.panelId}`,
+                                hanzi: panel.hanzi,
+                                pinyin: panel.pinyin,
+                                vi: panel.vi,
+                                toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
+                                hskLevel,
+                              })
+                            }
+                          />
+                          <NuanceBridgeButton
+                            compact
+                            onClick={() =>
+                              setNuanceTarget({
+                                hanzi: panel.hanzi,
+                                pinyin: panel.pinyin,
+                                vi: panel.vi,
+                                hskLevel,
+                                speaker: panel.speaker,
+                              })
+                            }
+                          />
+                        </div>
+                      </div>
+
+                      <AiPronunciationFeedbackPanel
                         target={{
                           id: `comic-${data.id}-${panel.panelId}`,
                           hanzi: panel.hanzi,
@@ -1016,11 +1124,26 @@ export default function Hoi1ExtendedLessonView({
                           toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
                           hskLevel,
                         }}
-                        isRecording={pronunciation.recordingId === `comic-${data.id}-${panel.panelId}`}
+                        speed={speed}
+                        result={pronunciation.resultsById[`comic-${data.id}-${panel.panelId}`]}
+                        error={pronunciation.errorsById[`comic-${data.id}-${panel.panelId}`]}
+                        showFallbackInput={
+                          pronunciation.fallbackOpenId === `comic-${data.id}-${panel.panelId}`
+                        }
+                        fallbackInput={pronunciation.fallbackInput}
                         isGrading={pronunciation.gradingId === `comic-${data.id}-${panel.panelId}`}
-                        secondsLeft={pronunciation.secondsLeft}
-                        hasScore={pronunciation.resultsById[`comic-${data.id}-${panel.panelId}`]?.overallScore}
-                        onClick={() =>
+                        onFallbackInputChange={pronunciation.setFallbackInput}
+                        onSubmitFallback={() =>
+                          void pronunciation.submitFallbackText({
+                            id: `comic-${data.id}-${panel.panelId}`,
+                            hanzi: panel.hanzi,
+                            pinyin: panel.pinyin,
+                            vi: panel.vi,
+                            toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
+                            hskLevel,
+                          })
+                        }
+                        onRetryMic={() =>
                           void pronunciation.startOrStopMic({
                             id: `comic-${data.id}-${panel.panelId}`,
                             hanzi: panel.hanzi,
@@ -1030,598 +1153,412 @@ export default function Hoi1ExtendedLessonView({
                             hskLevel,
                           })
                         }
-                      />
-                      <NuanceBridgeButton
-                        compact
-                        onClick={() =>
-                          setNuanceTarget({
-                            hanzi: panel.hanzi,
-                            pinyin: panel.pinyin,
-                            vi: panel.vi,
-                            hskLevel,
-                            speaker: panel.speaker,
-                          })
-                        }
+                        onClose={() => pronunciation.clearResult(`comic-${data.id}-${panel.panelId}`)}
                       />
                     </div>
-                  </div>
-
-                  <AiPronunciationFeedbackPanel
-                    target={{
-                      id: `comic-${data.id}-${panel.panelId}`,
-                      hanzi: panel.hanzi,
-                      pinyin: panel.pinyin,
-                      vi: panel.vi,
-                      toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
-                      hskLevel,
-                    }}
-                    speed={speed}
-                    result={pronunciation.resultsById[`comic-${data.id}-${panel.panelId}`]}
-                    error={pronunciation.errorsById[`comic-${data.id}-${panel.panelId}`]}
-                    showFallbackInput={
-                      pronunciation.fallbackOpenId === `comic-${data.id}-${panel.panelId}`
-                    }
-                    fallbackInput={pronunciation.fallbackInput}
-                    isGrading={pronunciation.gradingId === `comic-${data.id}-${panel.panelId}`}
-                    onFallbackInputChange={pronunciation.setFallbackInput}
-                    onSubmitFallback={() =>
-                      void pronunciation.submitFallbackText({
-                        id: `comic-${data.id}-${panel.panelId}`,
-                        hanzi: panel.hanzi,
-                        pinyin: panel.pinyin,
-                        vi: panel.vi,
-                        toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
-                        hskLevel,
-                      })
-                    }
-                    onRetryMic={() =>
-                      void pronunciation.startOrStopMic({
-                        id: `comic-${data.id}-${panel.panelId}`,
-                        hanzi: panel.hanzi,
-                        pinyin: panel.pinyin,
-                        vi: panel.vi,
-                        toneFocus: `Lời thoại ${panel.speaker} · Hồi ${data.number}`,
-                        hskLevel,
-                      })
-                    }
-                    onClose={() => pronunciation.clearResult(`comic-${data.id}-${panel.panelId}`)}
-                  />
-                </div>
-              );
-            })}
-          </div>
-
-        </div>
-      </div>
-
-      {/* STUDY PANEL (full width under the comic + explanations): 12 Vocab Words, Grammar (是/不是/吗) & Promotion Challenge */}
-      {!focusMode && (
-        <div
-          data-testid="option1-sidebar"
-          className="lg:col-span-12 lg:border-t-2 lg:border-[#B87D28]/40 relative paper-grain p-5 sm:p-6 lg:px-[max(1.5rem,calc((100%-920px)/2))] flex flex-col justify-between"
-        >
-          <div>
-            {/* Section Title + Compact Switcher (Từ Vựng | Ngữ Pháp | 4 Kỹ Năng | Thử Thách) */}
-            <div className="text-center pb-3">
-              <h2 className="font-display text-2xl sm:text-[1.75rem] font-bold text-[#1F120A] tracking-tight">
-                {hskLevel === 6
-                  ? `HSK 6 · Hồi ${data.number}`
-                  : hskLevel === 5
-                    ? `HSK 5 · Hồi ${data.number}`
-                    : hskLevel === 4
-                      ? `HSK 4 · Hồi ${data.number}`
-                      : hskLevel === 3
-                        ? `HSK 3 · Hồi ${data.number}`
-                        : hskLevel === 2
-                          ? `HSK 2 · Hồi ${data.number}`
-                          : `Học Chính Hồi ${data.number}`}
-              </h2>
-              <p className="text-[12.5px] font-medium text-[#4A301F] mt-0.5">
-                {totalPages === 6
-                  ? `${data.number <= 6 ? 'Quyển Thượng (Hồi 1–6)' : 'Quyển Hạ (Hồi 7–12)'} · ${totalPages} Cảnh · ${hasMultiTierWords ? `${data.masterWords?.length}/${totalVocabTarget} Từ HSK ${hskLevel}` : `${data.vocab12.length} Từ Trọng Tâm`}`
-                  : `${data.examRole ? `${data.examRole === 'midterm' ? `Giữa kỳ HSK ${hskLevel}` : `Cuối kỳ HSK ${hskLevel}`} · ` : ''}${totalPages} Cảnh · ${hasMultiTierWords ? `${data.masterWords?.length}/${totalVocabTarget} Từ HSK ${hskLevel}` : `${data.vocab12.length} Từ Cốt Lõi`}`}
-              </p>
-
-              <div className="mt-3 inline-flex flex-wrap items-center justify-center p-0.5 rounded-lg bg-[#EFE0C2] border border-[#3B2416]/25 gap-0.5">
-                <button
-                  type="button"
-                  data-testid="hoi1-right-vocab-tab"
-                  onClick={() => setRightMode('vocab')}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                    rightMode === 'vocab'
-                      ? 'bg-[#1F120A] text-[#FFFDF8]'
-                      : 'text-[#3B2416] hover:text-[#1F120A]'
-                  }`}
-                >
-                  {hasMultiTierWords
-                    ? `${data.masterWords?.length} Từ HSK ${hskLevel}`
-                    : `${data.vocab12.length} Từ Vựng`}
-                </button>
-                <button
-                  type="button"
-                  data-testid="hoi1-right-grammar-tab"
-                  onClick={() => setRightMode('grammar')}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                    rightMode === 'grammar'
-                      ? 'bg-[#1F120A] text-[#FFFDF8]'
-                      : 'text-[#3B2416] hover:text-[#1F120A]'
-                  }`}
-                >
-                  Ngữ Pháp
-                </button>
-                {hasFourSkills && (
-                  <button
-                    type="button"
-                    data-testid="hoi1-right-skills-tab"
-                    onClick={() => setRightMode('skills')}
-                    className={`px-2.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                      rightMode === 'skills'
-                        ? 'bg-[#2F5233] text-[#FFFDF8]'
-                        : 'text-[#2F5233] hover:text-[#1F120A]'
-                    }`}
-                  >
-                    4 Kỹ Năng
-                  </button>
-                )}
-                <button
-                  type="button"
-                  data-testid="episode-challenge-tab"
-                  onClick={() => setRightMode('challenge')}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                    rightMode === 'challenge'
-                      ? 'bg-[#A33325] text-[#FFFDF8]'
-                      : 'text-[#3B2416] hover:text-[#1F120A]'
-                  }`}
-                >
-                  <span>Thử Thách</span>
-                  {isEpisodeCompleted && <CheckCircle2 className="w-3.5 h-3.5" />}
-                </button>
+                  );
+                })}
               </div>
-            </div>
 
-            {/* TAB 1: Two-Tier 75-Word HSK 1 Vocabulary Grid + Calligraphic Inspector */}
-            {rightMode === 'vocab' && (
-              <div className="space-y-3">
-                {hasMultiTierWords ? (
-                  <div className="space-y-1.5">
-                    <div
-                      role="group"
-                      aria-label="Lọc từ vựng 2 tầng HSK 1"
-                      className="grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-[#F3E5CA]/80 border border-[#C88A2E]/35"
-                    >
-                      {(
-                        [
-                          { id: 'core', label: `Cốt lõi (${data.vocab12.length})` },
-                          {
-                            id: 'story',
-                            label: `Truyện (${data.masterWords?.filter((w) => w.tier === 'story').length ?? 0})`,
-                          },
-                          {
-                            id: 'coverage',
-                            label: `Phủ kín (${data.masterWords?.filter((w) => w.tier === 'coverage').length ?? 0})`,
-                          },
-                          { id: 'all', label: `Đủ ${data.masterWords?.length ?? 75}` },
-                        ] as const
-                      ).map((tab) => (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          data-testid={`vocab-tier-${tab.id}`}
-                          onClick={() => setVocabTierFilter(tab.id)}
-                          className={`py-1 px-1 rounded-md text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
-                            vocabTierFilter === tab.id
-                              ? 'bg-[#1F120A] text-[#FFFDF8]'
-                              : 'text-[#4A301F] hover:bg-[#EFE0C2]'
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
-                    </div>
-                    <p className="text-[11px] text-[#5C3A21] text-center">
-                      {hskLevel === 6 ? (
-                        <>
-                          2 Tầng HSK 6 · 12 Hồi × 50 từ ={' '}
-                          <strong className="text-[#13263E]">600/600 từ mới HSK 6</strong> (tích lũy 2.400 từ)
-                        </>
-                      ) : hskLevel === 5 ? (
-                        <>
-                          2 Tầng HSK 5 · 12 Hồi × 50 từ ={' '}
-                          <strong className="text-[#581C4C]">600/600 từ mới HSK 5</strong> (tích lũy 1.800 từ)
-                        </>
-                      ) : hskLevel === 4 ? (
-                        <>
-                          2 Tầng HSK 4 · 12 Hồi × 50 từ ={' '}
-                          <strong className="text-[#7C2D12]">600/600 từ mới HSK 4</strong> (tích lũy 1.200 từ)
-                        </>
-                      ) : hskLevel === 3 ? (
-                        <>
-                          2 Tầng HSK 3 · 12 Hồi × 25 từ = <strong className="text-[#22577A]">300/300 từ chuẩn HSK 3</strong>
-                        </>
-                      ) : (
-                        <>
-                          2 Tầng HSK {hskLevel} · Hồi 1 (75 từ) + Hồi 2 (75 từ) = <strong className="text-[#8E2323]">150/150 từ chuẩn</strong>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                ) : (
-                  <p className="text-[11px] text-[#5C3A21] text-center">
-                    Lộ trình chuẩn <strong className="text-[#8E2323]">12 Hồi × 6 Cảnh</strong> (72 cảnh · {totalVocabTarget} từ HSK {hskLevel})
-                  </p>
-                )}
-
-                <div
-                  data-testid="hoi1-vocab12-grid"
-                  className={`grid ${
-                    visibleVocabItems.length >= 15 ? 'grid-cols-3 sm:grid-cols-5' : 'grid-cols-4'
-                  } gap-1.5 bg-[#FFFDF8] border border-[#B87D28]/45 rounded-xl p-2 ${
-                    visibleVocabItems.length > 20 ? 'max-h-[196px] overflow-y-auto' : ''
-                  }`}
-                >
-                  {visibleVocabItems.map((item) => {
-                    const isSelected = selectedVocab.hanzi === item.hanzi;
-                    const inActiveScene = currentPage.vocabFocus.includes(item.hanzi);
-                    return (
-                      <button
-                        key={item.hanzi}
-                        type="button"
-                        data-testid={`hoi1-vocab-chip-${item.hanzi}`}
-                        onClick={() => handleSelectVocab(item.hanzi)}
-                        className={`relative px-1.5 py-2 rounded-lg text-center transition-all cursor-pointer border ${
-                          isSelected
-                            ? 'bg-[#1F120A] text-[#FFFDF8] border-[#1F120A] shadow-sm'
-                            : inActiveScene
-                              ? 'bg-[#FFF5DF] hover:bg-[#F3E1BC] text-[#1F120A] border-[#C88A2E]/70'
-                              : 'bg-[#FAF3E3]/70 hover:bg-[#F3E5CA] text-[#3B2416] border-[#3B2416]/15'
-                        }`}
-                      >
-                        {inActiveScene && (
-                          <span
-                            aria-hidden="true"
-                            className={`absolute top-1 right-1 w-1.5 h-1.5 rounded-full ${
-                              isSelected ? 'bg-[#F5CF76]' : 'bg-[#A33325]'
-                            }`}
-                          />
-                        )}
-                        <div className="font-hanzi text-base font-bold leading-tight">
-                          {item.hanzi}
-                        </div>
-                        <div
-                          className={`text-[10px] font-semibold mt-0.5 truncate ${
-                            isSelected ? 'text-[#F5CF76]' : 'text-[#5A3A20]'
-                          }`}
-                        >
-                          {item.pinyin}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Focused Calligraphic Vocab Card */}
-                <div className="relative bg-[#FFFDF8] border-2 border-[#B87D28]/75 rounded-xl px-5 py-5 shadow-[0_6px_18px_rgba(31,18,10,0.08)]">
-                  <span
-                    className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-[#B87D28]/70 rounded-tl-sm"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-[#B87D28]/70 rounded-tr-sm"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-[#B87D28]/70 rounded-bl-sm"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-[#B87D28]/70 rounded-br-sm"
-                    aria-hidden="true"
-                  />
-
-                  <div className="text-center">
-                    <p
-                      data-testid="option1-active-hanzi"
-                      className="font-hanzi text-5xl leading-tight font-bold text-[#1F120A] select-all"
-                    >
-                      {selectedVocab.hanzi}
-                    </p>
-                    <p className="mt-1.5 text-xl font-semibold text-[#2F5233]">
-                      {selectedVocab.pinyin}
-                    </p>
-                    <div className="mt-2 flex items-center justify-center gap-2">
-                      <span className="text-base font-bold text-[#1F120A]">
-                        {selectedVocab.meaning}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleSelectVocab(selectedVocab.hanzi)}
-                        aria-label={`Nghe phát âm ${selectedVocab.hanzi}`}
-                        className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
-                          isSpeakingId === `vocab-${selectedVocab.hanzi}`
-                            ? 'bg-[#A33325] text-[#FFFDF8] border-[#A33325]'
-                            : 'bg-[#EFE0C2] text-[#734610] border-[#B87D28]/65 hover:bg-[#E4CCA1]'
-                        }`}
-                      >
-                        <Volume2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-[#B87D28]/35 text-center">
-                    <p className="text-[13px] font-medium text-[#3B2416] leading-relaxed">
-                      <strong className="text-[#8E2323]">Mẹo nhớ:</strong> {selectedVocab.tip}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              </>
             )}
 
-            {/* TAB 2: Grammar Formulas & Episode Samples */}
-            {rightMode === 'grammar' && (
-              <div
-                data-testid="hoi1-grammar-panel"
-                className="bg-[#FFFDF8] border-2 border-[#B87D28]/75 rounded-xl px-4 py-4 shadow-[0_6px_18px_rgba(31,18,10,0.08)] space-y-3"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#B87D28]/30">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#734610]">
-                    <BookOpen className="w-4 h-4 text-[#A33325]" />
-                    <span>
-                      Ngữ Pháp Trọng Tâm Hồi {data.number} (Cảnh {grammarPageNumber})
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    data-testid="grammar-ask-ai-btn"
-                    onClick={() =>
-                      setTutorContext({
-                        mode: 'grammar',
-                        hskLevel,
-                        topicTitle: `Ngữ Pháp HSK ${hskLevel} · Hồi ${data.number}`,
-                        contextSnippet: data.grammar
-                          .map((item) => `${item.title}: ${item.formula} (${item.note})`)
-                          .join(' | '),
-                        starterQuestions: [
-                          `Giải thích thật dễ hiểu các công thức ngữ pháp Hồi ${data.number} này.`,
-                          'So sánh trật tự câu này với tiếng Việt để khỏi đặt sai.',
-                          'Cho thêm 2 ví dụ giao tiếp đời sống HSK dễ áp dụng ngay.',
-                        ],
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#B84233] hover:bg-[#963124] text-[#FFFDF8] text-[11px] font-bold shadow-sm transition-colors cursor-pointer"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Hỏi Gia Sư AI</span>
-                  </button>
-                </div>
-
-                {data.grammar.map((g, idx) => (
+          {/* TAB 1: Two-Tier 75-Word HSK 1 Vocabulary Grid + Calligraphic Inspector */}
+          {rightMode === 'vocab' && (
+            <div className="space-y-3">
+              {hasMultiTierWords ? (
+                <div className="space-y-1.5">
                   <div
-                    key={idx}
-                    className="rounded-xl bg-[#FAF3E3] border border-[#C88A2E]/45 p-3 space-y-1.5"
+                    role="group"
+                    aria-label="Lọc từ vựng 2 tầng HSK 1"
+                    className="grid grid-cols-4 gap-1 p-0.5 rounded-lg bg-[#F3E5CA]/80 border border-[#C88A2E]/35"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-bold text-[#8E2323]">{g.title}</p>
+                    {(
+                      [
+                        { id: 'core', label: `Cốt lõi (${data.vocab12.length})` },
+                        {
+                          id: 'story',
+                          label: `Truyện (${data.masterWords?.filter((w) => w.tier === 'story').length ?? 0})`,
+                        },
+                        {
+                          id: 'coverage',
+                          label: `Phủ kín (${data.masterWords?.filter((w) => w.tier === 'coverage').length ?? 0})`,
+                        },
+                        { id: 'all', label: `Đủ ${data.masterWords?.length ?? 75}` },
+                      ] as const
+                    ).map((tab) => (
                       <button
+                        key={tab.id}
                         type="button"
-                        data-testid={`grammar-formula-ask-ai-${idx}`}
-                        onClick={() =>
-                          setTutorContext({
-                            mode: 'grammar',
-                            hskLevel,
-                            topicTitle: g.title,
-                            contextSnippet: `Công thức: ${g.formula}. Ghi chú: ${g.note}`,
-                            starterQuestions: [
-                              `Giải thích chi tiết cách dùng công thức "${g.formula}" và cho ví dụ.`,
-                              `Người Việt hay mắc lỗi gì khi dùng "${g.title}"?`,
-                              `Cho mình 1 câu tiếng Việt ngắn để mình tập dịch theo mẫu "${g.formula}".`,
-                            ],
-                          })
-                        }
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFDF8] hover:bg-[#EFE0C2] border border-[#C88A2E]/55 text-[10.5px] font-bold text-[#8E2323] shrink-0 cursor-pointer"
+                        data-testid={`vocab-tier-${tab.id}`}
+                        onClick={() => setVocabTierFilter(tab.id)}
+                        className={`py-1 px-1 rounded-md text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                          vocabTierFilter === tab.id
+                            ? 'bg-[#1F120A] text-[#FFFDF8]'
+                            : 'text-[#4A301F] hover:bg-[#EFE0C2]'
+                        }`}
                       >
-                        <Sparkles className="w-3 h-3" />
-                        <span>Hỏi AI</span>
+                        {tab.label}
                       </button>
-                    </div>
-                    <p className="font-hanzi text-base font-bold text-[#1F120A] bg-[#FFFDF8] px-2.5 py-1.5 rounded-lg border border-[#B87D28]/35">
-                      {g.formula}
-                    </p>
-                    <p className="text-xs text-[#3B2416] leading-relaxed">{g.note}</p>
-                  </div>
-                ))}
-
-                {/* Clickable Sample Sentences */}
-                <div className="pt-1 space-y-1.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#734610]">
-                    Bấm nghe mẫu câu thực hành
-                  </p>
-                  {grammarSamples.map((ex) => (
-                    <button
-                      key={ex.hanzi}
-                      type="button"
-                      onClick={() => speakChinese(ex.hanzi, speed)}
-                      className="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#F5E8CD]/80 hover:bg-[#EFE0C2] border border-[#C88A2E]/35 cursor-pointer"
-                    >
-                      <div className="min-w-0">
-                        <p className="font-hanzi text-sm font-bold text-[#1F120A]">{ex.hanzi}</p>
-                        <p className="text-[11.5px] text-[#4A301F]">{ex.vi}</p>
-                      </div>
-                      <Volume2 className="w-4 h-4 text-[#A33325] shrink-0" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* TAB 3: 4 Kỹ Năng HSK (Nghe – Nói – Đọc – Viết) */}
-            {rightMode === 'skills' && data.fourSkillPack && (
-              <Hsk1FourSkillsPanel
-                pack={data.fourSkillPack}
-                hskLevel={hskLevel}
-                speed={speed}
-                onOpenWriting={onOpenWriting}
-                onMasterPhrase={onMasterPhrase}
-                onOpenCoreExam={onOpenCoreExam}
-              />
-            )}
-
-            {/* TAB 4: Promotion Challenge */}
-            {rightMode === 'challenge' && (
-              <div
-                data-testid="episode-challenge-panel"
-                className="relative bg-[#FDF9F0] border-2 border-[#C88A2E]/65 rounded-xl px-4 py-4 shadow-[0_6px_18px_rgba(59,36,22,0.06)] space-y-3"
-              >
-                <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#C88A2E]/25">
-                  <div className="flex items-center gap-1.5">
-                    <img
-                      src={PROTAGONIST.portraitUrl}
-                      alt={PROTAGONIST.name}
-                      className="w-8 h-8 rounded-full object-cover object-top border border-[#C88A2E]"
-                    />
-                    {data.npcs.slice(0, 3).map((npcName) => (
-                      <img
-                        key={npcName}
-                        src={getHoi1SpeakerPortrait(npcName)}
-                        alt={npcName}
-                        title={npcName}
-                        className="w-8 h-8 rounded-full object-cover object-top border border-[#B84233]/70"
-                      />
                     ))}
                   </div>
-                  <span className="text-[11px] font-bold text-[#2F5233]">
-                    {isEpisodeCompleted
-                      ? 'Đã vượt ải ✓'
-                      : hskLevel === 6
-                        ? '+40 Danh vọng'
-                        : hskLevel === 5
-                          ? '+35 Danh vọng'
-                          : hskLevel === 4
-                            ? '+30 Danh vọng'
-                            : hskLevel === 3
-                              ? '+25 Danh vọng'
-                              : hskLevel === 2
-                                ? '+20 Danh vọng'
-                                : '+15 Danh vọng'}
-                  </span>
+                  <p className="text-[11px] text-[#5C3A21] text-center">
+                    {hskLevel === 6 ? (
+                      <>
+                        2 Tầng HSK 6 · 12 Hồi × 50 từ ={' '}
+                        <strong className="text-[#13263E]">600/600 từ mới HSK 6</strong> (tích lũy 2.400 từ)
+                      </>
+                    ) : hskLevel === 5 ? (
+                      <>
+                        2 Tầng HSK 5 · 12 Hồi × 50 từ ={' '}
+                        <strong className="text-[#581C4C]">600/600 từ mới HSK 5</strong> (tích lũy 1.800 từ)
+                      </>
+                    ) : hskLevel === 4 ? (
+                      <>
+                        2 Tầng HSK 4 · 12 Hồi × 50 từ ={' '}
+                        <strong className="text-[#7C2D12]">600/600 từ mới HSK 4</strong> (tích lũy 1.200 từ)
+                      </>
+                    ) : hskLevel === 3 ? (
+                      <>
+                        2 Tầng HSK 3 · 12 Hồi × 25 từ = <strong className="text-[#22577A]">300/300 từ chuẩn HSK 3</strong>
+                      </>
+                    ) : (
+                      <>
+                        2 Tầng HSK {hskLevel} · Hồi 1 (75 từ) + Hồi 2 (75 từ) = <strong className="text-[#8E2323]">150/150 từ chuẩn</strong>
+                      </>
+                    )}
+                  </p>
                 </div>
-
-                <p className="text-[11px] font-semibold text-[#8A5A20] bg-[#F3E5CA]/65 px-2.5 py-1.5 rounded-lg">
-                  {challengeFormulaLabel}
+              ) : (
+                <p className="text-[11px] text-[#5C3A21] text-center">
+                  Lộ trình chuẩn <strong className="text-[#8E2323]">12 Hồi × 6 Cảnh</strong> (72 cảnh · {totalVocabTarget} từ HSK {hskLevel})
                 </p>
+              )}
 
-                <p className="text-sm font-semibold text-[#1F120A] leading-snug">
-                  {data.challenge.prompt}
-                </p>
-
-                <div className="space-y-1.5">
-                  {data.challenge.options.map((opt, idx) => {
-                    const showCorrect = isEpisodeCompleted && idx === data.challenge.correctIndex;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        disabled={isEpisodeCompleted}
-                        onClick={() => handleAnswerChallenge(idx)}
-                        className={`w-full text-left px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-hanzi transition-colors cursor-pointer disabled:cursor-default ${
-                          showCorrect
-                            ? 'bg-[#5F7A61]/15 border-[#5F7A61] text-[#2C422E] font-bold'
-                            : 'bg-[#FAF3E3] hover:bg-[#F3E5CA] border-[#3B2416]/20 text-[#1F120A] font-medium'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {challengeHintLevel > 0 && !isEpisodeCompleted && (
-                  <div
-                    data-testid="episode-challenge-hint"
-                    className="p-2.5 rounded-lg bg-[#FFF8EB] border border-[#C88A2E]/60 text-xs text-[#4A2E1A] flex items-start gap-2"
-                  >
-                    <Lightbulb className="w-4 h-4 text-[#C88A2E] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-[#8A5A20]">
-                        Gợi ý bước {challengeHintLevel} (Chưa lộ đáp án)
-                      </p>
-                      <p className="mt-0.5">
-                        {challengeHintLevel === 1
-                          ? data.challenge.hints[0]
-                          : data.challenge.hints[1]}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {isEpisodeCompleted && (
-                  <div
-                    data-testid="episode-challenge-success"
-                    className="p-2.5 rounded-lg bg-[#5F7A61]/14 border border-[#5F7A61]/50 text-xs text-[#2C422E] flex items-start gap-2"
-                  >
-                    <Sparkles className="w-4 h-4 text-[#5F7A61] shrink-0 mt-0.5" />
-                    <p className="leading-relaxed font-medium">{data.challenge.successLine}</p>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Tủ Vật Tín 3 Món */}
-            <div
-              id="taRelicShelf"
-              data-testid="ta-relic-shelf"
-              className="mt-4 pt-3 border-t border-[#C88A2E]/30"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#734610]">
-                  Tủ Vật Tín Đại Đường (3 Món)
-                </span>
-                <button
-                  type="button"
-                  onClick={onOpenWorld}
-                  className="text-[11px] font-bold text-[#A33325] hover:underline cursor-pointer"
-                >
-                  Xem chi tiết
-                </button>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {relicShelfItems.map(({ relic, shortLabel, unlocked, unlockHint }) => (
-                  <button
-                    key={relic.id}
-                    type="button"
-                    onClick={onOpenWorld}
-                    title={`${relic.name} — ${unlocked ? 'Đã mở khóa' : `Hoàn thành ${unlockHint} để mở khóa`}`}
-                    className={`rounded-xl bg-[#241613] border border-[#C18B2C] p-1.5 text-center text-[#F3DFC1] transition-transform hover:-translate-y-0.5 cursor-pointer ${
-                      unlocked ? '' : 'opacity-50 grayscale-[85%]'
-                    }`}
-                  >
-                    <img
-                      src={relic.imageUrl}
-                      alt={relic.name}
-                      className="w-full aspect-square object-cover rounded-lg mb-1 border border-[#F5CF76]/45"
-                    />
-                    <div className="text-[11px] font-bold leading-tight text-[#FFF8EB]">
-                      {shortLabel}
-                    </div>
-                    <div
-                      className={`text-[10px] font-semibold mt-0.5 ${
-                        unlocked ? 'text-[#95D5B2]' : 'text-[#E6D3B3]'
+              <div
+                data-testid="hoi1-vocab12-grid"
+                className={`grid ${
+                  visibleVocabItems.length >= 15 ? 'grid-cols-3 sm:grid-cols-5' : 'grid-cols-4'
+                } gap-1.5 bg-[#FFFDF8] border border-[#B87D28]/45 rounded-xl p-2 ${
+                  visibleVocabItems.length > 20 ? 'max-h-[196px] overflow-y-auto' : ''
+                }`}
+              >
+                {visibleVocabItems.map((item) => {
+                  const isSelected = selectedVocab.hanzi === item.hanzi;
+                  const inActiveScene = currentPage.vocabFocus.includes(item.hanzi);
+                  return (
+                    <button
+                      key={item.hanzi}
+                      type="button"
+                      data-testid={`hoi1-vocab-chip-${item.hanzi}`}
+                      onClick={() => handleSelectVocab(item.hanzi)}
+                      className={`relative px-1.5 py-2 rounded-lg text-center transition-all cursor-pointer border ${
+                        isSelected
+                          ? 'bg-[#1F120A] text-[#FFFDF8] border-[#1F120A] shadow-sm'
+                          : inActiveScene
+                            ? 'bg-[#FFF5DF] hover:bg-[#F3E1BC] text-[#1F120A] border-[#C88A2E]/70'
+                            : 'bg-[#FAF3E3]/70 hover:bg-[#F3E5CA] text-[#3B2416] border-[#3B2416]/15'
                       }`}
                     >
-                      {unlockHint}
+                      {inActiveScene && (
+                        <span
+                          aria-hidden="true"
+                          className={`absolute top-1 right-1 w-1.5 h-1.5 rounded-full ${
+                            isSelected ? 'bg-[#F5CF76]' : 'bg-[#A33325]'
+                          }`}
+                        />
+                      )}
+                      <div className="font-hanzi text-base font-bold leading-tight">
+                        {item.hanzi}
+                      </div>
+                      <div
+                        className={`text-[10px] font-semibold mt-0.5 truncate ${
+                          isSelected ? 'text-[#F5CF76]' : 'text-[#5A3A20]'
+                        }`}
+                      >
+                        {item.pinyin}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Focused Calligraphic Vocab Card */}
+              <div className="relative bg-[#FFFDF8] border-2 border-[#B87D28]/75 rounded-xl px-5 py-5 shadow-[0_6px_18px_rgba(31,18,10,0.08)]">
+                <span
+                  className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-[#B87D28]/70 rounded-tl-sm"
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-[#B87D28]/70 rounded-tr-sm"
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-[#B87D28]/70 rounded-bl-sm"
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-[#B87D28]/70 rounded-br-sm"
+                  aria-hidden="true"
+                />
+
+                <div className="text-center">
+                  <p
+                    data-testid="option1-active-hanzi"
+                    className="font-hanzi text-5xl leading-tight font-bold text-[#1F120A] select-all"
+                  >
+                    {selectedVocab.hanzi}
+                  </p>
+                  <p className="mt-1.5 text-xl font-semibold text-[#2F5233]">
+                    {selectedVocab.pinyin}
+                  </p>
+                  <div className="mt-2 flex items-center justify-center gap-2">
+                    <span className="text-base font-bold text-[#1F120A]">
+                      {selectedVocab.meaning}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectVocab(selectedVocab.hanzi)}
+                      aria-label={`Nghe phát âm ${selectedVocab.hanzi}`}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
+                        isSpeakingId === `vocab-${selectedVocab.hanzi}`
+                          ? 'bg-[#A33325] text-[#FFFDF8] border-[#A33325]'
+                          : 'bg-[#EFE0C2] text-[#734610] border-[#B87D28]/65 hover:bg-[#E4CCA1]'
+                      }`}
+                    >
+                      <Volume2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#B87D28]/35 text-center">
+                  <p className="text-[13px] font-medium text-[#3B2416] leading-relaxed">
+                    <strong className="text-[#8E2323]">Mẹo nhớ:</strong> {selectedVocab.tip}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 2: Grammar Formulas & Episode Samples */}
+          {rightMode === 'grammar' && (
+            <div
+              data-testid="hoi1-grammar-panel"
+              className="bg-[#FFFDF8] border-2 border-[#B87D28]/75 rounded-xl px-4 py-4 shadow-[0_6px_18px_rgba(31,18,10,0.08)] space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#B87D28]/30">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#734610]">
+                  <BookOpen className="w-4 h-4 text-[#A33325]" />
+                  <span>
+                    Ngữ Pháp Trọng Tâm Hồi {data.number} (Cảnh {grammarPageNumber})
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-testid="grammar-ask-ai-btn"
+                  onClick={() =>
+                    setTutorContext({
+                      mode: 'grammar',
+                      hskLevel,
+                      topicTitle: `Ngữ Pháp HSK ${hskLevel} · Hồi ${data.number}`,
+                      contextSnippet: data.grammar
+                        .map((item) => `${item.title}: ${item.formula} (${item.note})`)
+                        .join(' | '),
+                      starterQuestions: [
+                        `Giải thích thật dễ hiểu các công thức ngữ pháp Hồi ${data.number} này.`,
+                        'So sánh trật tự câu này với tiếng Việt để khỏi đặt sai.',
+                        'Cho thêm 2 ví dụ giao tiếp đời sống HSK dễ áp dụng ngay.',
+                      ],
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#B84233] hover:bg-[#963124] text-[#FFFDF8] text-[11px] font-bold shadow-sm transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Hỏi Gia Sư AI</span>
+                </button>
+              </div>
+
+              {data.grammar.map((g, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl bg-[#FAF3E3] border border-[#C88A2E]/45 p-3 space-y-1.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-xs font-bold text-[#8E2323]">{g.title}</p>
+                    <button
+                      type="button"
+                      data-testid={`grammar-formula-ask-ai-${idx}`}
+                      onClick={() =>
+                        setTutorContext({
+                          mode: 'grammar',
+                          hskLevel,
+                          topicTitle: g.title,
+                          contextSnippet: `Công thức: ${g.formula}. Ghi chú: ${g.note}`,
+                          starterQuestions: [
+                            `Giải thích chi tiết cách dùng công thức "${g.formula}" và cho ví dụ.`,
+                            `Người Việt hay mắc lỗi gì khi dùng "${g.title}"?`,
+                            `Cho mình 1 câu tiếng Việt ngắn để mình tập dịch theo mẫu "${g.formula}".`,
+                          ],
+                        })
+                      }
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFDF8] hover:bg-[#EFE0C2] border border-[#C88A2E]/55 text-[10.5px] font-bold text-[#8E2323] shrink-0 cursor-pointer"
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      <span>Hỏi AI</span>
+                    </button>
+                  </div>
+                  <p className="font-hanzi text-base font-bold text-[#1F120A] bg-[#FFFDF8] px-2.5 py-1.5 rounded-lg border border-[#B87D28]/35">
+                    {g.formula}
+                  </p>
+                  <p className="text-xs text-[#3B2416] leading-relaxed">{g.note}</p>
+                </div>
+              ))}
+
+              {/* Clickable Sample Sentences */}
+              <div className="pt-1 space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#734610]">
+                  Bấm nghe mẫu câu thực hành
+                </p>
+                {grammarSamples.map((ex) => (
+                  <button
+                    key={ex.hanzi}
+                    type="button"
+                    onClick={() => speakChinese(ex.hanzi, speed)}
+                    className="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#F5E8CD]/80 hover:bg-[#EFE0C2] border border-[#C88A2E]/35 cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-hanzi text-sm font-bold text-[#1F120A]">{ex.hanzi}</p>
+                      <p className="text-[11.5px] text-[#4A301F]">{ex.vi}</p>
                     </div>
+                    <Volume2 className="w-4 h-4 text-[#A33325] shrink-0" />
                   </button>
                 ))}
               </div>
             </div>
+          )}
+
+          {/* TAB 3: 4 Kỹ Năng HSK (Nghe – Nói – Đọc – Viết) */}
+          {rightMode === 'skills' && data.fourSkillPack && (
+            <Hsk1FourSkillsPanel
+              pack={data.fourSkillPack}
+              hskLevel={hskLevel}
+              speed={speed}
+              onOpenWriting={onOpenWriting}
+              onMasterPhrase={onMasterPhrase}
+              onOpenCoreExam={onOpenCoreExam}
+            />
+          )}
+
+          {/* TAB 4: Promotion Challenge */}
+          {rightMode === 'challenge' && (
+            <div
+              data-testid="episode-challenge-panel"
+              className="relative bg-[#FDF9F0] border-2 border-[#C88A2E]/65 rounded-xl px-4 py-4 shadow-[0_6px_18px_rgba(59,36,22,0.06)] space-y-3"
+            >
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#C88A2E]/25">
+                <div className="flex items-center gap-1.5">
+                  <img
+                    src={PROTAGONIST.portraitUrl}
+                    alt={PROTAGONIST.name}
+                    className="w-8 h-8 rounded-full object-cover object-top border border-[#C88A2E]"
+                  />
+                  {data.npcs.slice(0, 3).map((npcName) => (
+                    <img
+                      key={npcName}
+                      src={getHoi1SpeakerPortrait(npcName)}
+                      alt={npcName}
+                      title={npcName}
+                      className="w-8 h-8 rounded-full object-cover object-top border border-[#B84233]/70"
+                    />
+                  ))}
+                </div>
+                <span className="text-[11px] font-bold text-[#2F5233]">
+                  {isEpisodeCompleted
+                    ? 'Đã vượt ải ✓'
+                    : hskLevel === 6
+                      ? '+40 Danh vọng'
+                      : hskLevel === 5
+                        ? '+35 Danh vọng'
+                        : hskLevel === 4
+                          ? '+30 Danh vọng'
+                          : hskLevel === 3
+                            ? '+25 Danh vọng'
+                            : hskLevel === 2
+                              ? '+20 Danh vọng'
+                              : '+15 Danh vọng'}
+                </span>
+              </div>
+
+              <p className="text-[11px] font-semibold text-[#8A5A20] bg-[#F3E5CA]/65 px-2.5 py-1.5 rounded-lg">
+                {challengeFormulaLabel}
+              </p>
+
+              <p className="text-sm font-semibold text-[#1F120A] leading-snug">
+                {data.challenge.prompt}
+              </p>
+
+              <div className="space-y-1.5">
+                {data.challenge.options.map((opt, idx) => {
+                  const showCorrect = isEpisodeCompleted && idx === data.challenge.correctIndex;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      disabled={isEpisodeCompleted}
+                      onClick={() => handleAnswerChallenge(idx)}
+                      className={`w-full text-left px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-hanzi transition-colors cursor-pointer disabled:cursor-default ${
+                        showCorrect
+                          ? 'bg-[#5F7A61]/15 border-[#5F7A61] text-[#2C422E] font-bold'
+                          : 'bg-[#FAF3E3] hover:bg-[#F3E5CA] border-[#3B2416]/20 text-[#1F120A] font-medium'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {challengeHintLevel > 0 && !isEpisodeCompleted && (
+                <div
+                  data-testid="episode-challenge-hint"
+                  className="p-2.5 rounded-lg bg-[#FFF8EB] border border-[#C88A2E]/60 text-xs text-[#4A2E1A] flex items-start gap-2"
+                >
+                  <Lightbulb className="w-4 h-4 text-[#C88A2E] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-[#8A5A20]">
+                      Gợi ý bước {challengeHintLevel} (Chưa lộ đáp án)
+                    </p>
+                    <p className="mt-0.5">
+                      {challengeHintLevel === 1
+                        ? data.challenge.hints[0]
+                        : data.challenge.hints[1]}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {isEpisodeCompleted && (
+                <div
+                  data-testid="episode-challenge-success"
+                  className="p-2.5 rounded-lg bg-[#5F7A61]/14 border border-[#5F7A61]/50 text-xs text-[#2C422E] flex items-start gap-2"
+                >
+                  <Sparkles className="w-4 h-4 text-[#5F7A61] shrink-0 mt-0.5" />
+                  <p className="leading-relaxed font-medium">{data.challenge.successLine}</p>
+                </div>
+              )}
+            </div>
+          )}
+
           </div>
 
+          <div className="shrink-0 px-3 py-2 bg-[#F5E8CD] border-t-2 border-[#B87D28]/60">
           {/* Bottom 3 Primary Action Buttons & Progress */}
-          <div className="mt-4 space-y-3">
-            <div className="grid grid-cols-3 gap-2">
+          <div className="space-y-1.5">
+            <div className="grid grid-cols-3 gap-1.5">
               <button
                 type="button"
                 onClick={handleSpeakWholeScene}
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-full bg-[#5F7A61] hover:bg-[#4F6851] text-[#FAF3E3] text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full bg-[#5F7A61] hover:bg-[#4F6851] text-[#FAF3E3] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Volume2 className="w-4 h-4 shrink-0" />
                 <span>Nghe lại</span>
@@ -1630,7 +1567,7 @@ export default function Hoi1ExtendedLessonView({
               <button
                 type="button"
                 onClick={() => onOpenWriting(getPrimaryStrokeChar(selectedVocab.hanzi))}
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-full bg-[#B84233] hover:bg-[#9E3527] text-[#FAF3E3] text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full bg-[#B84233] hover:bg-[#9E3527] text-[#FAF3E3] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <PenTool className="w-4 h-4 shrink-0" />
                 <span>Học chữ &amp; Viết</span>
@@ -1639,14 +1576,14 @@ export default function Hoi1ExtendedLessonView({
               <button
                 type="button"
                 onClick={onOpenExplore}
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-full bg-[#C88A2E] hover:bg-[#AE7522] text-[#FAF3E3] text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full bg-[#C88A2E] hover:bg-[#AE7522] text-[#FAF3E3] text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Compass className="w-4 h-4 shrink-0" />
                 <span>Khám phá</span>
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-[#3B2416]/18 text-[13px] text-[#4A301F]">
+            <div className="flex items-center justify-between gap-3 text-[12px] text-[#4A301F]">
               <span className="truncate">
                 Tiến độ HSK {hskLevel}:{' '}
                 <strong className="font-mono-tabular font-bold text-[#1F120A]">
@@ -1678,8 +1615,9 @@ export default function Hoi1ExtendedLessonView({
               </button>
             </div>
           </div>
+          </div>
         </div>
-      )}
+      </div>
 
       <AiTutorModal
         context={tutorContext}
