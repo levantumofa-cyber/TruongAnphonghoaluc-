@@ -12,6 +12,7 @@ import type { SpeechSpeed } from '../data/changanData';
 import { ancientSfx } from '../utils/ancientSound';
 import { speakChinese } from '../utils/speech';
 import type { MistakeRecord } from '../utils/studioEngine';
+import { readApiJson } from '../utils/apiJson';
 
 interface MistakeQuestStage {
   stageNumber: 1 | 2 | 3;
@@ -85,7 +86,7 @@ export default function MistakeQuestPanel({
           weakWords: episodeVocab.slice(0, 10),
         }),
       });
-      const data = (await res.json()) as MistakeQuestData & { error?: string };
+      const data = (await readApiJson(res)) as MistakeQuestData & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || 'Không thể dựng ngoại truyện phá án lúc này.');
       }

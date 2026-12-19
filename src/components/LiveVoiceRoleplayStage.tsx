@@ -17,6 +17,7 @@ import type { Hsk1Episode } from '../data/changanData';
 import type { HeroineId, HeroineProfile } from '../data/heroinesData';
 import type { TangSceneAsset } from '../data/worldAssets';
 import { getBondStage } from '../utils/learningEngine';
+import { readApiJson } from '../utils/apiJson';
 
 interface LiveTranscriptItem {
   id: string;
@@ -312,7 +313,7 @@ export default function LiveVoiceRoleplayStage({
           sceneName: activeScene.name,
         }),
       });
-      const tokenData = (await res.json()) as LiveTokenApiResponse;
+      const tokenData = (await readApiJson(res)) as LiveTokenApiResponse;
       if (!res.ok || !tokenData.token) {
         throw new Error(tokenData.error || 'Không lấy được phiên kết nối giọng nói trực tiếp.');
       }

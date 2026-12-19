@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { SpeechSpeed } from '../data/changanData';
 import { speakChinese } from '../utils/speech';
+import { readApiJson } from '../utils/apiJson';
 
 export interface NuanceBridgeTarget {
   hanzi: string;
@@ -143,7 +144,7 @@ export function NuanceBridgeModal({
       body: JSON.stringify(target),
     })
       .then(async (res) => {
-        const data = (await res.json()) as NuanceBridgeResult & { error?: string };
+        const data = (await readApiJson(res)) as NuanceBridgeResult & { error?: string };
         if (!res.ok) {
           throw new Error(data.error || 'Không thể phân tích sắc thái cổ phong lúc này.');
         }

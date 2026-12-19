@@ -3,6 +3,7 @@ import { CheckCircle2, Headphones, Loader2, RotateCcw, Sparkles, Trophy, Volume2
 import type { SpeechSpeed } from '../data/changanData';
 import { ancientSfx } from '../utils/ancientSound';
 import { speakChinese } from '../utils/speech';
+import { readApiJson } from '../utils/apiJson';
 
 type QuizKind = 'meaning' | 'fill_blank' | 'reorder' | 'listening' | 'usage';
 
@@ -87,7 +88,7 @@ export default function LessonAiQuiz({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ hskLevel, episodeTitle, vocab, sentences, weakSpots }),
       });
-      const data = (await res.json().catch(() => ({}))) as Partial<QuizPayload> & { error?: string };
+      const data = (await readApiJson(res)) as Partial<QuizPayload> & { error?: string };
       if (!res.ok || !Array.isArray(data.questions) || data.questions.length === 0) {
         throw new Error(data.error || 'AI chưa ra được đề. Bạn thử lại nhé.');
       }

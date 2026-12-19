@@ -18,6 +18,7 @@ import { PROTAGONIST, type HeroineId, type HeroineProfile } from '../data/heroin
 import type { TangSceneAsset } from '../data/worldAssets';
 import { getBondStage } from '../utils/learningEngine';
 import { speakChinese } from '../utils/speech';
+import { readApiJson } from '../utils/apiJson';
 
 interface SuggestedReply {
   hanzi: string;
@@ -588,7 +589,7 @@ export default function AiRoleplayStage({
         }),
       });
 
-      const data = (await res.json()) as AiRoleplayApiResponse;
+      const data = (await readApiJson(res)) as AiRoleplayApiResponse;
       if (!res.ok) {
         throw new Error(data.error || 'Không thể kết nối máy chủ AI. Vui lòng thử lại.');
       }

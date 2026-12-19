@@ -1,5 +1,6 @@
 import type { SpeechSpeed } from '../data/changanData';
 import { tangBgm } from './tangBgm';
+import { readApiJson } from './apiJson';
 
 export type TtsEngineMode = 'gemini' | 'browser';
 export type TtsVoiceName = 'Kore' | 'Zephyr' | 'Puck' | 'Charon' | 'Fenrir';
@@ -230,7 +231,7 @@ export function speakChinese(
       if (!res.ok) {
         throw new Error(`TTS HTTP ${res.status}`);
       }
-      const data = (await res.json()) as { audioBase64?: string; mimeType?: string };
+      const data = (await readApiJson(res)) as { audioBase64?: string; mimeType?: string };
       if (!data.audioBase64) {
         throw new Error('Missing audioBase64');
       }

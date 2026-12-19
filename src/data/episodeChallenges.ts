@@ -1,9 +1,5 @@
 import type { HeroineId } from './heroinesData';
-import { HSK2_CHALLENGES } from './hsk2Data';
-import { HSK5_SCRIPT_BIBLE } from './hsk5ScriptBible';
-import { getHsk5MetaForHoi } from './hsk5EpisodesData';
-import { HSK6_SCRIPT_BIBLE } from './hsk6ScriptBible';
-import { getHsk6MetaForHoi } from './hsk6EpisodesData';
+import type { ScriptEpisodeBible } from './scriptBibleTypes';
 
 export interface EpisodeDialogueLine {
   speaker: string;
@@ -353,18 +349,27 @@ export const EPISODE_CHALLENGES: Record<number, EpisodeChallenge> = {
   },
 };
 
-function getHsk5ChallengeByEpisodeId(episodeId: number): EpisodeChallenge | null {
-  if (episodeId < 49 || episodeId > 60) return null;
-  const hoi = episodeId - 48;
-  const bible = HSK5_SCRIPT_BIBLE[hoi - 1];
-  if (!bible) return null;
-  const meta = getHsk5MetaForHoi(hoi);
+export interface ScriptBibleChallengeMeta {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  hints: string[];
+  successLine: string;
+}
+
+/** Builds an HSK 5/6 episode challenge from its script bible (used by the lazily loaded level bundles). */
+export function buildScriptBibleChallenge(
+  episodeId: number,
+  bible: ScriptEpisodeBible,
+  challenge: ScriptBibleChallengeMeta,
+  npcs: HeroineId[]
+): EpisodeChallenge {
   return {
     episodeId,
     sceneLabel: `${bible.chineseTitle} · ${bible.setting}`,
     setting: bible.setting,
     summary: bible.synopsis,
-    npcs: ['pei_zhaoli', 'shen_qingluan', 'murong_shuang'],
+    npcs,
     grammarFormula: bible.grammarFormula,
     dialogue: bible.scenes.slice(0, 3).map((scene, idx) => ({
       speaker: scene.dialogue.speaker,
@@ -373,50 +378,29 @@ function getHsk5ChallengeByEpisodeId(episodeId: number): EpisodeChallenge | null
       pinyin: scene.dialogue.pinyin,
       vi: scene.dialogue.vi,
     })),
-    prompt: meta.challenge.prompt,
-    options: meta.challenge.options,
-    correctIndex: meta.challenge.correctIndex,
-    hintStep1: meta.challenge.hints[0],
-    hintStep2: meta.challenge.hints[1],
-    successLine: meta.challenge.successLine,
+    prompt: challenge.prompt,
+    options: challenge.options,
+    correctIndex: challenge.correctIndex,
+    hintStep1: challenge.hints[0],
+    hintStep2: challenge.hints[1],
+    successLine: challenge.successLine,
   };
 }
 
-function getHsk6ChallengeByEpisodeId(episodeId: number): EpisodeChallenge | null {
-  if (episodeId < 61 || episodeId > 72) return null;
-  const hoi = episodeId - 60;
-  const bible = HSK6_SCRIPT_BIBLE[hoi - 1];
-  if (!bible) return null;
-  const meta = getHsk6MetaForHoi(hoi);
-  return {
-    episodeId,
-    sceneLabel: `${bible.chineseTitle} · ${bible.setting}`,
-    setting: bible.setting,
-    summary: bible.synopsis,
-    npcs: ['pei_zhaoli', 'su_mingyue', 'ye_qingyao'],
-    grammarFormula: bible.grammarFormula,
-    dialogue: bible.scenes.slice(0, 3).map((scene, idx) => ({
-      speaker: scene.dialogue.speaker,
-      pose: `Cảnh ${idx + 1} · ${scene.title}`,
-      hanzi: scene.dialogue.hanzi,
-      pinyin: scene.dialogue.pinyin,
-      vi: scene.dialogue.vi,
-    })),
-    prompt: meta.challenge.prompt,
-    options: meta.challenge.options,
-    correctIndex: meta.challenge.correctIndex,
-    hintStep1: meta.challenge.hints[0],
-    hintStep2: meta.challenge.hints[1],
-    successLine: meta.challenge.successLine,
-  };
+type EpisodeChallengeResolver = (episodeId: number) => EpisodeChallenge | null | undefined;
+const levelChallengeResolvers: EpisodeChallengeResolver[] = [];
+
+/** HSK 2–6 level bundles register their challenges here when they load (see hskLevelBundles.ts). */
+export function registerEpisodeChallengeResolver(resolver: EpisodeChallengeResolver): void {
+  levelChallengeResolvers.push(resolver);
 }
 
 export function getEpisodeChallenge(episodeId: number): EpisodeChallenge {
-  return (
-    EPISODE_CHALLENGES[episodeId] ??
-    HSK2_CHALLENGES[episodeId] ??
-    getHsk5ChallengeByEpisodeId(episodeId) ??
-    getHsk6ChallengeByEpisodeId(episodeId) ??
-    EPISODE_CHALLENGES[1]
-  );
+  const own = EPISODE_CHALLENGES[episodeId];
+  if (own) return own;
+  for (const resolve of levelChallengeResolvers) {
+    const found = resolve(episodeId);
+    if (found) return found;
+  }
+  return EPISODE_CHALLENGES[1];
 }

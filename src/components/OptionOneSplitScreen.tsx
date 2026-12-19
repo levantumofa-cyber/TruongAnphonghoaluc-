@@ -30,11 +30,7 @@ import {
 } from '../data/changanData';
 import { getEpisodeChallenge } from '../data/episodeChallenges';
 import { getHeroineById, PROTAGONIST, type HeroineId } from '../data/heroinesData';
-import { HSK2_EPISODES } from '../data/hsk2Data';
-import { getHsk3ExtendedForEpisodeId, HSK3_EPISODES } from '../data/hsk3EpisodesData';
-import { getHsk4ExtendedForEpisodeId, HSK4_EPISODES } from '../data/hsk4EpisodesData';
-import { getHsk5ExtendedForEpisodeId, HSK5_EPISODES } from '../data/hsk5EpisodesData';
-import { getHsk6ExtendedForEpisodeId, HSK6_EPISODES } from '../data/hsk6EpisodesData';
+import { getLoadedHskLevel, hskLevelFromArc } from '../data/hskLevelBundles';
 import {
   getComicPageForEpisode,
   getRelicForEpisode,
@@ -63,18 +59,6 @@ import { HSK1_HOI9_EXTENDED } from '../data/hoi9ExtendedData';
 import { HSK1_HOI10_EXTENDED } from '../data/hoi10ExtendedData';
 import { HSK1_HOI11_EXTENDED } from '../data/hoi11ExtendedData';
 import { HSK1_HOI12_EXTENDED } from '../data/hoi12ExtendedData';
-import { HSK2_HOI1_EXTENDED } from '../data/hsk2Hoi1ExtendedData';
-import { HSK2_HOI2_EXTENDED } from '../data/hsk2Hoi2ExtendedData';
-import { HSK2_HOI3_EXTENDED } from '../data/hsk2Hoi3ExtendedData';
-import { HSK2_HOI4_EXTENDED } from '../data/hsk2Hoi4ExtendedData';
-import { HSK2_HOI5_EXTENDED } from '../data/hsk2Hoi5ExtendedData';
-import { HSK2_HOI6_EXTENDED } from '../data/hsk2Hoi6ExtendedData';
-import { HSK2_HOI7_EXTENDED } from '../data/hsk2Hoi7ExtendedData';
-import { HSK2_HOI8_EXTENDED } from '../data/hsk2Hoi8ExtendedData';
-import { HSK2_HOI9_EXTENDED } from '../data/hsk2Hoi9ExtendedData';
-import { HSK2_HOI10_EXTENDED } from '../data/hsk2Hoi10ExtendedData';
-import { HSK2_HOI11_EXTENDED } from '../data/hsk2Hoi11ExtendedData';
-import { HSK2_HOI12_EXTENDED } from '../data/hsk2Hoi12ExtendedData';
 import BambooComicReader from './BambooComicReader';
 import Hoi1ExtendedLessonView from './Hoi1ExtendedLessonView';
 import { InteractiveComicStoryBoard } from './InteractiveComicStoryBoard';
@@ -159,6 +143,7 @@ export default function OptionOneSplitScreen({
   const [challengePassedLocal, setChallengePassedLocal] = useState<boolean>(false);
   const [comicOnlyView, setComicOnlyView] = useState<boolean>(false);
 
+  const levelBundle = getLoadedHskLevel(hskLevelFromArc(activeArc));
   const challenge = getEpisodeChallenge(episode.id);
   const extendedEpisodeData =
     activeArc === 'hsk1'
@@ -187,41 +172,7 @@ export default function OptionOneSplitScreen({
                             : episode.id === 12
                               ? HSK1_HOI12_EXTENDED
                               : null
-      : activeArc === 'hsk2'
-        ? episode.id === 13
-          ? HSK2_HOI1_EXTENDED
-          : episode.id === 14
-            ? HSK2_HOI2_EXTENDED
-            : episode.id === 15
-              ? HSK2_HOI3_EXTENDED
-              : episode.id === 16
-                ? HSK2_HOI4_EXTENDED
-                : episode.id === 17
-                  ? HSK2_HOI5_EXTENDED
-                  : episode.id === 18
-                    ? HSK2_HOI6_EXTENDED
-                    : episode.id === 19
-                      ? HSK2_HOI7_EXTENDED
-                      : episode.id === 20
-                        ? HSK2_HOI8_EXTENDED
-                        : episode.id === 21
-                          ? HSK2_HOI9_EXTENDED
-                          : episode.id === 22
-                            ? HSK2_HOI10_EXTENDED
-                            : episode.id === 23
-                              ? HSK2_HOI11_EXTENDED
-                              : episode.id === 24
-                                ? HSK2_HOI12_EXTENDED
-                                : null
-        : activeArc === 'hsk3'
-          ? getHsk3ExtendedForEpisodeId(episode.id)
-          : activeArc === 'hsk4'
-            ? getHsk4ExtendedForEpisodeId(episode.id)
-            : activeArc === 'hsk5'
-              ? getHsk5ExtendedForEpisodeId(episode.id)
-              : activeArc === 'hsk6'
-                ? getHsk6ExtendedForEpisodeId(episode.id)
-                : null;
+      : (levelBundle?.getExtended(episode.id) ?? null);
   const episodeComic = getComicPageForEpisode(episode.id);
   const episodeSceneAsset = getSceneForEpisode(episode.id);
   const episodeRelic = getRelicForEpisode(episode.id);
@@ -240,18 +191,7 @@ export default function OptionOneSplitScreen({
     if (ep.id === 12) return { ...ep, title: 'Hồi 12: Đêm Giao Thừa Thăng Phẩm & Mật Chiếu HSK 2 (6 Cảnh)' };
     return ep;
   });
-  const arcEpisodes =
-    activeArc === 'hsk6'
-      ? HSK6_EPISODES
-      : activeArc === 'hsk5'
-        ? HSK5_EPISODES
-        : activeArc === 'hsk4'
-          ? HSK4_EPISODES
-          : activeArc === 'hsk3'
-            ? HSK3_EPISODES
-            : activeArc === 'hsk2'
-              ? HSK2_EPISODES
-              : hsk1TwelveEpisodes;
+  const arcEpisodes = levelBundle?.episodes ?? hsk1TwelveEpisodes;
   const arcCompletedIds =
     activeArc === 'hsk6'
       ? completedHsk6EpisodeIds
@@ -534,7 +474,8 @@ export default function OptionOneSplitScreen({
               2
             </span>
             <ScrollText className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
-            <span className="truncate">Truyện tranh</span>
+            <span className="truncate sm:hidden">Truyện</span>
+            <span className="truncate hidden sm:inline">Truyện tranh</span>
           </button>
 
           <button
@@ -588,7 +529,8 @@ export default function OptionOneSplitScreen({
               4
             </span>
             <MessageSquare className="w-3.5 h-3.5 shrink-0 hidden sm:inline text-[#A33325]" />
-            <span className="truncate">Hội thoại 1:1</span>
+            <span className="truncate sm:hidden">Hội thoại</span>
+            <span className="truncate hidden sm:inline">Hội thoại 1:1</span>
           </button>
         </div>
       </nav>

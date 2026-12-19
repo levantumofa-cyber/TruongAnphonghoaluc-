@@ -5,6 +5,7 @@ import type { SrsHskLevel } from '../data/hskMasterDeck';
 import { addCustomSrsCards } from '../utils/customSrsStorage';
 import { speakChinese } from '../utils/speech';
 import { glazeFor } from '../utils/sancai';
+import { readApiJson } from '../utils/apiJson';
 
 interface ExplainWord {
   hanzi: string;
@@ -153,7 +154,7 @@ export default function AiSelectionExplainer({ hskLevel, speed }: AiSelectionExp
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: target.text, context: target.context, hskLevel }),
         });
-        const data = (await res.json().catch(() => ({}))) as Partial<ExplainResult> & {
+        const data = (await readApiJson(res)) as Partial<ExplainResult> & {
           error?: string;
         };
         if (reqId !== requestIdRef.current) return;

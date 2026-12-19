@@ -13,6 +13,7 @@ import {
 import type { SpeechSpeed } from '../data/changanData';
 import { ancientSfx } from '../utils/ancientSound';
 import { speakChinese } from '../utils/speech';
+import { readApiJson } from '../utils/apiJson';
 
 export interface ToneTipItem {
   char: string;
@@ -129,7 +130,7 @@ export function useAiPronunciation(onPass?: (target: PronunciationTarget, result
         }),
       });
 
-      const data = (await res.json()) as PronunciationResult & { error?: string };
+      const data = (await readApiJson(res)) as PronunciationResult & { error?: string };
       if (!isMountedRef.current) return;
       if (!res.ok) {
         throw new Error(data.error || 'Không thể chấm phát âm lúc này. Vui lòng thử lại.');

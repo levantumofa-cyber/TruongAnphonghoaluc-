@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { SpeechSpeed } from '../data/changanData';
 import { speakChinese } from '../utils/speech';
+import { readApiJson } from '../utils/apiJson';
 
 export interface AiTutorContext {
   mode: 'grammar' | 'writing';
@@ -114,7 +115,7 @@ export default function AiTutorModal({ context, speed, onClose }: AiTutorModalPr
         }),
       });
 
-      const data = (await res.json()) as TutorApiResponse;
+      const data = (await readApiJson(res)) as TutorApiResponse;
       if (!res.ok) {
         throw new Error(data.error || 'Không thể kết nối Gia sư AI lúc này. Vui lòng thử lại.');
       }

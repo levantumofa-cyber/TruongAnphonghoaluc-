@@ -16,12 +16,16 @@ const OptionTwoVisualNovel = lazy(() => import('./components/OptionTwoVisualNove
 const TeaStovePlannerModal = lazy(() => import('./components/TeaStovePlannerModal'));
 const WritingModal = lazy(() => import('./components/WritingModal'));
 const AiSelectionExplainer = lazy(() => import('./components/AiSelectionExplainer'));
-import { HSK2_EPISODES } from './data/hsk2Data';
-import { HSK3_EPISODES } from './data/hsk3EpisodesData';
-import { HSK4_EPISODES } from './data/hsk4EpisodesData';
-import { HSK5_EPISODES } from './data/hsk5EpisodesData';
-import { HSK6_EPISODES } from './data/hsk6EpisodesData';
 import type { ScriptHskLevel } from './data/scriptBibleTypes';
+import {
+  findLoadedEpisode,
+  getLoadedHskLevel,
+  hskLevelForEpisodeId,
+  hskLevelFromArc,
+  isHskLevelReady,
+  loadHskLevel,
+  useHskLevelsVersion,
+} from './data/hskLevelBundles';
 import {
   addHeroineBond,
   buildMarkdownSummary,
@@ -64,14 +68,6 @@ type AppMode = 'main' | 'dialogue1v1';
 type StudyArc = 'hsk1' | 'hsk2' | 'hsk3' | 'hsk4' | 'hsk5' | 'hsk6';
 
 const DEFAULT_TEA_SECONDS = 20 * 60;
-const ALL_EPISODES = [
-  ...HSK1_EPISODES,
-  ...HSK2_EPISODES,
-  ...HSK3_EPISODES,
-  ...HSK4_EPISODES,
-  ...HSK5_EPISODES,
-  ...HSK6_EPISODES,
-];
 
 export default function App() {
   const [initialProgress] = useState(() => loadProgress());
@@ -146,19 +142,33 @@ export default function App() {
   const [exploreCoreHoi, setExploreCoreHoi] = useState<number>(1);
   const [exploreScriptLevel, setExploreScriptLevel] = useState<ScriptHskLevel>(2);
 
+  // HSK 2–6 lesson data is fetched per level the first time it is needed.
+  useHskLevelsVersion();
+  const arcLevel = hskLevelFromArc(activeArc);
+  const episodeLevel = hskLevelForEpisodeId(activeEpisodeId);
+  const activeLevelReady = isHskLevelReady(arcLevel) && isHskLevelReady(episodeLevel);
+  const [levelLoadError, setLevelLoadError] = useState<boolean>(false);
+  const [levelLoadAttempt, setLevelLoadAttempt] = useState<number>(0);
+  useEffect(() => {
+    let cancelled = false;
+    const needed = [...new Set([arcLevel, episodeLevel])].filter(
+      (level): level is Exclude<typeof level, 1> => level !== 1
+    );
+    if (needed.length === 0) return;
+    setLevelLoadError(false);
+    Promise.all(needed.map((level) => loadHskLevel(level))).catch(() => {
+      if (!cancelled) setLevelLoadError(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [arcLevel, episodeLevel, levelLoadAttempt]);
+
   const activeEpisode =
-    ALL_EPISODES.find((ep) => ep.id === activeEpisodeId) ??
-    (activeArc === 'hsk6'
-      ? HSK6_EPISODES[0]
-      : activeArc === 'hsk5'
-        ? HSK5_EPISODES[0]
-        : activeArc === 'hsk4'
-          ? HSK4_EPISODES[0]
-          : activeArc === 'hsk3'
-            ? HSK3_EPISODES[0]
-            : activeArc === 'hsk2'
-              ? HSK2_EPISODES[0]
-              : HSK1_EPISODES[0]);
+    HSK1_EPISODES.find((ep) => ep.id === activeEpisodeId) ??
+    findLoadedEpisode(activeEpisodeId) ??
+    getLoadedHskLevel(arcLevel)?.episodes[0] ??
+    HSK1_EPISODES[0];
   const teaMinutesElapsed = Math.min(
     20,
     Math.max(0, Math.floor((DEFAULT_TEA_SECONDS - teaSeconds) / 60))
@@ -902,7 +912,27 @@ export default function App() {
           scopeLabel={mode === 'main' ? 'OptionOneSplitScreen' : 'OptionTwoVisualNovel'}
           onReset={() => setMode('main')}
         >
-          {mode === 'main' ? (
+          {!activeLevelReady ? (
+            <div
+              role="status"
+              className="max-w-[1200px] mx-auto rounded-2xl bg-[#FFFDF8] border border-[#C88A2E]/50 p-10 text-center text-sm font-semibold text-[#5C3D24]"
+            >
+              {levelLoadError ? (
+                <>
+                  <p>Chưa tải được bài học HSK {arcLevel}. Hãy kiểm tra kết nối mạng rồi thử lại.</p>
+                  <button
+                    type="button"
+                    onClick={() => setLevelLoadAttempt((n) => n + 1)}
+                    className="mt-3 px-4 py-2 rounded-lg bg-[#A33325] text-[#FFFDF8] font-bold cursor-pointer"
+                  >
+                    Thử lại
+                  </button>
+                </>
+              ) : (
+                <p>Đang mở cuộn thẻ tre HSK {arcLevel}...</p>
+              )}
+            </div>
+          ) : mode === 'main' ? (
             <OptionOneSplitScreen
               activeArc={activeArc}
               episode={activeEpisode}

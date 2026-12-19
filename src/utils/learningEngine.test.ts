@@ -167,6 +167,7 @@ test('7 cute comics, 4 Tang scenes, 3 relics, and 6 HSK 2 Phủ Doãn Kỳ Án e
     '../data/hsk2Data'
   );
   const { getEpisodeChallenge } = await import('../data/episodeChallenges');
+  await (await import('../data/hskLevelBundles')).loadHskLevel(2);
 
   assert.equal(TANG_COMIC_PAGES.length, 7);
   assert.equal(TANG_SCENES.length, 4);
@@ -2114,6 +2115,7 @@ test('HSK 6 complete 600 words, 12 4-skill packs, 12 episodes (61..72), mileston
     '../data/hsk6ArtPrompts'
   );
   const { getEpisodeChallenge } = await import('../data/episodeChallenges');
+  await (await import('../data/hskLevelBundles')).loadHskLevel(6);
 
   // 1. Vocabulary integrity: 600 unique words, 12 x 50, zero overlap with HSK 1-5 (1,800 words -> 2,400 unique)
   assert.equal(HSK_MASTER_1200_DECK.length, 1200);

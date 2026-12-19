@@ -22,6 +22,7 @@ import {
   AiPronunciationFeedbackPanel,
   useAiPronunciation,
 } from './AiPronunciationCoach';
+import { readApiJson } from '../utils/apiJson';
 
 interface AudioDramaLine {
   speaker: 'A' | 'B';
@@ -191,7 +192,7 @@ export default function AudioDramaStudio({
           withAudio: true,
         }),
       });
-      const data = (await res.json()) as AudioDramaData & { error?: string };
+      const data = (await readApiJson(res)) as AudioDramaData & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || 'Không thể tạo Kịch Truyền Thanh lúc này.');
       }

@@ -1,4 +1,5 @@
 import { CHAPTER_ONE_QUIZ, COMIC_SCENES, HSK1_EPISODES, VN_DIALOGUE_STEPS } from '../data/changanData';
+import { EPISODES_PER_HSK_LEVEL, findLoadedEpisode } from '../data/hskLevelBundles';
 import { HANZI_ORIGINS, type HanziOriginEntry } from '../data/hanziOrigins';
 import {
   DEFAULT_HEROINE_BONDS,
@@ -6,11 +7,6 @@ import {
   PROTAGONIST,
   type HeroineId,
 } from '../data/heroinesData';
-import { HSK2_EPISODES } from '../data/hsk2Data';
-import { HSK3_EPISODES } from '../data/hsk3EpisodesData';
-import { HSK4_EPISODES } from '../data/hsk4EpisodesData';
-import { HSK5_EPISODES } from '../data/hsk5EpisodesData';
-import { HSK6_EPISODES } from '../data/hsk6EpisodesData';
 
 export function clampProgress(value: number): number {
   if (!Number.isFinite(value)) return 0;
@@ -326,16 +322,10 @@ export interface ProgressSnapshot {
 
 export function buildMarkdownSummary(state: ProgressSnapshot): string {
   const rank = getRankByReputation(state.reputation);
-  const allEpisodes = [
-    ...HSK1_EPISODES,
-    ...HSK2_EPISODES,
-    ...HSK3_EPISODES,
-    ...HSK4_EPISODES,
-    ...HSK5_EPISODES,
-    ...HSK6_EPISODES,
-  ];
   const currentEpisode =
-    allEpisodes.find((ep) => ep.id === state.activeEpisodeId) ?? HSK1_EPISODES[0];
+    HSK1_EPISODES.find((ep) => ep.id === state.activeEpisodeId) ??
+    findLoadedEpisode(state.activeEpisodeId) ??
+    HSK1_EPISODES[0];
   const bonds = state.heroineBonds ?? DEFAULT_HEROINE_BONDS;
   const completedCount = state.completedEpisodeIds?.length ?? 0;
   const completedHsk2Count = state.completedHsk2EpisodeIds?.length ?? 0;
@@ -352,11 +342,11 @@ export function buildMarkdownSummary(state: ProgressSnapshot): string {
     `- **Điểm Danh vọng:** ${state.reputation} điểm`,
     `- **Đang học:** ${currentEpisode.title}`,
     `- **Lộ trình Thiên 1 (HSK 1):** Đã vượt thử thách ${completedCount}/${HSK1_EPISODES.length} hồi (mở ${state.unlockedEpisode}/${HSK1_EPISODES.length} hồi)`,
-    `- **Lộ trình Thiên 2 (HSK 2 · Phủ Doãn Kỳ Án):** Đã vượt thử thách ${completedHsk2Count}/${HSK2_EPISODES.length} hồi`,
-    `- **Lộ trình Thiên 3 (HSK 3 · Khâm Sai Tây Hành):** Đã vượt thử thách ${completedHsk3Count}/${HSK3_EPISODES.length} hồi (300 từ + 4 kỹ năng)`,
-    `- **Lộ trình Thiên 4 (HSK 4 · Triều Đường Phong Vân):** Đã vượt thử thách ${completedHsk4Count}/${HSK4_EPISODES.length} hồi (600 từ mới · tích lũy 1.200 từ + 4 kỹ năng)`,
-    `- **Lộ trình Thiên 5 (HSK 5 · Cửu Ngũ Chí Tôn):** Đã vượt thử thách ${completedHsk5Count}/${HSK5_EPISODES.length} hồi (600 từ mới · tích lũy 1.800 từ + 4 kỹ năng)`,
-    `- **Lộ trình Thiên 6 (HSK 6 · Thịnh Thế Trường An):** Đã vượt thử thách ${completedHsk6Count}/${HSK6_EPISODES.length} hồi (600 từ mới · tích lũy 2.400 từ + 4 kỹ năng)`,
+    `- **Lộ trình Thiên 2 (HSK 2 · Phủ Doãn Kỳ Án):** Đã vượt thử thách ${completedHsk2Count}/${EPISODES_PER_HSK_LEVEL} hồi`,
+    `- **Lộ trình Thiên 3 (HSK 3 · Khâm Sai Tây Hành):** Đã vượt thử thách ${completedHsk3Count}/${EPISODES_PER_HSK_LEVEL} hồi (300 từ + 4 kỹ năng)`,
+    `- **Lộ trình Thiên 4 (HSK 4 · Triều Đường Phong Vân):** Đã vượt thử thách ${completedHsk4Count}/${EPISODES_PER_HSK_LEVEL} hồi (600 từ mới · tích lũy 1.200 từ + 4 kỹ năng)`,
+    `- **Lộ trình Thiên 5 (HSK 5 · Cửu Ngũ Chí Tôn):** Đã vượt thử thách ${completedHsk5Count}/${EPISODES_PER_HSK_LEVEL} hồi (600 từ mới · tích lũy 1.800 từ + 4 kỹ năng)`,
+    `- **Lộ trình Thiên 6 (HSK 6 · Thịnh Thế Trường An):** Đã vượt thử thách ${completedHsk6Count}/${EPISODES_PER_HSK_LEVEL} hồi (600 từ mới · tích lũy 2.400 từ + 4 kỹ năng)`,
     `- **Khảo hạch Giữa kỳ (Sau Hồi 6):** ${state.midtermPassed ? 'Đã đỗ · Danh hiệu Lục Sự Thạo Việc (+50 đ)' : 'Chưa hoàn thành'}`,
     `- **Đại khảo Cuối kỳ (Sau Hồi 12):** ${state.finalPassed ? 'Đã đỗ · Thất phẩm Phán quan & Mở Thiên 2 (+100 đ)' : 'Chưa hoàn thành'}`,
     `- **Khảo hạch Phủ Doãn Kỳ Án (HSK 2):** ${state.hsk2Passed ? 'Đã đỗ · Ngũ phẩm Khâm sai & Mở Thiên 3 (+120 đ)' : 'Đang tiến hành'}`,

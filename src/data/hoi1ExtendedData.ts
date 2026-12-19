@@ -439,3 +439,12 @@ export function getPrimaryStrokeChar(hanzi: string): string {
   const cleaned = hanzi.replace(/[^一-龥]/g, '');
   return cleaned[0] ?? '好';
 }
+
+/**
+ * Small (128px) square thumbnail for a character portrait, for avatars shown at ~32–48px.
+ * Full portraits are ~1377×768 (~250 KB each); thumbnails live in /assets/thumbs/.
+ */
+export function getPortraitThumb(portraitUrl: string): string {
+  const match = portraitUrl.match(/^\/assets\/aistudio\/([^/]+)\.(?:webp|jpe?g|png)$/i);
+  return match ? `/assets/thumbs/${match[1]}.webp` : portraitUrl;
+}

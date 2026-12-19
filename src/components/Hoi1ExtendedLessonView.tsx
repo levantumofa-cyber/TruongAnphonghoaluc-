@@ -15,6 +15,7 @@ import {
 import type { SpeechSpeed } from '../data/changanData';
 import {
   getHoi1SpeakerPortrait,
+  getPortraitThumb,
   getHoi1VocabByHanzi,
   getPrimaryStrokeChar,
   HSK1_HOI1_EXTENDED,
@@ -544,7 +545,7 @@ export default function Hoi1ExtendedLessonView({
         } flex flex-col bg-[#1D120C] overflow-hidden border-[#3B2416]/25`}
       >
         {/* Top Utility Strip (Never Covers the Artwork's Speech Bubbles) */}
-        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 px-3 py-2 lg:min-h-[58px] bg-[#1A100A] border-b border-[#B87D28]/45">
+        <div className="flex flex-nowrap sm:flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 lg:min-h-[58px] bg-[#1A100A] border-b border-[#B87D28]/45">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -553,23 +554,29 @@ export default function Hoi1ExtendedLessonView({
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFFDF8] hover:bg-[#F3E5CA] text-[#1F120A] border border-[#3B2416]/30 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5 text-[#A33325]" />
-              <span>12 Hồi HSK {hskLevel}</span>
+              <span className="sm:hidden">12 Hồi</span>
+              <span className="hidden sm:inline">12 Hồi HSK {hskLevel}</span>
             </button>
             <span
               data-testid="hoi1-page-indicator"
               className="px-2.5 py-1 rounded-lg bg-[#2B1B12] text-[#FFE3A3] text-xs font-bold border border-[#D7A348]/45 whitespace-nowrap"
             >
-              HSK {hskLevel} · Hồi {data.number} · Cảnh {currentPage.page}/{totalPages}
+              <span className="sm:hidden">Cảnh {currentPage.page}/{totalPages}</span>
+              <span className="hidden sm:inline">
+                HSK {hskLevel} · Hồi {data.number} · Cảnh {currentPage.page}/{totalPages}
+              </span>
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               data-testid="stage-bubbles-toggle"
               aria-pressed={showBubbles}
+              aria-label={showBubbles ? 'Ẩn bong bóng chữ' : 'Hiện bong bóng chữ'}
+              title={showBubbles ? 'Ẩn bong bóng chữ' : 'Hiện bong bóng chữ'}
               onClick={() => setShowBubbles((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-8 sm:min-h-0 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                 showBubbles
                   ? 'bg-[#FFFDF8] hover:bg-[#F3E5CA] text-[#1F120A] border-[#D7A348]/70'
                   : 'bg-[#2C1B12] hover:bg-[#3E271A] text-[#FFE3A3] border-[#D7A348]/50'
@@ -580,21 +587,23 @@ export default function Hoi1ExtendedLessonView({
               ) : (
                 <MessageSquare className="w-3.5 h-3.5 text-[#F5CF76]" />
               )}
-              <span className="lg:hidden min-[1400px]:inline">{showBubbles ? 'Ẩn bong bóng chữ' : 'Hiện bong bóng chữ'}</span>
+              <span className="hidden sm:inline lg:hidden min-[1400px]:inline">{showBubbles ? 'Ẩn bong bóng chữ' : 'Hiện bong bóng chữ'}</span>
             </button>
 
             <button
               type="button"
               data-testid="hoi1-play-scene-btn"
               onClick={handleSpeakWholeScene}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+              aria-label="Nghe cả cảnh"
+              title="Nghe cả cảnh"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-8 sm:min-h-0 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                 isSpeakingId === `scene-${currentPage.page}`
                   ? 'bg-[#A33325] text-[#FFFDF8] border-[#F5CF76]'
                   : 'bg-[#2C1B12] hover:bg-[#3E271A] text-[#FFE3A3] border-[#D7A348]/50'
               }`}
             >
               <Volume2 className="w-3.5 h-3.5" />
-              <span className="lg:hidden min-[1400px]:inline">Nghe cả cảnh</span>
+              <span className="hidden sm:inline lg:hidden min-[1400px]:inline">Nghe cả cảnh</span>
             </button>
 
             <button
@@ -603,7 +612,7 @@ export default function Hoi1ExtendedLessonView({
               disabled={pageIndex === 0 || rollPhase !== 'idle'}
               onClick={() => transitionToPage(pageIndex - 1, true)}
               aria-label="Cảnh trước"
-              className="w-7 h-7 rounded-lg bg-[#2C1B12] hover:bg-[#3E271A] disabled:opacity-40 text-[#FFE3A3] border border-[#D7A348]/45 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+              className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-[#2C1B12] hover:bg-[#3E271A] disabled:opacity-40 text-[#FFE3A3] border border-[#D7A348]/45 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -613,7 +622,7 @@ export default function Hoi1ExtendedLessonView({
               disabled={pageIndex === totalPages - 1 || rollPhase !== 'idle'}
               onClick={() => transitionToPage(pageIndex + 1, true)}
               aria-label="Cảnh sau"
-              className="w-7 h-7 rounded-lg bg-[#2C1B12] hover:bg-[#3E271A] disabled:opacity-40 text-[#FFE3A3] border border-[#D7A348]/45 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+              className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-[#2C1B12] hover:bg-[#3E271A] disabled:opacity-40 text-[#FFE3A3] border border-[#D7A348]/45 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -1076,7 +1085,7 @@ export default function Hoi1ExtendedLessonView({
                       <div className="flex flex-col items-stretch gap-2">
                         <div className="flex items-start gap-2.5 min-w-0 flex-1">
                           <img
-                            src={getHoi1SpeakerPortrait(panel.speaker)}
+                            src={getPortraitThumb(getHoi1SpeakerPortrait(panel.speaker))}
                             alt={panel.speaker}
                             loading="lazy"
                             decoding="async"
@@ -1589,14 +1598,14 @@ export default function Hoi1ExtendedLessonView({
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#C88A2E]/25">
                 <div className="flex items-center gap-1.5">
                   <img
-                    src={PROTAGONIST.portraitUrl}
+                    src={getPortraitThumb(PROTAGONIST.portraitUrl)}
                     alt={PROTAGONIST.name}
                     className="w-8 h-8 rounded-full object-cover object-top border border-[#C88A2E]"
                   />
                   {data.npcs.slice(0, 3).map((npcName) => (
                     <img
                       key={npcName}
-                      src={getHoi1SpeakerPortrait(npcName)}
+                      src={getPortraitThumb(getHoi1SpeakerPortrait(npcName))}
                       alt={npcName}
                       title={npcName}
                       className="w-8 h-8 rounded-full object-cover object-top border border-[#B84233]/70"
