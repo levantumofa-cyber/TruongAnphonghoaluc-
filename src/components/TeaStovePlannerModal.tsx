@@ -15,6 +15,7 @@ import { HSK_MASTER_2400_DECK } from '../data/hskMasterDeck';
 import { getSrsStats, loadSrsState } from '../utils/srsEngine';
 import { speakChinese } from '../utils/speech';
 import type { MistakeRecord } from '../utils/studioEngine';
+import { readApiJson } from '../utils/apiJson';
 
 export type TeaPlanActionType =
   | 'srs'
@@ -152,7 +153,7 @@ export default function TeaStovePlannerModal({
       }),
     })
       .then(async (res) => {
-        const data = (await res.json()) as DailyPlanResult & { error?: string };
+        const data = (await readApiJson(res)) as DailyPlanResult & { error?: string };
         if (!res.ok) throw new Error(data.error || 'Không thể lập lộ trình Bếp Trà lúc này.');
         return data;
       })

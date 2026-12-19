@@ -20,6 +20,7 @@ import { getHanziOriginByText } from '../utils/learningEngine';
 import { speakChinese } from '../utils/speech';
 import AiTutorModal, { type AiTutorContext } from './AiTutorModal';
 import HanziOriginArt from './HanziOriginArt';
+import { readApiJson } from '../utils/apiJson';
 
 interface WritingModalProps {
   initialText: string | null;
@@ -243,7 +244,7 @@ export default function WritingModal({ initialText, speed, onClose }: WritingMod
           imageMimeType: 'image/png',
         }),
       });
-      const data = (await res.json()) as HandwritingGradeResult & { error?: string };
+      const data = (await readApiJson(res)) as HandwritingGradeResult & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || 'Không thể chấm nét viết lúc này. Vui lòng thử lại.');
       }

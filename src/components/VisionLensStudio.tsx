@@ -19,6 +19,7 @@ import {
   removeCustomSrsCard,
 } from '../utils/customSrsStorage';
 import { speakChinese } from '../utils/speech';
+import { readApiJson } from '../utils/apiJson';
 
 interface VisionLensCard {
   hanzi: string;
@@ -155,7 +156,7 @@ export default function VisionLensStudio({
           focusHint: focusHint.trim(),
         }),
       });
-      const data = (await res.json()) as VisionLensResult & { error?: string };
+      const data = (await readApiJson(res)) as VisionLensResult & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || 'Không thể phân tích ảnh lúc này.');
       }

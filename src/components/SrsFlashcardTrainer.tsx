@@ -46,6 +46,7 @@ import {
   type SrsRating,
   type SrsStudyMode,
 } from '../utils/srsEngine';
+import { readApiJson } from '../utils/apiJson';
 
 interface SrsSentenceResult {
   isNatural: boolean;
@@ -281,7 +282,7 @@ export default function SrsFlashcardTrainer({
           userSentence: cleaned,
         }),
       });
-      const data = (await res.json()) as SrsSentenceResult & { error?: string };
+      const data = (await readApiJson(res)) as SrsSentenceResult & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || 'Không thể chấm câu SRS lúc này. Vui lòng thử lại.');
       }

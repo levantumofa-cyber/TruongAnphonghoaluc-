@@ -40,6 +40,7 @@ import {
 } from '../utils/studioEngine';
 import LessonAiQuiz from './LessonAiQuiz';
 import MistakeQuestPanel from './MistakeQuestPanel';
+import { readApiJson } from '../utils/apiJson';
 
 interface TruongAnStudioPanelProps {
   episode: Hsk1Episode;
@@ -288,7 +289,7 @@ export default function TruongAnStudioPanel({
           })),
         }),
       });
-      const data = (await res.json()) as MistakeCoachAnalysis & { error?: string };
+      const data = (await readApiJson(res)) as MistakeCoachAnalysis & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || 'Không thể phân tích Sổ lỗi sai lúc này. Vui lòng thử lại.');
       }
