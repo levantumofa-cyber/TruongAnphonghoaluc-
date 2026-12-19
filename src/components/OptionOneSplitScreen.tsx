@@ -474,7 +474,8 @@ export default function OptionOneSplitScreen({
               2
             </span>
             <ScrollText className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
-            <span className="truncate">Truyện tranh</span>
+            <span className="truncate sm:hidden">Truyện</span>
+            <span className="truncate hidden sm:inline">Truyện tranh</span>
           </button>
 
           <button
@@ -528,7 +529,8 @@ export default function OptionOneSplitScreen({
               4
             </span>
             <MessageSquare className="w-3.5 h-3.5 shrink-0 hidden sm:inline text-[#A33325]" />
-            <span className="truncate">Hội thoại 1:1</span>
+            <span className="truncate sm:hidden">Hội thoại</span>
+            <span className="truncate hidden sm:inline">Hội thoại 1:1</span>
           </button>
         </div>
       </nav>
