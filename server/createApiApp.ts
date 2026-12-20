@@ -36,6 +36,12 @@ import {
   validateExplainTextPayload,
   validateLessonQuizPayload,
 } from './geminiStudyHelpers.ts';
+import {
+  correctJournalEntry,
+  explainWrongChoice,
+  validateJournalPayload,
+  validateWrongChoicePayload,
+} from './geminiPracticeAi.ts';
 
 // Lightweight sliding-window rate limiter per IP for AI endpoints
 const RATE_WINDOW_MS = 60_000;
@@ -203,6 +209,22 @@ export function createApiApp(): express.Express {
     'Bạn đang tạo đề quá nhanh. Vui lòng đợi vài giây nhé.',
     validateLessonQuizPayload,
     generateLessonQuiz
+  );
+
+  registerAiPostRoute(
+    '/api/ai/wrong-choice',
+    textJsonParser,
+    'Bạn đang hỏi thầy quá nhanh. Vui lòng đợi vài giây nhé.',
+    validateWrongChoicePayload,
+    explainWrongChoice
+  );
+
+  registerAiPostRoute(
+    '/api/ai/journal',
+    textJsonParser,
+    'Bạn đang nộp bài quá nhanh. Vui lòng đợi vài giây rồi gửi lại nhé.',
+    validateJournalPayload,
+    correctJournalEntry
   );
 
   registerAiPostRoute(
