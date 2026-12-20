@@ -36,6 +36,7 @@ import {
   useAiPronunciation,
 } from './AiPronunciationCoach';
 import AiTutorModal, { type AiTutorContext } from './AiTutorModal';
+import AiWrongChoiceCoach from './AiWrongChoiceCoach';
 import Hsk1FourSkillsPanel from './Hsk1FourSkillsPanel';
 import {
   NuanceBridgeButton,
@@ -247,6 +248,7 @@ export default function Hoi1ExtendedLessonView({
   const [isSpeakingId, setIsSpeakingId] = useState<string | null>(null);
   const [challengeWrongCount, setChallengeWrongCount] = useState<number>(0);
   const [challengeHintLevel, setChallengeHintLevel] = useState<0 | 1 | 2>(0);
+  const [lastWrongIndex, setLastWrongIndex] = useState<number | null>(null);
   const [challengePassedLocal, setChallengePassedLocal] = useState<boolean>(false);
   const [tutorContext, setTutorContext] = useState<AiTutorContext | null>(null);
   const [nuanceTarget, setNuanceTarget] = useState<NuanceBridgeTarget | null>(null);
@@ -279,6 +281,7 @@ export default function Hoi1ExtendedLessonView({
     setIsSpeakingId(null);
     setChallengeWrongCount(0);
     setChallengeHintLevel(0);
+    setLastWrongIndex(null);
     setChallengePassedLocal(false);
   }, [data.id, initialPageIndex, data.storyPages, data.vocab12]);
 
@@ -475,6 +478,7 @@ export default function Hoi1ExtendedLessonView({
       ancientSfx.playChime(false);
       setChallengeWrongCount((prev) => prev + 1);
       setChallengeHintLevel(res.hintLevel);
+      setLastWrongIndex(optionIndex);
       onRecordMistake({
         course:
           hskLevel === 6
@@ -1675,6 +1679,22 @@ export default function Hoi1ExtendedLessonView({
                     </p>
                   </div>
                 </div>
+              )}
+
+              {lastWrongIndex !== null && !isEpisodeCompleted && (
+                <AiWrongChoiceCoach
+                  hskLevel={hskLevel}
+                  prompt={data.challenge.prompt}
+                  options={data.challenge.options}
+                  correctIndex={data.challenge.correctIndex}
+                  chosenIndex={lastWrongIndex}
+                  attempt={challengeWrongCount}
+                  grammarFocus={
+                    data.challengeFormulaLabel ??
+                    data.grammar.map((g) => `${g.title}: ${g.formula}`).join(' | ')
+                  }
+                  speed={speed}
+                />
               )}
 
               {isEpisodeCompleted && (

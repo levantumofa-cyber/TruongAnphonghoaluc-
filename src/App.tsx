@@ -16,6 +16,7 @@ const OptionTwoVisualNovel = lazy(() => import('./components/OptionTwoVisualNove
 const TeaStovePlannerModal = lazy(() => import('./components/TeaStovePlannerModal'));
 const WritingModal = lazy(() => import('./components/WritingModal'));
 const AiSelectionExplainer = lazy(() => import('./components/AiSelectionExplainer'));
+const JournalModal = lazy(() => import('./components/JournalModal'));
 import type { ScriptHskLevel } from './data/scriptBibleTypes';
 import {
   findLoadedEpisode,
@@ -137,6 +138,7 @@ export default function App() {
   // Modals
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
   const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
+  const [journalOpen, setJournalOpen] = useState<boolean>(false);
   const [exploreOpen, setExploreOpen] = useState<boolean>(false);
   const [exploreTab, setExploreTab] = useState<ExploreTab>('heroines');
   const [exploreCoreHoi, setExploreCoreHoi] = useState<number>(1);
@@ -713,7 +715,16 @@ export default function App() {
                   )}
                 </>
               }
-              items={[]}
+              items={[
+                {
+                  key: 'journal',
+                  glyph: '记',
+                  label: 'Nhật ký Trường An',
+                  hint: 'Viết tiếng Trung, thầy AI chữa từng câu',
+                  testId: 'open-journal-btn',
+                  onClick: () => setJournalOpen(true),
+                },
+              ]}
               footer={
                   <div data-testid="ta-course-topbar" className="flex flex-col items-start gap-2">
                     {/* Tang Dynasty Ambient Background Music (4 Selectable Pentatonic Tracks) */}
@@ -1133,6 +1144,27 @@ export default function App() {
               onCompleteExam={handleCompleteExam}
               onResetProgress={handleResetProgress}
               onExportMarkdown={handleExportMarkdown}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {journalOpen && (
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <JournalModal
+              isOpen={journalOpen}
+              hskLevel={hskLevelFromArc(activeArc)}
+              episodeId={activeEpisode.id}
+              episodeTitle={activeEpisode.title}
+              focusWords={activeEpisode.vocabFocus
+                .split(/[、,，;；\s]+/)
+                .filter((w) => /[㐀-鿿]/.test(w))
+                .slice(0, 8)}
+              speed={speed}
+              onClose={() => setJournalOpen(false)}
+              onRecordMistake={handleRecordMistake}
+              onEarnReputation={handleEarnReputation}
             />
           </Suspense>
         </ErrorBoundary>

@@ -2503,3 +2503,29 @@ test('explain-text and lesson-quiz validators reject bad input and clamp sizes',
     assert.equal(quiz.data.hskLevel, 2);
   }
 });
+
+test('wrong-choice and journal AI payload validators reject bad input and never pass the answer index as chosen', async () => {
+  const { validateWrongChoicePayload, validateJournalPayload } = await import('../../server/geminiPracticeAi.ts');
+
+  const base = { hskLevel: 2, prompt: 'Chọn câu đúng', options: ['我去商店', '我商店去', '去我商店'], correctIndex: 0, chosenIndex: 1 };
+  const ok = validateWrongChoicePayload({ ...base, attempt: 3, grammarFocus: 'S + 去 + nơi chốn' });
+  assert.equal(ok.ok, true);
+  if (ok.ok) {
+    assert.equal(ok.data.hskLevel, 2);
+    assert.equal(ok.data.attempt, 3);
+  }
+  assert.equal(validateWrongChoicePayload({ ...base, chosenIndex: 0 }).ok, false, 'chosen must differ from correct');
+  assert.equal(validateWrongChoicePayload({ ...base, chosenIndex: 7 }).ok, false);
+  assert.equal(validateWrongChoicePayload({ ...base, options: ['一'] }).ok, false);
+  assert.equal(validateWrongChoicePayload(null).ok, false);
+
+  assert.equal(validateJournalPayload({ text: 'hello only latin' }).ok, false, 'needs Chinese characters');
+  assert.equal(validateJournalPayload({ text: '' }).ok, false);
+  const journal = validateJournalPayload({ hskLevel: 9, text: '今天我喝茶。'.repeat(200), focusWords: ['喝', '茶'] });
+  assert.equal(journal.ok, true);
+  if (journal.ok) {
+    assert.equal(journal.data.hskLevel, 1, 'unknown level falls back to HSK 1');
+    assert.ok(journal.data.text.length <= 600);
+    assert.deepEqual(journal.data.focusWords, ['喝', '茶']);
+  }
+});
