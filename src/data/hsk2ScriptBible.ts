@@ -573,8 +573,8 @@ export const HSK2_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Lý Triêu Tu đạt hạng Nhất kỳ khảo hạch giữa kỳ, chính thức được giao ấn quyền truy quét toàn bộ đường dây bạc lậu trong kinh thành.',
         dialogue: {
           speaker: 'Ngụy Đồng Trọng',
-          hanzi: '李昭修此次考核得第一，非常出色！',
-          pinyin: 'Lǐ Zhàoxiū cǐcì kǎohé dé dì-yī, fēicháng chūsè!',
+          hanzi: '李朝修此次考核得第一，非常出色！',
+          pinyin: 'Lǐ Zhāoxiū cǐcì kǎohé dé dì-yī, fēicháng chūsè!',
           vi: 'Lý Triêu Tu kỳ khảo hạch lần này đứng hạng Nhất, vô cùng xuất sắc!',
         },
       },

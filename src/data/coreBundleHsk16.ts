@@ -58,8 +58,8 @@ export const EXAM_SECTION_META: Record<
 export const TA_CAST_ROSTER = {
   protagonist: {
     nameVi: 'Lý Triêu Tu',
-    hanzi: '李兆修',
-    pinyin: 'Lǐ Zhàoxiū',
+    hanzi: '李朝修',
+    pinyin: 'Lǐ Zhāoxiū',
     role: 'Hoàng tử xuyên không sang Đại Đường — Trường An',
   },
   heroines: [
@@ -304,9 +304,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '李兆修今天刚到长安府衙。沈清鸾问他：“你是新来的录事吗？”他笑着说：“是，我叫李兆修，很高兴认识你。”',
+      hanzi: '李朝修今天刚到长安府衙。沈清鸾问他：“你是新来的录事吗？”他笑着说：“是，我叫李朝修，很高兴认识你。”',
       pinyin:
-        'Lǐ Zhàoxiū jīntiān gāng dào Cháng’ān fǔyá. Shěn Qīngluán wèn tā: “Nǐ shì xīn lái de lùshì ma?” Tā xiàozhe shuō: “Shì, wǒ jiào Lǐ Zhàoxiū, hěn gāoxìng rènshi nǐ.”',
+        'Lǐ Zhāoxiū jīntiān gāng dào Cháng’ān fǔyá. Shěn Qīngluán wèn tā: “Nǐ shì xīn lái de lùshì ma?” Tā xiàozhe shuō: “Shì, wǒ jiào Lǐ Zhāoxiū, hěn gāoxìng rènshi nǐ.”',
       vi: 'Lý Triêu Tu hôm nay mới tới phủ nha Trường An. Thẩm Thanh Loan hỏi chàng: “Huynh là Lục sự mới đến phải không?” Chàng mỉm cười đáp: “Đúng vậy, ta tên Lý Triêu Tu, rất vui được quen biết cô nương.”',
       question: 'Theo đoạn văn, Lý Triêu Tu đảm nhiệm chức danh gì khi mới vào phủ nha?',
       correctOption: 'Lục sự mới đến (新来的录事)',
@@ -318,8 +318,8 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
     },
     speakingPrompt: {
       situation: 'Khi gặp Thẩm Thanh Loan lần đầu tại thư phòng phủ nha, bạn nói câu nào tự nhiên và lịch sự nhất?',
-      correctHanzi: '你好，我叫李兆修，很高兴认识你。',
-      pinyin: 'Nǐ hǎo, wǒ jiào Lǐ Zhàoxiū, hěn gāoxìng rènshi nǐ.',
+      correctHanzi: '你好，我叫李朝修，很高兴认识你。',
+      pinyin: 'Nǐ hǎo, wǒ jiào Lǐ Zhāoxiū, hěn gāoxìng rènshi nǐ.',
       vi: 'Xin chào, ta tên Lý Triêu Tu, rất vui được quen biết cô nương.',
       distractors: [
         '今天天气很冷，我不喝茶。',
@@ -488,9 +488,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '魏红灵把药方仔细看了一遍，然后告诉李兆修：“虽然这种草药味道很淡，但是它只产在西域，长安城里极少见。”',
+      hanzi: '魏红灵把药方仔细看了一遍，然后告诉李朝修：“虽然这种草药味道很淡，但是它只产在西域，长安城里极少见。”',
       pinyin:
-        'Wèi Hónglíng bǎ yàofāng zǐxì kàn le yī biàn, ránhòu gàosu Lǐ Zhàoxiū: “Suīrán zhè zhǒng cǎoyào wèidao hěn dàn, dànshì tā zhǐ chǎn zài Xīyù, Cháng’ān chéng lǐ jí shǎojiàn.”',
+        'Wèi Hónglíng bǎ yàofāng zǐxì kàn le yī biàn, ránhòu gàosu Lǐ Zhāoxiū: “Suīrán zhè zhǒng cǎoyào wèidao hěn dàn, dànshì tā zhǐ chǎn zài Xīyù, Cháng’ān chéng lǐ jí shǎojiàn.”',
       vi: 'Ngụy Hồng Linh xem kỹ đơn thuốc một lượt, rồi nói với Lý Triêu Tu: “Tuy vị thảo dược này mùi rất nhạt, nhưng nó chỉ sinh trưởng ở Tây Vực, trong thành Trường An cực kỳ hiếm thấy.”',
       question: 'Điểm đặc biệt của vị thảo dược mà Ngụy Hồng Linh phát hiện là gì?',
       correctOption: 'Mùi rất nhạt nhưng chỉ có ở Tây Vực, rất hiếm tại Trường An',
@@ -534,9 +534,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '胡红绒笑着说：“那份旧账本早就让人拿走了。”李兆修冷静地回答：“只要我们核对程老夫人留下的礼单，就能证明谁动过手脚。”',
+      hanzi: '胡红绒笑着说：“那份旧账本早就让人拿走了。”李朝修冷静地回答：“只要我们核对程老夫人留下的礼单，就能证明谁动过手脚。”',
       pinyin:
-        'Hú Hóngróng xiàozhe shuō: “Nà fèn jiù zhàngběn zǎojiù ràng rén názǒu le.” Lǐ Zhàoxiū lěngjìng de huídá: “Zhǐyào wǒmen héduì Chéng lǎofūrén liúxià de lǐdān, jiù néng zhèngmíng shéi dòngguo shǒujiǎo.”',
+        'Hú Hóngróng xiàozhe shuō: “Nà fèn jiù zhàngběn zǎojiù ràng rén názǒu le.” Lǐ Zhāoxiū lěngjìng de huídá: “Zhǐyào wǒmen héduì Chéng lǎofūrén liúxià de lǐdān, jiù néng zhèngmíng shéi dòngguo shǒujiǎo.”',
       vi: 'Hồ Hồng Nhung mỉm cười nói: “Cuốn sổ cũ kia đã sớm bị người ta lấy đi rồi.” Lý Triêu Tu bình tĩnh đáp: “Chỉ cần chúng ta đối chiếu danh sách lễ vật Trình lão phu nhân lưu giữ, là có thể chứng minh ai đã giở trò.”',
       question: 'Lý Triêu Tu dự định dựa vào vật gì để chứng minh sự thật?',
       correctOption: 'Danh sách lễ vật mà lão phu nhân Trình Minh Hà còn lưu giữ',
@@ -626,9 +626,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '夜雨下得很大，叶青瑶和慕容霜守在西市巷口。除了负责押运的证人以外，其他人都已经安全撤离。李兆修说：“即使今晚风大雨急，我们也要把人证护送回府。”',
+      hanzi: '夜雨下得很大，叶青瑶和慕容霜守在西市巷口。除了负责押运的证人以外，其他人都已经安全撤离。李朝修说：“即使今晚风大雨急，我们也要把人证护送回府。”',
       pinyin:
-        'Yèyǔ xià de hěn dà, Yè Qīngyáo hé Mùróng Shuāng shǒu zài Xīshì xiàngkǒu. Chúle fùzé yāyùn de zhèngrén yǐwài, qítā rén dōu yǐjīng ānquán chèlí. Lǐ Zhàoxiū shuō: “Jíshǐ jīnwǎn fēng dà yǔ jí, wǒmen yě yào bǎ rénzhèng hùsòng huí fǔ.”',
+        'Yèyǔ xià de hěn dà, Yè Qīngyáo hé Mùróng Shuāng shǒu zài Xīshì xiàngkǒu. Chúle fùzé yāyùn de zhèngrén yǐwài, qítā rén dōu yǐjīng ānquán chèlí. Lǐ Zhāoxiū shuō: “Jíshǐ jīnwǎn fēng dà yǔ jí, wǒmen yě yào bǎ rénzhèng hùsòng huí fǔ.”',
       vi: 'Mưa đêm rơi rất lớn, Diệp Thanh Dao và Mộ Dung Sương canh gác ở đầu ngõ Tây Thị. Ngoài nhân chứng phụ trách áp giải ra, những người khác đều đã rút lui an toàn. Lý Triêu Tu nói: “Ngay cả khi đêm nay gió to mưa lớn, chúng ta cũng phải hộ tống nhân chứng về phủ.”',
       question: 'Mục tiêu quan trọng nhất của Lý Triêu Tu trong đêm mưa là gì?',
       correctOption: 'Hộ tống nhân chứng áp giải trở về phủ nha an toàn',
@@ -672,9 +672,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '议事堂上气氛紧张。有人主张草草结案，李兆修却从容陈词：“尽快平息风波固然重要，但如果因此掩盖真相，朝廷威信必将受损。臣宁可多费时日，也要查明幕后主使。”',
+      hanzi: '议事堂上气氛紧张。有人主张草草结案，李朝修却从容陈词：“尽快平息风波固然重要，但如果因此掩盖真相，朝廷威信必将受损。臣宁可多费时日，也要查明幕后主使。”',
       pinyin:
-        'Yìshìtáng shàng qìfēn jǐnzhāng. Yǒurén zhǔzhāng cǎocǎo jié’àn, Lǐ Zhàoxiū què cóngróng chéncí: “Jǐnkuài píngxī fēngbō gùrán zhòngyào, dàn rúguǒ yīncǐ yǎngài zhēnxiàng, cháotíng wēixìn bìjiāng shòusǔn. Chén nìngkě duō fèi shírì, yě yào chámíng mùhòu zhǔshǐ.”',
+        'Yìshìtáng shàng qìfēn jǐnzhāng. Yǒurén zhǔzhāng cǎocǎo jié’àn, Lǐ Zhāoxiū què cóngróng chéncí: “Jǐnkuài píngxī fēngbō gùrán zhòngyào, dàn rúguǒ yīncǐ yǎngài zhēnxiàng, cháotíng wēixìn bìjiāng shòusǔn. Chén nìngkě duō fèi shírì, yě yào chámíng mùhòu zhǔshǐ.”',
       vi: 'Không khí trên nghị sự đường vô cùng căng thẳng. Có kẻ chủ trương khép án qua loa, nhưng Lý Triêu Tu ung dung trình bày: “Sớm dập tắt sóng gió cố nhiên quan trọng, nhưng nếu vì thế mà che giấu sự thật thì uy tín triều đình tất sẽ tổn hại. Thần thà tốn thêm ngày giờ, cũng quyết tra rõ kẻ chủ mưu đứng sau.”',
       question: 'Quan điểm cốt lõi của Lý Triêu Tu tại phiên nghị sự là gì?',
       correctOption: 'Không thể khép án qua loa làm tổn hại uy tín triều đình, phải tra rõ chủ mưu',
@@ -718,9 +718,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '苏明月抚琴片刻，忽然停手道：“这首古曲表面婉转，实则暗藏暗号。与其在城中盲目搜寻，不如按曲谱标注的方位去曲江亭核实。”裴昭璃点头赞同，二人随即与李兆修一同动身。',
+      hanzi: '苏明月抚琴片刻，忽然停手道：“这首古曲表面婉转，实则暗藏暗号。与其在城中盲目搜寻，不如按曲谱标注的方位去曲江亭核实。”裴昭璃点头赞同，二人随即与李朝修一同动身。',
       pinyin:
-        'Sū Míngyuè fǔqín piànkè, hūrán tíngshǒu dào: “Zhè shǒu gǔqǔ biǎomiàn wǎnzhuǎn, shízé àncáng ànhào. Yǔqí zài chéngzhōng mángmù sōuxún, bùrú àn qǔpǔ biāozhù de fāngwèi qù Qūjiāng tíng héshí.” Péi Zhāolí diǎntóu zàntóng, èrrén suíjí yǔ Lǐ Zhàoxiū yītóng dòngshēn.',
+        'Sū Míngyuè fǔqín piànkè, hūrán tíngshǒu dào: “Zhè shǒu gǔqǔ biǎomiàn wǎnzhuǎn, shízé àncáng ànhào. Yǔqí zài chéngzhōng mángmù sōuxún, bùrú àn qǔpǔ biāozhù de fāngwèi qù Qūjiāng tíng héshí.” Péi Zhāolí diǎntóu zàntóng, èrrén suíjí yǔ Lǐ Zhāoxiū yītóng dòngshēn.',
       vi: 'Tô Minh Nguyệt gảy đàn một lúc, bỗng dừng tay nói: “Bản cổ khúc này bề ngoài uyển chuyển, kỳ thực ẩn giấu mật hiệu. Thay vì lục soát mù quáng trong thành, chi bằng theo phương vị ghi trong nhạc phổ tới đình Khúc Giang xác minh.” Bùi Chiêu Ly gật đầu tán thành, cả nhóm lập tức cùng Lý Triêu Tu lên đường.',
       question: 'Tô Minh Nguyệt đề xuất phương án hành động nào?',
       correctOption: 'Dựa theo phương vị ẩn trong bản nhạc phổ để đến đình Khúc Giang xác minh',
@@ -766,9 +766,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '鉴于此案牵涉甚广，李兆修在入殿前已将物证分册封存，以免途中再生变故。面对胡红绒的步步紧逼，他不卑不亢，引经据典，将对方漏洞逐一剖析，令满座皆惊。',
+      hanzi: '鉴于此案牵涉甚广，李朝修在入殿前已将物证分册封存，以免途中再生变故。面对胡红绒的步步紧逼，他不卑不亢，引经据典，将对方漏洞逐一剖析，令满座皆惊。',
       pinyin:
-        'Jiànyú cǐ’àn qiānshè shènguǎng, Lǐ Zhàoxiū zài rùdiàn qián yǐ jiāng wùzhèng fēncè fēngcún, yǐmiǎn túzhōng zàishēng biàngù. Miànduì Hú Hóngróng de bùbù-jǐnbī, tā bùbēi-bùkàng, yǐnjīng-jùdiǎn, jiāng duìfāng lòudòng zhúyī pōuxī, lìng mǎnzuò jiējīng.',
+        'Jiànyú cǐ’àn qiānshè shènguǎng, Lǐ Zhāoxiū zài rùdiàn qián yǐ jiāng wùzhèng fēncè fēngcún, yǐmiǎn túzhōng zàishēng biàngù. Miànduì Hú Hóngróng de bùbù-jǐnbī, tā bùbēi-bùkàng, yǐnjīng-jùdiǎn, jiāng duìfāng lòudòng zhúyī pōuxī, lìng mǎnzuò jiējīng.',
       vi: 'Xét thấy vụ án này liên quan rất rộng, trước khi vào điện Lý Triêu Tu đã chia tập niêm phong vật chứng cẩn thận để tránh dọc đường nảy sinh biến cố. Trước sự ép sát từng bước của Hồ Hồng Nhung, chàng không kiêu không hèn, dẫn kinh điển sắc sảo phân tích từng sơ hở của đối phương khiến cả điện đều kinh ngạc.',
       question: 'Lý Triêu Tu đã chuẩn bị điều gì trước khi bước vào đại điện và vì sao?',
       correctOption: 'Chia tập niêm phong kỹ mọi vật chứng để tránh xảy ra biến cố dọc đường',
@@ -822,9 +822,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '沉冤终得昭雪，长安城万家灯火齐明。李兆修登楼远眺，对身旁诸位挚友说道：“纵然世事难料，唯有上下同心、明察秋毫，方能护得一方安宁。这段风雨同舟的情谊，永志不忘。”',
+      hanzi: '沉冤终得昭雪，长安城万家灯火齐明。李朝修登楼远眺，对身旁诸位挚友说道：“纵然世事难料，唯有上下同心、明察秋毫，方能护得一方安宁。这段风雨同舟的情谊，永志不忘。”',
       pinyin:
-        'Chényuān zhōng dé zhāoxuě, Cháng’ān chéng wànjiā-dēnghuǒ qímíng. Lǐ Zhàoxiū dēnglóu yuǎntiào, duì shēnpáng zhūwèi zhìyǒu shuōdào: “Zòngrán shìshì nánliào, wéiyǒu shàngxià tóngxīn, míngchá-qiūháo, fāngnéng hùdé yīfāng ānníng. Zhè duàn fēngyǔ-tóngzhōu de qíngyì, yǒngzhì bùwàng.”',
+        'Chényuān zhōng dé zhāoxuě, Cháng’ān chéng wànjiā-dēnghuǒ qímíng. Lǐ Zhāoxiū dēnglóu yuǎntiào, duì shēnpáng zhūwèi zhìyǒu shuōdào: “Zòngrán shìshì nánliào, wéiyǒu shàngxià tóngxīn, míngchá-qiūháo, fāngnéng hùdé yīfāng ānníng. Zhè duàn fēngyǔ-tóngzhōu de qíngyì, yǒngzhì bùwàng.”',
       vi: 'Nỗi oan sâu nặng rốt cuộc được rửa sạch, muôn nhà thành Trường An cùng thắp sáng ánh đèn. Lý Triêu Tu lên lầu nhìn xa, nói với các bậc tri kỷ bên cạnh: “Dẫu thế sự khó lường, chỉ có trên dưới đồng lòng, sáng suốt tinh tường mới giữ trọn được một phương yên bình. Nghĩa tình đồng cam cộng khổ này suốt đời không quên.”',
       question: 'Theo lời Lý Triêu Tu, điều kiện cốt lõi để giữ gìn sự yên bình cho Trường An là gì?',
       correctOption: 'Trên dưới đồng lòng và sáng suốt tinh tường (上下同心、明察秋毫)',
@@ -1156,8 +1156,8 @@ export const EXTRA_EXPANSION_BY_HOI: Record<number, CoreExpansionEntry> = {
         hanzi: '冷静',
         pinyin: 'lěngjìng',
         meaning: 'Bình tĩnh, điềm tĩnh',
-        example: '面对质疑，李兆修非常冷静。',
-        examplePinyin: 'Miànduì zhìyí, Lǐ Zhàoxiū fēicháng lěngjìng.',
+        example: '面对质疑，李朝修非常冷静。',
+        examplePinyin: 'Miànduì zhìyí, Lǐ Zhāoxiū fēicháng lěngjìng.',
         exampleVi: 'Đối mặt với sự chất vấn, Lý Triêu Tu vô cùng bình tĩnh.',
         strokeHint: '冷 (7 nét: bộ 冫) + 静 (14 nét: 青+争)',
         distractors: ['Hoảng hốt bối rối', 'Nóng vội tức giận', 'Mệt mỏi buồn ngủ'],
@@ -1303,8 +1303,8 @@ export const EXTRA_EXPANSION_BY_HOI: Record<number, CoreExpansionEntry> = {
         hanzi: '从容',
         pinyin: 'cóngróng',
         meaning: 'Ung dung, điềm đạm tự tin',
-        example: '李兆修在议事堂上从容陈词。',
-        examplePinyin: 'Lǐ Zhàoxiū zài yìshìtáng shàng cóngróng chéncí.',
+        example: '李朝修在议事堂上从容陈词。',
+        examplePinyin: 'Lǐ Zhāoxiū zài yìshìtáng shàng cóngróng chéncí.',
         exampleVi: 'Lý Triêu Tu ung dung trình bày trên nghị sự đường.',
         strokeHint: '从 (4 nét: 人+人) + 容 (10 nét: 宀+谷)',
         distractors: ['Lúng túng vội vã', 'Thô lỗ nóng nảy', 'Lo âu chần chừ'],

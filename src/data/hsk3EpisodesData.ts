@@ -1779,7 +1779,7 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
           speaker: 'Lâm Văn Tuân',
           pose: 'Khung trên phải · Lão quan Lâm Văn Tuân niêm phong mật thư cảnh báo từ Trường An',
           hanzi: '朝修切记，唯有握紧铁证，才能动摇长安朝堂里的靠山！',
-          pinyin: 'Cháoxiū qièjì, wéiyǒu wòjǐn tiězhèng, cáinéng dòngyáo Cháng\'ān cháotáng lǐ de kàoshān!',
+          pinyin: 'Zhāoxiū qièjì, wéiyǒu wòjǐn tiězhèng, cáinéng dòngyáo Cháng\'ān cháotáng lǐ de kàoshān!',
           vi: 'Triêu Tu khắc ghi, chỉ khi nắm chắc chứng cứ thép mới lay chuyển được kẻ chống lưng trên triều đường Trường An!',
           bubbleAnchor: { left: 50, top: 7, maxWidth: 26, tail: 'right' },
         },
