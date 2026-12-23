@@ -155,7 +155,7 @@ const HSK3_HOI_META: Record<
     ],
     grammarSamples: [
       { hanzi: '我把钦差金牌和地图都放进包里了。', vi: 'Ta đã cất cả kim bài Khâm sai và bản đồ vào túi rồi.' },
-      { hanzi: '请大家放心，我一定会把安全照顾好。', vi: 'Xin mọi người yên tâm, ta nhất định sẽ lo liệu an toàn chu toàn.' },
+      { hanzi: '请大家放心，我一定会把你们照顾好。', vi: 'Xin mọi người yên tâm, ta nhất định sẽ chăm lo chu toàn cho mọi người.' },
       { hanzi: '我们先去函谷关，然后去凉州，最后到玉门关。', vi: 'Chúng ta trước hết đi Hàm Cốc Quan, sau đó đi Lương Châu, cuối cùng tới Ngọc Môn Quan.' },
     ],
     challenge: {
@@ -186,7 +186,7 @@ const HSK3_HOI_META: Record<
       },
       {
         title: '2. So sánh 其实 (thật ra) & 果然 (quả nhiên) khi phá án',
-        formula: '其实 + Sự thật bất ngờ  |  猜 / 以为…，果然 + Đúng như dự đoán',
+        formula: '以为…，其实 + Sự thật bất ngờ  |  猜 / 听说…，果然 + Đúng như dự đoán',
         note: 'Dùng 其实 để đính chính hiểu nhầm ban đầu, dùng 果然 khi kết quả khớp đúng suy luận.',
       },
     ],
@@ -811,9 +811,9 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
         {
           speaker: 'Mộ Dung Sương',
           pose: 'Khung dưới trái · Nhảy phắt xuống lưng chiến mã đen, khí thế lẫm liệt nhận lệnh hộ tống',
-          hanzi: '请大家放心，我一定会把这一路的安危照顾好！',
-          pinyin: 'Qǐng dàjiā fàngxīn, wǒ yídìng huì bǎ zhè yílù de ānwēi zhàogù hǎo!',
-          vi: 'Xin mọi người yên tâm, ta nhất định sẽ lo liệu chu toàn an nguy chặng đường này!',
+          hanzi: '请大家放心，这一路我一定会把你们照顾好！',
+          pinyin: 'Qǐng dàjiā fàngxīn, zhè yílù wǒ yídìng huì bǎ nǐmen zhàogù hǎo!',
+          vi: 'Xin mọi người yên tâm, suốt chặng đường này ta nhất định sẽ chăm lo chu toàn cho mọi người!',
           bubbleAnchor: { left: 5, top: 80, maxWidth: 36, tail: 'top-left' },
         },
         {
@@ -1639,9 +1639,9 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
         {
           speaker: 'Bùi Chiêu Ly',
           pose: 'Khung dưới phải · Cùng Lý Triêu Tu tiến vào thành Đôn Hoàng chuẩn bị đối chiếu sổ giữa kỳ',
-          hanzi: '进了敦煌驿馆，我们立刻核对真账本，彻底查清中期案情！',
-          pinyin: 'Jìn le Dūnhuáng yìguǎn, wǒmen lìkè héduì zhēn zhàngběn, chèdǐ cháqīng zhōngqī ànqíng!',
-          vi: 'Vào quán dịch Đôn Hoàng rồi, ta lập tức đối chiếu sổ thật, làm sáng tỏ kỳ án giữa chặng!',
+          hanzi: '进了敦煌驿馆，我们立刻核对真账本，彻底查清案情！',
+          pinyin: 'Jìn le Dūnhuáng yìguǎn, wǒmen lìkè héduì zhēn zhàngběn, chèdǐ cháqīng ànqíng!',
+          vi: 'Vào quán dịch Đôn Hoàng rồi, ta lập tức đối chiếu sổ thật, làm sáng tỏ hoàn toàn vụ án!',
           bubbleAnchor: { left: 54, top: 81, maxWidth: 40, tail: 'top-left' },
         },
       ],
@@ -2169,7 +2169,7 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
           pose: 'Khung dưới · Biên quân trung nghĩa xuất hiện kín mặt tường thành xoay chuyển cục diện',
           hanzi: '城墙上全是忠义边军！趁副使慌了阵脚，我们去古城暗道救人质！',
           pinyin: 'Chéngqiáng shàng quán shì zhōngyì biānjūn! Chèn fùshǐ huāng le zhènjiǎo, wǒmen qù gǔchéng àndào jiù rénzhì!',
-          vi: 'Trên tường thành toàn biên quân trung nghĩa! Nhân lúc phó sứ rối loạn, ta vào địa đạo cổ thành cứu nhân chứng!',
+          vi: 'Trên tường thành toàn biên quân trung nghĩa! Nhân lúc phó sứ rối loạn, ta vào địa đạo cổ thành cứu con tin!',
           bubbleAnchor: { left: 5, top: 81, maxWidth: 46, tail: 'top-left' },
         },
       ],

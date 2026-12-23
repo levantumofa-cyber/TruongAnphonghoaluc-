@@ -37,7 +37,7 @@ export const EPISODE_CHALLENGES: Record<number, EpisodeChallenge> = {
     grammarFormula: 'A + 是 + B  |  A + 不是 + B  |  ... + 吗？',
     dialogue: [
       { speaker: 'Thẩm Thanh Loan', pose: 'Lanh lợi · Dò hỏi', hanzi: '你好！你是新来的录事吗？', pinyin: 'Nǐ hǎo! Nǐ shì xīn lái de lùshì ma?', vi: 'Xin chào! Huynh là Lục sự mới tới phải không?' },
-      { speaker: 'Lý Triêu Tu', pose: 'Chắp tay · Lễ phép', hanzi: '你好，我是李昭岫。谢谢你！', pinyin: 'Nǐ hǎo, wǒ shì Lǐ Zhāoxiù. Xièxie nǐ!', vi: 'Xin chào, ta là Lý Triêu Tu. Cảm ơn cô nương!' },
+      { speaker: 'Lý Triêu Tu', pose: 'Chắp tay · Lễ phép', hanzi: '你好，我是李朝修。谢谢你！', pinyin: 'Nǐ hǎo, wǒ shì Lǐ Zhāoxiū. Xièxie nǐ!', vi: 'Xin chào, ta là Lý Triêu Tu. Cảm ơn cô nương!' },
       { speaker: 'Bùi Chiêu Ly', pose: 'Đoan trang · Chào lễ', hanzi: '不客气。我叫裴昭璃，请多关照。', pinyin: 'Bú kèqi. Wǒ jiào Péi Zhāolí, qǐng duō guānzhào.', vi: 'Đừng khách sáo. Thiếp tên là Bùi Chiêu Ly, mong được chỉ giáo nhiều.' },
     ],
     prompt:
@@ -233,10 +233,10 @@ export const EPISODE_CHALLENGES: Record<number, EpisodeChallenge> = {
       { speaker: 'Bùi Chiêu Ly', pose: 'Dịu dàng · Chờ đợi', hanzi: '我在书房里等你，我们一起喝茶。', pinyin: 'Wǒ zài shūfáng lǐ děng nǐ, wǒmen yìqǐ hē chá.', vi: 'Thiếp ở trong thư phòng đợi ngài, chúng ta cùng uống trà.' },
     ],
     prompt: 'Để nói "Ta ở trong thư phòng đọc sách và viết chữ", câu đúng là:',
-    options: ['我在书房里看书和写字。', '我看书在书房里和写字。', '我在看书书房里。'],
+    options: ['我在书房里看书、写字。', '我看书、写字在书房里。', '我在看书书房里。'],
     correctIndex: 0,
     hintStep1: 'Cụm địa điểm "在书房里" luôn đặt TRƯỚC động từ hành động "看书".',
-    hintStep2: 'Dùng "和" nối hai hành động đồng cấp 看书 và 写字.',
+    hintStep2: 'Hai hành động liệt kê nối bằng dấu "、": 看书、写字. Chữ "和" chủ yếu nối danh từ, không dùng ở đây.',
     successLine: 'Chuẩn xác! Nhịp công vụ và sinh hoạt của Lý Triêu Tu ngày càng nhịp nhàng (+15 Danh vọng).',
   },
   8: {

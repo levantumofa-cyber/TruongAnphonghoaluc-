@@ -49,7 +49,7 @@ export const HSK1_HOI10_EXTENDED: Hoi1ExtendedData = {
     {
       title: '2. Diễn tả phương tiện di chuyển & liên lạc: 坐 + Phương tiện + 去 | 给 + Ai đó + 打电话',
       formula: 'Chủ ngữ + 坐出租车 / 坐飞机 + 去 + Địa điểm  |  给 + Người nhận + 打电话',
-      note: 'Phương tiện luôn đặt TRƯỚC động từ 去: 我们坐出租车去火车站 (không nói 我们去火车站坐出租车!).',
+      note: 'Phương tiện luôn đặt TRƯỚC động từ 去: 我们坐出租车去火车站 (我们去火车站坐出租车 nghĩa khác: tới ga rồi mới bắt taxi!).',
     },
   ],
 

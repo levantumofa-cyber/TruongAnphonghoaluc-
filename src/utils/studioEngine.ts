@@ -94,7 +94,7 @@ export function getRoleplayProfileByName(name: string): RoleplayProfile {
 
 /** Story-specific words a generic segmenter does not know (names, Tang offices, places). */
 const STORY_LEXICON = [
-  '李昭岫', '沈清鸾', '裴昭璃', '苏明月', '叶清瑶', '慕容霜',
+  '李朝修', '沈清鸾', '裴昭璃', '苏明月', '叶青瑶', '慕容霜',
   '录事', '长安', '西市', '东市', '朱雀', '大人', '小姐', '公子', '府衙', '京兆府',
   '玉佩', '密诏', '令牌', '档案', '账本', '茶馆', '药铺',
 ];

@@ -32,7 +32,7 @@ export const HSK2_HOI6_EXTENDED: Hoi1ExtendedData = {
     'Tào Mạnh Linh (Tào Thư Lại)',
   ],
   vocab12: [
-    { hanzi: '两', pinyin: 'liǎng', meaning: 'Hai (đứng trước lượng từ)', tip: 'Trước lượng từ, 百, 千 luôn dùng 两 (không dùng 二): 两千两银子, 两件证物.' },
+    { hanzi: '两', pinyin: 'liǎng', meaning: 'Hai (đứng trước lượng từ)', tip: 'Trước lượng từ và 千 dùng 两 (không dùng 二); trước 百 dùng 二 hay 两 đều được: 两千两银子, 两件证物.' },
     { hanzi: '百', pinyin: 'bǎi', meaning: 'Một trăm (100)', tip: '三百两银子 (300 lượng bạc) — ghép số lớn rất thường gặp ở HSK 2.' },
     { hanzi: '千', pinyin: 'qiān', meaning: 'Một nghìn (1000)', tip: '两千三百两 (2.300 lượng) — chú ý dùng 两 trước 千!' },
     { hanzi: '第一', pinyin: 'dì-yī', meaning: 'Thứ nhất, hạng Nhất', tip: '第 + Số tạo số thứ tự: 第一次考试 (kỳ thi lần đầu), 得第一 (đạt hạng Nhất).' },
@@ -331,7 +331,7 @@ export const HSK2_HOI6_EXTENDED: Hoi1ExtendedData = {
     ],
     correctIndex: 0,
     hints: [
-      'Gợi ý 1: Lượng từ của tờ giấy/chứng từ (单据) là 张 (không dùng 件); trước 千 và đơn vị lượng bạc dùng 两 (两千三百两), không dùng 二千!',
+      'Gợi ý 1: Lượng từ của tờ giấy/chứng từ (单据) là 张 (không dùng 件); hai nghìn nói là 两千 (không nói 二千), còn chữ 两 cuối 两千三百两 là đơn vị "lượng" bạc!',
       'Gợi ý 2: Cấu trúc 每 + (一) + Lượng từ + N luôn phối hợp với phó từ 都 trước động từ: 每一张单据我都自己看了。',
     ],
     successLine:

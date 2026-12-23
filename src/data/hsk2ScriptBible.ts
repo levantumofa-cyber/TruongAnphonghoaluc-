@@ -314,7 +314,7 @@ export const HSK2_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
     keyVocab: ['得', '药', '生病', '身体', '休息', '眼睛', '笑', '希望', '帮助', '可能', '要', '让'],
     featuredCast: ['Diệp Thanh Dao', 'Lý Triêu Tu', 'Ngụy Hồng Linh', 'Bùi Chiêu Ly', 'Thẩm Thanh Loan'],
     synopsis:
-      'Tại Y quán Thủy Tạ thanh tĩnh, thần y Diệp Thanh Dao cùng lang y Ngụy Hồng Linh thử ngân châm vào mẫu bột trắng — kim bạc lập tức chuyển tím đen. Kỳ độc này trùng khớp với vết ố mờ trên nửa mảnh Ngọc Bội Mây Rồng năm xưa của mẫu phi Lý Triêu Tu! Diệp Thanh Dao dặn Lý uống thuốc nghỉ ngơi (吃药休息) và lần ra dấu gia huy trên sổ đơn thuốc cũ dẫn tới phủ họ Bùi.',
+      'Tại Y quán Thủy Tạ thanh tĩnh, thần y Diệp Thanh Dao cùng lang y Ngụy Hồng Linh thử ngân châm vào mẫu bột trắng — kim bạc lập tức chuyển tím đen. Kỳ độc này trùng khớp với vết ố mờ trên nửa mảnh Ngọc Bội Mây Rồng năm xưa của mẫu hậu Lý Triêu Tu! Diệp Thanh Dao dặn Lý uống thuốc nghỉ ngơi (吃药休息) và lần ra dấu gia huy trên sổ đơn thuốc cũ dẫn tới phủ họ Bùi.',
     cliffhanger: 'Diệp Thanh Dao buộc túi hương giải độc lên thắt lưng Lý Triêu Tu; cả nhóm lên đường tới Gia tộc họ Bùi truy tìm nguồn gốc tấm áo bào ngũ sắc và đơn dược cũ.',
     scenes: [
       {
@@ -364,8 +364,8 @@ export const HSK2_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Thực hành mẫu lặp động từ (写字写得很好); Thẩm Thanh Loan phát hiện 5 năm trước từng có người mượn danh thế gia lấy dược liệu cùng loại.',
         dialogue: {
           speaker: 'Diệp Thanh Dao',
-          hanzi: '公子写字写得很好，这张解毒方子记真快！',
-          pinyin: 'Gōngzǐ xiězì xiě de hěn hǎo, zhè zhāng jiědú fāngzi jì zhēn kuài!',
+          hanzi: '公子写字写得很好，这张解毒方子记得真快！',
+          pinyin: 'Gōngzǐ xiězì xiě de hěn hǎo, zhè zhāng jiědú fāngzi jì de zhēn kuài!',
           vi: 'Công tử viết chữ rất đẹp, đơn thuốc giải độc này ghi nhớ nhanh thật!',
         },
       },
@@ -488,8 +488,8 @@ export const HSK2_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Lâm Văn Tuân tiết lộ kỳ khảo hạch giữa kỳ sẽ kiểm tra gắt gao từng con số trăm nghìn lượng bạc và lượng từ công văn.',
         dialogue: {
           speaker: 'Lâm Văn Tuân',
-          hanzi: '明天的中期考试非常重要，每一百两、每一千两都要算清楚！',
-          pinyin: 'Míngtiān de zhōngqī kǎoshì fēicháng zhòngyào, měi yìbǎi liǎng, měi yìqiān liǎng dōu yào suàn qīngchu!',
+          hanzi: '明天的期中考试非常重要，每一百两、每一千两都要算清楚！',
+          pinyin: 'Míngtiān de qīzhōng kǎoshì fēicháng zhòngyào, měi yìbǎi liǎng, měi yìqiān liǎng dōu yào suàn qīngchu!',
           vi: 'Kỳ thi giữa kỳ ngày mai vô cùng quan trọng, từng trăm lượng, từng nghìn lượng đều phải tính thật rõ!',
         },
       },
@@ -1144,7 +1144,7 @@ export const HSK2_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         sceneNumber: 4,
         title: 'Tiệc Mừng Sinh Nhật Giữa Vườn Mai Nở Rộ',
         cast: ['Diệp Thanh Dao', 'Thẩm Thanh Loan', 'Tô Minh Nguyệt', 'Lý Triêu Tu'],
-        artDirection: 'Vườn mai đỏ thắm phủ tuyết nhẹ: Ngũ Mỹ Nhân và nam nữ bằng hữu (男女朋友) nâng chén chúc thọ; Diệp Thanh Dao dâng bánh trường thọ và túi dược mới.',
+        artDirection: 'Vườn mai đỏ thắm phủ tuyết nhẹ: Ngũ Mỹ Nhân và nam nữ bằng hữu (男女好友) nâng chén chúc thọ; Diệp Thanh Dao dâng bánh trường thọ và túi dược mới.',
         beat: 'Ngày nhận ấn Khâm sai trùng đúng sinh nhật Lý Triêu Tu — không khí ấm áp hiếm có trước chuyến đi xa.',
         dialogue: {
           speaker: 'Diệp Thanh Dao',

@@ -1376,9 +1376,9 @@ export const HSK5_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
       {
         id: 'hsk5-h11-w2',
         promptVi: 'Sắp xếp câu với 防微杜渐: "Xây dựng chế độ thanh tra nhằm phòng họa từ lúc mới chớm."',
-        targetHanzi: '建立督察制度，为了防微杜渐。',
-        pinyin: 'Jiànlì dūchá zhìdù, wèile fángwēi-dùjiàn.',
-        tokens: ['建立督察制度', '，', '为了', '防微杜渐。'],
+        targetHanzi: '建立督察制度，是为了防微杜渐。',
+        pinyin: 'Jiànlì dūchá zhìdù, shì wèile fángwēi-dùjiàn.',
+        tokens: ['建立督察制度', '，', '是为了', '防微杜渐。'],
         focusChars: ['防', '微', '杜'],
       },
     ],

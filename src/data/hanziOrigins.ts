@@ -120,7 +120,7 @@ export const HANZI_ORIGINS: HanziOriginEntry[] = [
     meaning: 'Bạn · Ngươi',
     tagline: 'Một người đứng trước mặt vẫy tay chào bạn',
     timeTravelStory:
-      'Khoảnh khắc Thẩm Thanh Lan tròn mắt hỏi "Ngươi từ đâu đến?", chữ 你 hiện ra như hình một người bạn đứng ngay bên trái (亻) nghiêng người vẫy tay trò chuyện.',
+      'Khoảnh khắc Thẩm Thanh Loan tròn mắt hỏi "Ngươi từ đâu đến?", chữ 你 hiện ra như hình một người bạn đứng ngay bên trái (亻) nghiêng người vẫy tay trò chuyện.',
     visualExplanation:
       'Bên trái là bộ Nhân đứng (亻 — hình người nhìn nghiêng), bên phải là chữ 尔 (âm đọc gần giống nǐ, gợi dáng chiếc ô/mái hiên che cho người đối diện).',
     eraSteps: [

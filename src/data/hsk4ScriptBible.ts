@@ -316,7 +316,7 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
     featuredCast: ['Bùi Chiêu Ly', 'Lý Triêu Tu', 'Trình Nhật Linh', 'Lâm An Nhược', 'Lâm Văn Tuân'],
     synopsis:
       'Tại Tàng Thư Các, thủ thư Trình Nhật Linh và Lâm An Nhược hỗ trợ Lý Triêu Tu — Bùi Chiêu Ly lật tung kho tự điển cổ Tây Vực. Thư mật viết kiểu đảo vần thơ Đường tinh vi đến mức ngay cả học giả lâu năm cũng bó tay (连老学者都看不懂), nhưng Bùi Chiêu Ly tìm ra chìa khóa từ bài thơ cổ của Cố Hoàng hậu — hé lộ kẻ tiếp tay trong triều là một vị Đại thần quyền thế!',
-    cliffhanger: 'Trong ngăn bí mật sách cổ, Lý Triêu Tu bất ngờ tìm thấy bản ghi chép y án 20 năm trước của mẫu phi cùng lời nhắn của Cố Hoàng hậu!',
+    cliffhanger: 'Trong ngăn bí mật sách cổ, Lý Triêu Tu bất ngờ tìm thấy bản ghi chép y án 20 năm trước của mẫu hậu cùng lời nhắn của Cố Hoàng hậu!',
     scenes: [
       {
         sceneNumber: 1,
@@ -404,7 +404,7 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
     hoiNumber: 5,
     volume: 'upper',
     title: 'Quốc Yến Đại Minh Cung & Phá Âm Mưu Ngự Tửu',
-    chineseTitle: '大明国宴与破毒御酒',
+    chineseTitle: '大明宫国宴与破毒御酒',
     setting: 'Đại điện Quốc yến Hàm Nguyên rực đèn cung đình, bàn tiệc ngoại giao & sân khấu nhạc vũ',
     artStatus: 'drawn_full',
     artStatusNote: 'Đã gắn trọn bộ 6/6 trang truyện vẽ riêng (Cảnh 1–6) · Quốc Yến Đại Minh Cung & Phá Độc Song Sinh',
@@ -424,9 +424,9 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Không khí (气氛) bề ngoài hân hoan nhưng ẩn chứa sát khí — mọi ánh mắt đổ dồn vào chén ngự tửu vừa rót.',
         dialogue: {
           speaker: 'Lý Triêu Tu',
-          hanzi: '今日大明国宴，请诸位细细品尝大唐的美酒与礼仪！',
-          pinyin: 'Jīnrì Dàmíng guóyàn, qǐng zhūwèi xìxì pǐncháng Dàtáng de měijiǔ yǔ lǐyí!',
-          vi: 'Quốc yến Đại Minh hôm nay, mời chư vị thưởng thức kỹ mỹ tửu và lễ nghi Đại Đường!',
+          hanzi: '今日大明宫国宴，请诸位细细品尝大唐的美酒与礼仪！',
+          pinyin: 'Jīnrì Dàmínggōng guóyàn, qǐng zhūwèi xìxì pǐncháng Dàtáng de měijiǔ yǔ lǐyí!',
+          vi: 'Quốc yến Đại Minh Cung hôm nay, mời chư vị thưởng thức kỹ mỹ tửu và lễ nghi Đại Đường!',
         },
       },
       {
@@ -548,9 +548,9 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Uy tín bậc lão thần cùng tiếng nói bách tính tạo thành làn sóng ủng hộ áp đảo giữa triều đình.',
         dialogue: {
           speaker: 'Lâm Văn Tuân',
-          hanzi: '老臣愿以性命担保，李尚书忠心为国，完全通过中期考绩！',
-          pinyin: 'Lǎochén yuàn yǐ xìngmìng dānbǎo, Lǐ Shàngshū zhōngxīn wèiguó, wánquán tōngguò zhōngqī kǎojì!',
-          vi: 'Lão thần nguyện lấy tính mạng đảm bảo, Lý Thượng thư trung thành vì nước, hoàn toàn vượt qua khảo hạch giữa kỳ!',
+          hanzi: '老臣愿以性命担保，李尚书忠心为国，顺利通过中期考绩！',
+          pinyin: 'Lǎochén yuàn yǐ xìngmìng dānbǎo, Lǐ Shàngshū zhōngxīn wèiguó, shùnlì tōngguò zhōngqī kǎojì!',
+          vi: 'Lão thần nguyện lấy tính mạng đảm bảo, Lý Thượng thư trung thành vì nước, thuận lợi vượt qua khảo hạch giữa kỳ!',
         },
       },
       {
@@ -616,13 +616,13 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         sceneNumber: 1,
         title: 'Đọc Di Chiếu Cố Hoàng Hậu Trong Nước Mắt',
         cast: ['Lý Triêu Tu', 'Lâm Văn Tuân', 'Trình Minh Hà'],
-        artDirection: 'Lụa vàng cổ viết nét chữ mềm mại của mẫu phi; ánh nến hắt lên đôi mắt rưng rưng xúc động của Lý Triêu Tu.',
-        beat: 'Di chiếu kể lại đêm cung biến 20 năm trước, quyền thần hạ độc mẫu phi nên bà phải bẻ đôi Ngọc Bội gửi hoàng tử nhỏ trốn ra dân gian.',
+        artDirection: 'Lụa vàng cổ viết nét chữ mềm mại của mẫu hậu; ánh nến hắt lên đôi mắt rưng rưng xúc động của Lý Triêu Tu.',
+        beat: 'Di chiếu kể lại đêm cung biến 20 năm trước, quyền thần hạ độc mẫu hậu nên bà phải bẻ đôi Ngọc Bội gửi hoàng tử nhỏ trốn ra dân gian.',
         dialogue: {
           speaker: 'Lý Triêu Tu',
-          hanzi: '原来母妃当年为了保护我，才忍痛把龙云玉佩一分为二！',
-          pinyin: 'Yuánlái mǔfēi dāngnián wèile bǎohù wǒ, cái rěntòng bǎ lóngyún yùpèi yìfēnwéi\'èr!',
-          vi: 'Hóa ra mẫu phi năm xưa vì bảo vệ ta mới nén đau bẻ đôi miếng Ngọc Bội Mây Rồng!',
+          hanzi: '原来母后当年为了保护我，才忍痛把龙云玉佩一分为二！',
+          pinyin: 'Yuánlái mǔhòu dāngnián wèile bǎohù wǒ, cái rěntòng bǎ lóngyún yùpèi yìfēnwéi\'èr!',
+          vi: 'Hóa ra mẫu hậu năm xưa vì bảo vệ ta mới nén đau bẻ đôi miếng Ngọc Bội Mây Rồng!',
         },
       },
       {
@@ -630,7 +630,7 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         title: 'Lần Vào Điện Cổ Tây Uyển Dưới Trăng Tròn',
         cast: ['Lý Triêu Tu', 'Bùi Chiêu Ly', 'Diệp Thanh Dao'],
         artDirection: 'Tây Uyển tịch mịch rêu phong dưới trăng bạc; ba người lặng lẽ tiến vào ngôi điện cũ bị niêm phong suốt hai thập kỷ.',
-        beat: 'Diệp Thanh Dao đối chiếu mùi thảo mộc cổ còn vương trên bệ đá — đúng vị hương thanh tâm mà mẫu phi từng thích dùng.',
+        beat: 'Diệp Thanh Dao đối chiếu mùi thảo mộc cổ còn vương trên bệ đá — đúng vị hương thanh tâm mà mẫu hậu từng thích dùng.',
         dialogue: {
           speaker: 'Diệp Thanh Dao',
           hanzi: '这股淡淡的雪莲药香，跟当年先皇后医案里记的一模一样！',
@@ -659,9 +659,9 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Khoảnh khắc thiêng liêng khiến cả ba lặng người xúc động (激动, 感动) — mọi mảnh ghép xuyên không và tiền kiếp nay hợp nhất làm một.',
         dialogue: {
           speaker: 'Lý Triêu Tu',
-          hanzi: '双玉合璧……我不仅要替母妃洗清冤屈，更要守护整个大唐！',
-          pinyin: 'Shuāngyù hébì…… wǒ bùjǐn yào tì mǔfēi xǐqīng yuānqū, gèng yào shǒuhù zhěnggè Dàtáng!',
-          vi: 'Song ngọc hợp bích… ta không chỉ rửa sạch oan khuất cho mẫu phi, mà còn phải bảo vệ cả Đại Đường!',
+          hanzi: '双玉合璧……我不仅要替母后洗清冤屈，更要守护整个大唐！',
+          pinyin: 'Shuāngyù hébì…… wǒ bùjǐn yào tì mǔhòu xǐqīng yuānqū, gèng yào shǒuhù zhěnggè Dàtáng!',
+          vi: 'Song ngọc hợp bích… ta không chỉ rửa sạch oan khuất cho mẫu hậu, mà còn phải bảo vệ cả Đại Đường!',
         },
       },
       {
@@ -1048,12 +1048,12 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         title: 'Giây Phút Phụ Tử Trùng Phùng Xúc Động',
         cast: ['Lý Triêu Tu', 'Lâm Văn Tuân', 'Trình Minh Hà'],
         artDirection: 'Bậc thềm ngọc trắng ngập ánh vàng: Hoàng đế bước xuống nắm lấy vai Lý Triêu Tu đầy xúc động; bá quan đồng thanh hô vạn tuế.',
-        beat: 'Nỗi oan 20 năm của mẫu phi được minh bạch ngay giữa chính điện Đại Minh Cung.',
+        beat: 'Nỗi oan 20 năm của mẫu hậu được minh bạch ngay giữa chính điện Đại Minh Cung.',
         dialogue: {
           speaker: 'Lý Triêu Tu',
-          hanzi: '儿臣今日不仅为母妃申冤，更愿与父皇共守万里河山！',
-          pinyin: 'Érchén jīnrì bùjǐn wèi mǔfēi shēnyuān, gèng yuàn yǔ Fùhuáng gòngshǒu wànlǐ héshān!',
-          vi: 'Nhi thần hôm nay không chỉ minh oan cho mẫu phi, mà còn nguyện cùng Phụ hoàng giữ vững vạn dặm giang sơn!',
+          hanzi: '儿臣今日不仅为母后申冤，更愿与父皇共守万里河山！',
+          pinyin: 'Érchén jīnrì bùjǐn wèi mǔhòu shēnyuān, gèng yuàn yǔ Fùhuáng gòngshǒu wànlǐ héshān!',
+          vi: 'Nhi thần hôm nay không chỉ minh oan cho mẫu hậu, mà còn nguyện cùng Phụ hoàng giữ vững vạn dặm giang sơn!',
         },
       },
       {

@@ -136,7 +136,7 @@ export const HSK4_EXAM_QUIZ: QuizQuestion[] = [
     prompt:
       'Khi đối chất Hồ Hồng Nhung tại Quốc yến, Lý Triêu Tu chỉ ra: "Ngân phiếu này không chỉ liên quan đến Tây Thị, mà còn dẫn thẳng tới phủ quyền thần." Chọn câu 不仅……，而且…… đúng:',
     options: [
-      '这张银票不仅涉及西市，甚至连权臣府邸也牵扯其中。',
+      '这张银票不仅涉及西市，但是直接通向权臣府邸。',
       '这张银票不仅涉及西市，而且直接通向权臣府邸。',
       '不仅这张银票涉及西市，而且直接通向权臣府邸。',
     ],
@@ -371,7 +371,7 @@ export const HSK6_EXAM_QUIZ: QuizQuestion[] = [
     prompt:
       'Tại trạm y tế Quan Trung, Diệp Thanh Dao phân biệt giữa giải cứu trước mắt và trị gốc lâu dài, đồng thời chỉ ra dẫn nước và phòng dịch hỗ trợ lẫn nhau. Chọn câu dùng đúng cặp cận nghĩa & thành ngữ HSK 6:',
     options: [
-      '引水抗旱与洁水防疫相辅相成，既能缓解旱情，又能长远根治水患！',
+      '引水抗旱与洁水防疫相辅相成，既能缓解旱情，又能长远根治旱患！',
       '引水抗旱与洁水防疫殊途同归，所以纵容旱情不再缓解！',
       '虽然相辅相成，但是引水抗旱与洁水防疫互相排斥！',
     ],

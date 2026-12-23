@@ -327,7 +327,7 @@ export const HSK1_HOI1_EXTENDED: Hoi1ExtendedData = {
           panelId: '5-1',
           speaker: 'Trương Phương Hà',
           pose: 'Bưng khay trà · Tự giới thiệu niềm nở',
-          hanzi: '欢迎来到长安茶馆！我是这里的伙计，我叫张方河。',
+          hanzi: '欢迎来到长安茶馆！我是这里的伙计，我叫张芳河。',
           pinyin: "Huānyíng láidào Cháng'ān cháguǎn! Wǒ shì zhèlǐ de huǒji, wǒ jiào Zhāng Fānghé.",
           vi: 'Hoan nghênh tới quán trà Trường An! Ta là tiểu nhị ở đây, tên là Trương Phương Hà.',
           bubbleAnchor: { left: 54, top: 8, maxWidth: 23, tail: 'right' },

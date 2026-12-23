@@ -240,8 +240,8 @@ export const HSK6_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Áp dụng phương châm 集思广益 (tập hợp trí tuệ số đông), kết hợp kinh nghiệm dân gian với kỹ thuật cơ học mới.',
         dialogue: {
           speaker: 'Lâm Tuấn Minh',
-          hanzi: '结合老农的水脉经验与阶梯水车，既能立刻缓解旱情，又能长远根治水患！',
-          pinyin: 'Jiéhé lǎonóng de shuǐmài jīngyàn yǔ jiētī shuǐchē, jìnéng lìkè huǎnjiě hànqíng, yòunéng chángyuǎn gēnzhì shuǐhuàn!',
+          hanzi: '结合老农的水脉经验与阶梯水车，既能立刻缓解旱情，又能长远根治旱患！',
+          pinyin: 'Jiéhé lǎonóng de shuǐmài jīngyàn yǔ jiētī shuǐchē, jìnéng lìkè huǎnjiě hànqíng, yòunéng chángyuǎn gēnzhì hànhuàn!',
           vi: 'Kết hợp kinh nghiệm mạch nước của lão nông với guồng nước bậc thang, vừa lập tức giảm hạn vừa trị tận gốc lâu dài!',
         },
       },
@@ -534,9 +534,9 @@ export const HSK6_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Tư duy cải tiến liên tục (完善制度), giữ cho cỗ máy Đại Đường không bao giờ trì trệ.',
         dialogue: {
           speaker: 'Lý Triêu Tu',
-          hanzi: '成绩固然显著，但唯有正视尚存的弊端并加以完善，盛世才能长久续航！',
-          pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
-          vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập còn tồn tại để hoàn thiện thì thịnh thế mới bền lâu!',
+          hanzi: '成绩固然显著，但唯有正视尚存的弊端、不断完善制度，盛世才能长久续航！',
+          pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān, búduàn wánshàn zhìdù, shèngshì cáinéng chángjiǔ xùháng!',
+          vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập còn tồn tại và không ngừng hoàn thiện chế độ thì thịnh thế mới bền lâu!',
         },
       },
       {
@@ -645,8 +645,8 @@ export const HSK6_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Nhìn xuyên qua bề ngoài thấy bản chất (表面上是海盗，实质上是失业的渔民).',
         dialogue: {
           speaker: 'Lý Triêu Tu',
-          hanzi: '表面上看是海盗肆虐，实质上是渔民因灾失计、被逼无奈！',
-          pinyin: 'Biǎomiàn shàng kàn shì hǎidào sìnüè, shízhì shàng shì yúmín yīnzāi shījì, bèibīwúnài!',
+          hanzi: '表面上看是海盗肆虐，实质上是渔民因灾失去生计、被逼无奈！',
+          pinyin: 'Biǎomiàn shàng kàn shì hǎidào sìnüè, shízhì shàng shì yúmín yīnzāi shīqù shēngjì, bèibīwúnài!',
           vi: 'Nhìn bề ngoài là hải tặc hoành hành, nhưng thực chất là ngư dân mất kế sinh nhai vì bão nên bị ép vào bước đường cùng!',
         },
       },

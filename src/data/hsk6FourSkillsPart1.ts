@@ -265,8 +265,8 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
     listening: [
       {
         id: 'hsk6-h3-l1',
-        audioHanzi: '结合老农的水脉经验与阶梯水车，既能立刻缓解旱情，又能长远根治水患！',
-        pinyin: 'Jiéhé lǎonóng de shuǐmài jīngyàn yǔ jiētī shuǐchē, jìnéng lìkè huǎnjiě hànqíng, yòunéng chángyuǎn gēnzhì shuǐhuàn!',
+        audioHanzi: '结合老农的水脉经验与阶梯水车，既能立刻缓解旱情，又能长远根治旱患！',
+        pinyin: 'Jiéhé lǎonóng de shuǐmài jīngyàn yǔ jiētī shuǐchē, jìnéng lìkè huǎnjiě hànqíng, yòunéng chángyuǎn gēnzhì hànhuàn!',
         question: 'Lâm Tuấn Minh phân biệt hiệu quả trước mắt và lâu dài của phương án mới bằng cặp từ nào?',
         options: [
           '缓解 (làm dịu bớt ngay trước mắt) và 根治 (trị tận gốc rễ lâu dài)',
@@ -317,9 +317,9 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
         id: 'hsk6-h3-s2',
         speaker: 'Lâm Tuấn Minh',
         context: 'Đặt mô hình guồng nước bậc thang cạnh bản đồ mạch nước của lão nông',
-        hanzi: '集思广益，既能立刻缓解旱情，又能长远根治水患！',
-        pinyin: 'Jísī-guǎngyì, jìnéng lìkè huǎnjiě hànqíng, yòunéng chángyuǎn gēnzhì shuǐhuàn!',
-        vi: 'Tập hợp trí tuệ số đông, vừa lập tức làm dịu hạn hán vừa trị tận gốc nỗi lo thủy lợi dài lâu!',
+        hanzi: '集思广益，既能立刻缓解旱情，又能长远根治旱患！',
+        pinyin: 'Jísī-guǎngyì, jìnéng lìkè huǎnjiě hànqíng, yòunéng chángyuǎn gēnzhì hànhuàn!',
+        vi: 'Tập hợp trí tuệ số đông, vừa lập tức làm dịu hạn hán vừa trị tận gốc nạn hạn về lâu dài!',
         toneFocus: 'Phân biệt rõ thanh điệu 缓解 (huǎnjiě) vs 根治 (gēnzhì).',
       },
       {
@@ -372,10 +372,10 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
       },
       {
         id: 'hsk6-h3-w2',
-        promptVi: 'Sắp xếp câu phân biệt 缓解 / 根治: "Tập hợp trí tuệ số đông vừa làm dịu hạn hán trước mắt vừa trị tận gốc thủy lợi lâu dài."',
-        targetHanzi: '集思广益既能缓解眼前旱情，又能长远根治水患。',
-        pinyin: 'Jísī-guǎngyì jìnéng huǎnjiě yǎnqián hànqíng, yòunéng chángyuǎn gēnzhì shuǐhuàn.',
-        tokens: ['集思广益', '既能缓解', '眼前旱情，', '又能长远', '根治水患。'],
+        promptVi: 'Sắp xếp câu phân biệt 缓解 / 根治: "Tập hợp trí tuệ số đông vừa làm dịu hạn hán trước mắt vừa trị tận gốc nạn hạn về lâu dài."',
+        targetHanzi: '集思广益既能缓解眼前旱情，又能长远根治旱患。',
+        pinyin: 'Jísī-guǎngyì jìnéng huǎnjiě yǎnqián hànqíng, yòunéng chángyuǎn gēnzhì hànhuàn.',
+        tokens: ['集思广益', '既能缓解', '眼前旱情，', '又能长远', '根治旱患。'],
         focusChars: ['集', '灌', '韧'],
       },
     ],
@@ -647,8 +647,8 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
       },
       {
         id: 'hsk6-h6-l2',
-        audioHanzi: '成绩固然显著，但唯有正视尚存的弊端并加以完善，盛世才能长久续航！',
-        pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
+        audioHanzi: '成绩固然显著，但唯有正视尚存的弊端、不断完善制度，盛世才能长久续航！',
+        pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān, búduàn wánshàn zhìdù, shèngshì cáinéng chángjiǔ xùháng!',
         question: 'Vì sao Lý Triêu Tu không cho phép báo cáo chỉ toàn lời khen tại Hội nghị 5 năm?',
         options: [
           'Vì muốn nhìn thẳng các khuyết điểm còn sót lại (正视弊端) để kịp thời hoàn thiện và giữ đà bền vững',
@@ -677,9 +677,9 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
         id: 'hsk6-h6-s1',
         speaker: 'Lý Triêu Tu',
         context: 'Chỉ rõ ba bất cập cần hoàn thiện ngay sau báo cáo thành tựu 5 năm',
-        hanzi: '成绩固然显著，但唯有正视弊端并加以完善，盛世才能长久续航！',
-        pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
-        vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập để hoàn thiện thì thịnh thế mới bền lâu!',
+        hanzi: '成绩固然显著，但唯有正视弊端、不断完善制度，盛世才能长久续航！',
+        pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì bìduān, búduàn wánshàn zhìdù, shèngshì cáinéng chángjiǔ xùháng!',
+        vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập và không ngừng hoàn thiện chế độ thì thịnh thế mới bền lâu!',
         toneFocus: 'Nhấn liên từ nhượng bộ 固然 (gùrán) và cặp 显著 / 完善.',
       },
       {
@@ -745,10 +745,10 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
       },
       {
         id: 'hsk6-h6-w2',
-        promptVi: 'Sắp xếp câu cầu tiến Hồi 6: "Thành tích tuy rõ rệt nhưng vẫn cần nhìn thẳng vào bất cập để hoàn thiện."',
-        targetHanzi: '成绩固然显著，仍需正视弊端并加以完善。',
-        pinyin: 'Chéngjì gùrán xiǎnzhù, réngxū zhèngshì bìduān bìng jiāyǐ wánshàn.',
-        tokens: ['成绩固然显著，', '仍需正视', '弊端', '并加以完善。'],
+        promptVi: 'Sắp xếp câu cầu tiến Hồi 6: "Thành tích tuy rõ rệt nhưng vẫn cần nhìn thẳng vào bất cập, hoàn thiện chế độ."',
+        targetHanzi: '成绩固然显著，仍需正视弊端、完善制度。',
+        pinyin: 'Chéngjì gùrán xiǎnzhù, réngxū zhèngshì bìduān, wánshàn zhìdù.',
+        tokens: ['成绩固然显著，', '仍需正视', '弊端、', '完善制度。'],
         focusChars: ['显', '善', '航'],
       },
     ],
