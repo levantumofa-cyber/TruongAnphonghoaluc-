@@ -2532,12 +2532,13 @@ test('wrong-choice and journal AI payload validators reject bad input and never 
   }
 });
 
-test('episode backdrops: every HSK 3–5 Hồi has its own picture on disk, other levels fall back', () => {
-  for (let id = 25; id <= 60; id++) {
+test('episode backdrops: every drawn HSK 3–6 Hồi has its own picture on disk, other levels fall back', () => {
+  for (let id = 25; id <= 72; id++) {
+    if (id === 66) continue; // HSK 6 Hồi 6 is waiting for a redraw
     const backdrop = getEpisodeBackdrop(id);
     assert.ok(backdrop, `episode ${id} has no backdrop`);
     assert.equal(backdrop.imageUrl, `/assets/backdrops/hsk${Math.ceil(id / 12)}-hoi${((id - 1) % 12) + 1}.webp`);
     assert.ok(existsSync(`public${backdrop.imageUrl}`), `${backdrop.imageUrl} is missing`);
   }
-  for (const id of [0, 1, 24, 61, 72, 73]) assert.equal(getEpisodeBackdrop(id), null);
+  for (const id of [0, 1, 24, 66, 73]) assert.equal(getEpisodeBackdrop(id), null);
 });
