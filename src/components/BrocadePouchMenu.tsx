@@ -18,6 +18,7 @@ export default function BrocadePouchMenu({
   align = 'right',
   testId,
   footer,
+  ariaLabel,
 }: {
   label: ReactNode;
   glyph: string;
@@ -25,6 +26,8 @@ export default function BrocadePouchMenu({
   align?: 'left' | 'right';
   testId?: string;
   footer?: ReactNode;
+  /** Accessible name, needed when the visible label is hidden on small screens. */
+  ariaLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -49,8 +52,10 @@ export default function BrocadePouchMenu({
         data-testid={testId}
         aria-expanded={open}
         aria-haspopup="menu"
+        aria-label={ariaLabel}
+        title={ariaLabel}
         onClick={() => setOpen((v) => !v)}
-        className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+        className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-2 sm:px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
           open
             ? 'bg-[#1F120A] text-[#FFF3D6] border-[#1F120A]'
             : 'bg-[#FFF8EB] text-[#1F120A] border-[#B87D28]/60 hover:bg-[#F5E8CD]'
@@ -60,7 +65,7 @@ export default function BrocadePouchMenu({
           {glyph}
         </span>
         <span className="whitespace-nowrap">{label}</span>
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`hidden sm:block h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div
