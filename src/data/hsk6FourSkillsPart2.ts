@@ -11,8 +11,8 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
     listening: [
       {
         id: 'hsk6-h7-l1',
-        audioHanzi: '表面上看是海盗肆虐，实质上是渔民因灾失计、被逼无奈！',
-        pinyin: 'Biǎomiàn shàng kàn shì hǎidào sìnüè, shízhì shàng shì yúmín yīnzāi shījì, bèibī-wúnài!',
+        audioHanzi: '表面上看是海盗肆虐，实质上是渔民因灾失去生计、被逼无奈！',
+        pinyin: 'Biǎomiàn shàng kàn shì hǎidào sìnüè, shízhì shàng shì yúmín yīnzāi shīqù shēngjì, bèibī-wúnài!',
         question: 'Lý Triêu Tu phát hiện bản chất thực sự đằng sau vụ cướp biển là gì?',
         options: [
           'Bọn cướp là lính đánh thuê từ phương Bắc',
@@ -63,8 +63,8 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
         id: 'hsk6-h7-s2',
         speaker: 'Lý Triêu Tu',
         context: 'Thẩm vấn ngư dân bị ép trên boong tàu, nhìn thấu nguyên nhân gốc rễ',
-        hanzi: '表面上看是海盗肆虐，实质上是渔民失计被逼无奈！',
-        pinyin: 'Biǎomiàn shàng kàn shì hǎidào sìnüè, shízhì shàng shì yúmín shījì bèibī-wúnài!',
+        hanzi: '表面上看是海盗肆虐，实质上是渔民失去生计、被逼无奈！',
+        pinyin: 'Biǎomiàn shàng kàn shì hǎidào sìnüè, shízhì shàng shì yúmín shīqù shēngjì, bèibī-wúnài!',
         vi: 'Nhìn bề ngoài là hải tặc hoành hành, nhưng thực chất là ngư dân mất kế sinh nhai bị ép vào đường cùng!',
         toneFocus: 'Nhấn đối lập giữa 表面上 và 实质上.',
       },
@@ -111,9 +111,9 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
       {
         id: 'hsk6-h7-w1',
         promptVi: 'Sắp xếp câu bóc tách bản chất 表面上…实质上…: "Nhìn bề ngoài là hải tặc hoành hành, thực chất là ngư dân mất kế sinh nhai."',
-        targetHanzi: '表面上是海盗肆虐，实质上是渔民失计。',
-        pinyin: 'Biǎomiàn shàng shì hǎidào sìnüè, shízhì shàng shì yúmín shījì.',
-        tokens: ['表面上是', '海盗肆虐，', '实质上是', '渔民失计。'],
+        targetHanzi: '表面上是海盗肆虐，实质上是渔民失去生计。',
+        pinyin: 'Biǎomiàn shàng shì hǎidào sìnüè, shízhì shàng shì yúmín shīqù shēngjì.',
+        tokens: ['表面上是', '海盗肆虐，', '实质上是', '渔民失去生计。'],
         focusChars: ['实', '质', '澄'],
       },
       {
@@ -204,9 +204,9 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Ánh Trăng Hồ Nguyệt Nha Tuyền & Lòng Nhân Không Biên Giới',
       hanziPassage:
-        '收到急信后，李朝修不计前嫌，命叶青瑶与魏红灵率御医队日夜兼程万里驰援敦煌。绿洲棚屋内，昔日工于心计的胡红绒早已脱去紫衣换上朴素青布素衣，正彻夜照料染疫孩童。在拯救生灵面前，两人化干戈为玉帛、默契配合阻断疫情，令本地居民深感感佩。月牙泉银色月光下，裴昭璃赞许胡红绒真诚救赎与蜕变——宽容从来不是纵容，而是对向善之心的大度接纳。随着丝路常驻医疗站挂牌，三十六国深受感召提议共签和约。',
+        '收到急信后，李朝修不计前嫌，命叶青瑶与魏红灵率御医队日夜兼程万里驰援敦煌。绿洲棚屋内，昔日工于心计的胡红绒早已脱去紫衣换上朴素青布素衣，正彻夜照料染疫孩童。在拯救生灵面前，两人化干戈为玉帛、默契配合阻断疫情，令本地居民深为感佩。月牙泉银色月光下，裴昭璃赞许胡红绒真诚救赎与蜕变——宽容从来不是纵容，而是对向善之心的大度接纳。随着丝路常驻医疗站挂牌，三十六国深受感召提议共签和约。',
       pinyinPassage:
-        'Shōudào jíxìn hòu, Lǐ Zhāoxiū bújì-qiánxián, mìng Yè Qīngyáo yǔ Wèi Hónglíng shuài yùyīduì rìyè-jiānchéng wànlǐ chíyuán Dūnhuáng. Lǜzhōu péngwū nèi, xīrì gōngyú xīnjì de Hú Hóngróng zǎoyǐ tuōqù zǐyī huànshàng pǔsù qīngbù sùyī, zhèng chèyè zhàoliào rǎnyì háitóng. Zài zhěngjiù shēnglíng miànqián, liǎngrén huàgāngē-wéiyùbó, mòqì pèihé zǔduàn yìqíng, lìng běndì jūmín shēngǎn gǎnpèi. Yuèyáquán yínsè yuèguāng xià, Péi Zhāolí zànxǔ Hú Hóngróng zhēnchéng jiùshú yǔ tuìbiàn — kuānróng cónglái búshì zòngróng, érshì duì xiàngshàn zhī xīn de dàdù jiēnà. Suízhe sīlù chángzhù yīliáozhàn guàpái, sānshíliù guó shēnshòu gǎnzhào tíyì gòngqiān héyuē.',
+        'Shōudào jíxìn hòu, Lǐ Zhāoxiū bújì-qiánxián, mìng Yè Qīngyáo yǔ Wèi Hónglíng shuài yùyīduì rìyè-jiānchéng wànlǐ chíyuán Dūnhuáng. Lǜzhōu péngwū nèi, xīrì gōngyú xīnjì de Hú Hóngróng zǎoyǐ tuōqù zǐyī huànshàng pǔsù qīngbù sùyī, zhèng chèyè zhàoliào rǎnyì háitóng. Zài zhěngjiù shēnglíng miànqián, liǎngrén huàgāngē-wéiyùbó, mòqì pèihé zǔduàn yìqíng, lìng běndì jūmín shēnwéi gǎnpèi. Yuèyáquán yínsè yuèguāng xià, Péi Zhāolí zànxǔ Hú Hóngróng zhēnchéng jiùshú yǔ tuìbiàn — kuānróng cónglái búshì zòngróng, érshì duì xiàngshàn zhī xīn de dàdù jiēnà. Suízhe sīlù chángzhù yīliáozhàn guàpái, sānshíliù guó shēnshòu gǎnzhào tíyì gòngqiān héyuē.',
       viTranslation:
         'Sau khi nhận thư khẩn, Lý Triêu Tu không chấp nhặt thù cũ, sai Diệp Thanh Dao cùng Ngụy Hồng Linh dẫn đội ngự y đi ngày đêm vượt vạn dặm chi viện Đôn Hoàng. Trong lều tranh ốc đảo, Hồ Hồng Nhung mưu mô năm xưa nay đã cởi bỏ gấm tía khoác bộ áo vải thô mộc mạc, đang thức trắng chăm sóc trẻ nhỏ nhiễm bệnh. Trước sinh mạng muôn dân, hai người biến can qua thành ngọc lụa, phối hợp ăn ý chặn đứng dịch bệnh khiến cư dân địa phương vô cùng cảm phục. Dưới ánh trăng bạc hồ Nguyệt Nha Tuyền, Bùi Chiêu Ly ghi nhận sự cứu rỗi và lột xác chân thành của Hồ Hồng Nhung — khoan dung chưa bao giờ là dung túng, mà là sự rộng lượng đón nhận tấm lòng hướng thiện. Khi trạm y tế thường trực trên Con đường Tơ lụa được treo biển, 36 quốc gia xúc động cảm hóa cùng đề nghị ký hiệp ước hòa bình.',
       questions: [
@@ -267,7 +267,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
         options: [
           '秉承……原则 (giữ vững nguyên tắc) và 致力于…… (dốc sức cống hiến cho)',
           '拒绝…… và 离开……',
-          'Surface…… và Pretend……',
+          '假如…… và 虽然……',
         ],
         correctIndex: 0,
         explanation: 'Đây là cặp cấu trúc vàng trong diễn văn, thông cáo báo chí và hiệp ước chuẩn HSK 6.',
@@ -585,7 +585,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Ấm Trà Sớm Nơi Quán Cũ & Tình Tri Âm Muôn Thuở',
       hanziPassage:
-        '踏进张方河修葺一新的西门老茶楼，滚烫茶香扑面而来，抚今追昔令十二位故人感慨万千。曹孟灵端碗自嘲当年审平准署账本的较真往事，逗得同桌老少哄堂大笑；当年在朱雀街头擦肩的惶恐与风尘仆仆的西行路，如今皆化作笑谈一片释然。历经风雨同舟的考验，昔日同僚早已成心照不宣的莫逆之交。晚霞漫天时李朝修与裴昭璃执手立于石桥，见炊烟袅袅的烟火气，心中无比安然知足，只觉这盏老茶情韵醇厚隽永。',
+        '踏进张芳河修葺一新的西门老茶楼，滚烫茶香扑面而来，抚今追昔令十二位故人感慨万千。曹孟灵端碗自嘲当年审平准署账本的较真往事，逗得同桌老少哄堂大笑；当年在朱雀街头擦肩的惶恐与风尘仆仆的西行路，如今皆化作笑谈一片释然。历经风雨同舟的考验，昔日同僚早已成心照不宣的莫逆之交。晚霞漫天时李朝修与裴昭璃执手立于石桥，见炊烟袅袅的烟火气，心中无比安然知足，只觉这盏老茶情韵醇厚隽永。',
       pinyinPassage:
         'Tàjìn Zhāng Fānghé xiūqì-yìxīn de Xīmén lǎo chálóu, gǔntàng cháxiāng pūmiàn-érlái, fǔjīn-zhuīxī lìng shí\'èr wèi gùrén gǎnkǎi-wànqiān. Cáo Mènglíng duānwǎn zìcháo dāngnián shěn Píngzhǔnshǔ zhàngběn de jiàozhēn wǎngshì, dòudé tóngzhuō lǎoshào hōngtáng-dàxiào; dāngnián zài Zhūquè jiētóu cājiān de huángkǒng yǔ fēngchén-púpú de xīxínglù, rújīn jiē huàzuò xiàotán yípiàn shìrán. Lìjīng fēngyǔ-tóngzhōu de kǎoyàn, xīrì tóngliáo zǎoyǐ chéng xīnzhào-bùxuān de mònì-zhījiāo. Wǎnxiá màntiān shí Lǐ Zhāoxiū yǔ Péi Zhāolí zhíshǒu lìyú shíqiáo, jiàn chuīyān niǎoniǎo de yānhuǒqì, xīnzhōng wúbǐ ānrán zhīzú, zhǐjué zhè zhǎn lǎochá qíngyùn chúnhòu juànyǒng.',
       viTranslation:

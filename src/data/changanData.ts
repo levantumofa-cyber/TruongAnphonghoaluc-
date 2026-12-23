@@ -356,7 +356,7 @@ export const HSK1_EPISODES: Hsk1Episode[] = [
         vietnamese: 'Y sư · Bác sĩ',
         englishHint: 'Doctor',
         speakerQuote: 'Bùi Chiêu Ly: 府里有好医生吗？(Trong phủ có vị y sư giỏi nào không?)',
-        narration: 'Gieo manh mối đầu tiên về Thái y viện — nơi y nữ Diệp Thanh Dao nắm giữ y án mẫu phi.',
+        narration: 'Gieo manh mối đầu tiên về Thái y viện — nơi y nữ Diệp Thanh Dao nắm giữ y án mẫu hậu.',
         toneRule: 'Cả yī và shēng đều là thanh 1 ngang cao.',
         hotspotLabel: 'Gieo mối Thái y viện',
         strokeKey: '安',

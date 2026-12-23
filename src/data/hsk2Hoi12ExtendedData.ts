@@ -45,7 +45,7 @@ export const HSK2_HOI12_EXTENDED: Hoi1ExtendedData = {
     { hanzi: '也', pinyin: 'yě', meaning: 'Cũng', tip: 'Phó từ đứng ngay trước động từ/tính từ: 今天也是公子的生日！' },
     { hanzi: '吧', pinyin: 'ba', meaning: 'Nhé, nào, đi (trợ từ ngữ khí)', tip: 'Đặt cuối câu tạo lời rủ rê hoặc đề nghị thân mật: 干杯吧！/ 出发吧！' },
     { hanzi: '它', pinyin: 'tā', meaning: 'Nó (chỉ đồ vật, con vật)', tip: 'Đại từ ngôi 3 không dùng cho người: 为什么把官银换成它？' },
-    { hanzi: '男', pinyin: 'nán', meaning: 'Nam, đàn ông', tip: 'Kết hợp 男 + 女 thành 男女朋友 (bạn bè nam nữ).' },
+    { hanzi: '男', pinyin: 'nán', meaning: 'Nam, đàn ông', tip: '男女好友 (bạn bè nam nữ). Chú ý: 男朋友 là bạn trai, 男女朋友 là cặp đôi yêu nhau.' },
     { hanzi: '女', pinyin: 'nǚ', meaning: 'Nữ, phụ nữ', tip: '女将军 (nữ tướng quân Mộ Dung Sương).' },
     { hanzi: '日', pinyin: 'rì', meaning: 'Ngày (văn viết) / Mặt trời', tip: 'Văn bản công văn trang trọng dùng 日 thay 号: 十月十五日.' },
     { hanzi: '去年', pinyin: 'qùnián', meaning: 'Năm ngoái', tip: 'Mốc thời gian quá khứ: 从去年十月十五日开始.' },
@@ -196,7 +196,7 @@ export const HSK2_HOI12_EXTENDED: Hoi1ExtendedData = {
       image: '/assets/aistudio/H_i_12_c_nh_4_e51d5054.webp',
       frameStyle: '3 khung vườn mai đỏ tuyết rơi · Mì trường thọ & Ngũ Mỹ Nhân tề tựu nâng chén',
       narration:
-        'Niềm vui nhân đôi! Ngày sắc phong Khâm sai trùng đúng sinh nhật (生日) Lý Triêu Tu. Giữa khu vườn hoa mai đỏ thắm phủ tuyết trắng, Diệp Thanh Dao bưng bát mì trường thọ nóng hổi cùng túi hương dược mới; Thẩm Thanh Loan, Tô Minh Nguyệt, Bùi Chiêu Ly và Mộ Dung Sương cùng nam nữ bằng hữu (男女朋友) sum vầy nâng chén chúc chàng thượng lộ bình an!',
+        'Niềm vui nhân đôi! Ngày sắc phong Khâm sai trùng đúng sinh nhật (生日) Lý Triêu Tu. Giữa khu vườn hoa mai đỏ thắm phủ tuyết trắng, Diệp Thanh Dao bưng bát mì trường thọ nóng hổi cùng túi hương dược mới; Thẩm Thanh Loan, Tô Minh Nguyệt, Bùi Chiêu Ly và Mộ Dung Sương cùng nam nữ bằng hữu (男女好友) sum vầy nâng chén chúc chàng thượng lộ bình an!',
       vocabFocus: ['也', '生日', '男', '女', '一起', '吧'],
       panels: [
         {
@@ -212,8 +212,8 @@ export const HSK2_HOI12_EXTENDED: Hoi1ExtendedData = {
           panelId: 'h2-h12-p4-2',
           speaker: 'Tô Minh Nguyệt',
           pose: 'Khung trên phải · Nâng chén cụng ly cùng Thẩm Thanh Loan bên tiếng vỗ tay của Bùi Chiêu Ly',
-          hanzi: '长安的男女朋友今天都来祝贺了，我们一起干杯吧！',
-          pinyin: 'Cháng\'ān de nánnǚ péngyou jīntiān dōu lái zhùhè le, wǒmen yìqǐ gānbēi ba!',
+          hanzi: '长安的男女好友今天都来祝贺了，我们一起干杯吧！',
+          pinyin: 'Cháng\'ān de nánnǚ hǎoyǒu jīntiān dōu lái zhùhè le, wǒmen yìqǐ gānbēi ba!',
           vi: 'Bạn bè nam nữ ở Trường An hôm nay đều tới chúc mừng cả rồi, chúng ta cùng cạn chén nào!',
           bubbleAnchor: { left: 53, top: 6, maxWidth: 36, tail: 'bottom-right' },
         },

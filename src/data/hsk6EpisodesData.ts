@@ -267,7 +267,7 @@ const HSK6_HOI_META: Record<
     ],
     grammarSamples: [
       { hanzi: '引水抗旱与洁水防疫相辅相成，绝不能让大旱之后再生瘟疫！', vi: 'Dẫn nước chống hạn và lọc nước phòng dịch hỗ trợ lẫn nhau, tuyệt không để sau đại hạn lại nảy sinh dịch bệnh!' },
-      { hanzi: '结合阶梯水车与清渠工程，既能缓解旱情，又能长远根治水患！', vi: 'Kết hợp guồng nước bậc thang và công trình kênh sạch, vừa giảm nhẹ hạn hán vừa trị tận gốc thủy tai lâu dài!' },
+      { hanzi: '结合阶梯水车与清渠工程，既能缓解旱情，又能长远根治旱患！', vi: 'Kết hợp guồng nước bậc thang và công trình kênh sạch, vừa giảm nhẹ hạn hán vừa trị tận gốc nạn hạn về lâu dài!' },
       { hanzi: '抗旱救灾刻不容缓，朝廷集思广益汇聚了农人与学者的智慧。', vi: 'Chống hạn cứu thiên tai không chậm một khắc, triều đình tập hợp trí tuệ cả nông dân lẫn học giả.' },
     ],
     challenge: {
@@ -322,7 +322,7 @@ const HSK6_HOI_META: Record<
   },
   5: {
     strokeKey: '容',
-    challengeFormulaLabel: '若 + Hành động sai，岂非 + Phản vấn？ | 海纳百川 · 分 biệt 汲取 vs 盲从',
+    challengeFormulaLabel: '若 + Hành động sai，岂非 + Phản vấn？ | 海纳百川 · Phân biệt 汲取 vs 盲从',
     grammar: [
       {
         title: '1. Câu phản vấn sắc bén 岂非… (Há chẳng phải… sao?)',
@@ -372,19 +372,19 @@ const HSK6_HOI_META: Record<
     ],
     grammarSamples: [
       { hanzi: '纵观五年政绩，百姓富足、文教昌盛，成效有目共睹、功勋卓著！', vi: 'Nhìn bao quát chính tích năm năm, bách tính sung túc, văn giáo xương thịnh, hiệu quả ai cũng thấy rõ, công huân trác tuyệt!' },
-      { hanzi: '成绩固然显著，但唯有正视尚存的弊端并加以完善，盛世才能续航！', vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập còn tồn tại để hoàn thiện thì thịnh thế mới bền lâu!' },
+      { hanzi: '成绩固然显著，但唯有正视尚存的弊端、不断完善制度，盛世才能续航！', vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập còn tồn tại và không ngừng hoàn thiện chế độ thì thịnh thế mới bền lâu!' },
       { hanzi: '开辟海上丝绸之路，将让大唐商贸与邦交实现历史性跨越！', vi: 'Mở Con đường Tơ lụa trên biển sẽ giúp thương mại và bang giao Đại Đường thực hiện bước nhảy vọt lịch sử!' },
     ],
     challenge: {
       prompt: 'Tại Hội nghị đánh giá ngũ niên Kết Quyển Thượng (Cảnh 2), Lý Triêu Tu nhắc nhở triều đình không được tự mãn trước thành tựu. Chọn câu chuẩn 固然…但唯有…才能…:',
       options: [
-        '成绩固然显著，但唯有完善尚存的弊端，盛世才能长久续航！',
+        '成绩固然显著，但唯有正视弊端、完善制度，盛世才能长久续航！',
         '成绩固然显著，只要无视弊端，盛世就能长久续航！',
         '纵观成绩显著，莫过于存在弊端所以盛世续航！',
       ],
       correctIndex: 0,
       hints: [
-        'Gợi ý 1: Cặp nhượng bộ tăng tiến 固然…但… thừa nhận thành tích ở vế 1, rồi dùng 唯有…才能… chốt điều kiện hoàn thiện bất cập ở vế 2.',
+        'Gợi ý 1: Cặp nhượng bộ tăng tiến 固然…但… thừa nhận thành tích ở vế 1, rồi dùng 唯有…才能… chốt điều kiện "nhìn thẳng bất cập, hoàn thiện chế độ" ở vế 2.',
         'Gợi ý 2: Lờ đi thiếu sót (无视弊端) đi ngược hoàn toàn tinh thần tự soi sáng của Lý Triêu Tu.',
       ],
       successLine: 'Thông qua Hải Đồ Hải Lục & Khởi hành Nam tuần — Hoàn thành trọn vẹn Quyển Thượng HSK 6 (+40 Danh vọng)!',
@@ -406,16 +406,16 @@ const HSK6_HOI_META: Record<
       },
     ],
     grammarSamples: [
-      { hanzi: '表面上看是海盗肆虐，实质上是渔民因灾失计、被逼无奈！', vi: 'Nhìn bề ngoài là hải tặc hoành hành, nhưng thực chất là ngư dân mất kế sinh nhai vì bão nên bị ép vào bước đường cùng!' },
+      { hanzi: '表面上看是海盗肆虐，实质上是渔民因灾失去生计、被逼无奈！', vi: 'Nhìn bề ngoài là hải tặc hoành hành, nhưng thực chất là ngư dân mất kế sinh nhai vì bão nên bị ép vào bước đường cùng!' },
       { hanzi: '大唐水师乘风破浪，封锁海湾出口，只擒首恶、不伤无辜！', vi: 'Thủy sư Đại Đường cưỡi gió rẽ sóng, phong tỏa lối ra vịnh biển, chỉ bắt đầu sỏ, không hại người vô tội!' },
       { hanzi: '严惩首恶并招抚渔民担任领航员，此举真正做到了标本兼治！', vi: 'Trừng trị nghiêm kẻ cầm đầu và thu dụng ngư dân làm hoa tiêu dẫn tàu, nước đi này thực sự trị cả ngọn lẫn gốc!' },
     ],
     challenge: {
       prompt: 'Trên boong kỳ hạm Nam Hải (Cảnh 3), Lý Triêu Tu phân tích nguyên nhân sâu xa vụ hải tặc Quảng Châu. Chọn câu chuẩn 表面上看…，实质上是…:',
       options: [
-        '表面上看是海盗肆虐，实质上是渔民失计被逼无奈！',
-        '实质上看是海盗肆虐，表面上是渔民失计被逼无奈！',
-        '虽然表面上是海盗肆虐，从而实质上是渔民失计！',
+        '表面上看是海盗肆虐，实质上是渔民失去生计、被逼无奈！',
+        '实质上看是海盗肆虐，表面上是渔民失去生计、被逼无奈！',
+        '虽然表面上是海盗肆虐，从而实质上是渔民失去生计！',
       ],
       correctIndex: 0,
       hints: [

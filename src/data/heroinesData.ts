@@ -9,7 +9,7 @@ export type HeroineId =
 
 export const PROTAGONIST = {
   name: 'Lý Triêu Tu',
-  hanzi: '李昭岫',
+  hanzi: '李朝修',
   courtesyName: 'Vô Trần',
   title: 'Tứ Hoàng tử Đại Đường (Ẩn danh)',
   heirloom: 'Nửa miếng ngọc bội khắc hoa văn mây rồng & cổ thư dẫn lối',

@@ -61,7 +61,7 @@ export const HSK2_HOI4_EXTENDED: Hoi1ExtendedData = {
     { hanzi: '公子最近太累了，要注意身体，好好休息！', vi: 'Công tử dạo này mệt quá rồi, phải giữ gìn sức khỏe, nghỉ ngơi tử tế!' },
     { hanzi: '这味宫廷奇毒，我和魏大夫查得很清楚！', vi: 'Loại kỳ độc cung đình này, thiếp và Ngụy đại phu đã kiểm tra rất rõ rồi!' },
     { hanzi: '你眼睛都红了，快把这碗药吃了，别生病！', vi: 'Mắt công tử đỏ cả lên rồi, mau uống hết bát thuốc này đi, kẻo đổ bệnh!' },
-    { hanzi: '公子写字写得很好，这张解毒方子记真快！', vi: 'Công tử viết chữ rất đẹp, đơn thuốc giải độc này ghi nhớ nhanh thật!' },
+    { hanzi: '公子写字写得很好，这张解毒方子记得真快！', vi: 'Công tử viết chữ rất đẹp, đơn thuốc giải độc này ghi nhớ nhanh thật!' },
   ],
   grammarScenePage: 4,
   challengeFormulaLabel: 'V + 得 + 很 + Adj  ·  V + O + V + 得 + Adj  ·  吃药休息',

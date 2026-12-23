@@ -381,7 +381,7 @@ const HSK4_HOI_META: Record<
       {
         title: '1. Bật mí sự thật với 原来 (Hóa ra / Vốn dĩ)',
         formula: '原来 + Sự thật vừa ngộ ra (thường đi với 才 / 一直)',
-        note: 'Dùng khi phát hiện chân tướng trước đây chưa biết: 原来母妃当年为了保护我，才把玉佩一分为二！',
+        note: 'Dùng khi phát hiện chân tướng trước đây chưa biết: 原来母后当年为了保护我，才把玉佩一分为二！',
       },
       {
         title: '2. Nhấn mạnh bền bỉ 一直 + V + 着 & kết quả 终于…了',
@@ -390,17 +390,17 @@ const HSK4_HOI_META: Record<
       },
     ],
     grammarSamples: [
-      { hanzi: '原来母妃当年为了保护我，才忍痛把龙云玉佩一分为二。', vi: 'Hóa ra mẫu phi năm xưa vì bảo vệ ta mới nén đau bẻ đôi Ngọc Bội Mây Rồng.' },
+      { hanzi: '原来母后当年为了保护我，才忍痛把龙云玉佩一分为二。', vi: 'Hóa ra mẫu hậu năm xưa vì bảo vệ ta mới nén đau bẻ đôi Ngọc Bội Mây Rồng.' },
       { hanzi: '二十年的谜团，今晚终于要彻底揭晓了。', vi: 'Bí ẩn suốt hai mươi năm, đêm nay cuối cùng sắp sáng tỏ hoàn toàn rồi.' },
       { hanzi: '无论你是九品录事还是四皇子，我永远站在你身边。', vi: 'Bất luận chàng là Cửu phẩm Lục sự hay Tứ Hoàng tử, thiếp mãi đứng bên cạnh chàng.' },
     ],
     challenge: {
       prompt:
-        'Tại điện cổ Tây Uyển khi đọc Di chiếu Cố Hoàng hậu (Cảnh 1), Lý Triêu Tu bàng hoàng ngộ ra lý do mẫu phi bẻ đôi Ngọc Bội năm xưa. Chọn câu dùng 原来…才… tự nhiên nhất:',
+        'Tại điện cổ Tây Uyển khi đọc Di chiếu Cố Hoàng hậu (Cảnh 1), Lý Triêu Tu bàng hoàng ngộ ra lý do mẫu hậu bẻ đôi Ngọc Bội năm xưa. Chọn câu dùng 原来…才… tự nhiên nhất:',
       options: [
-        '原来母妃当年为了保护我，才忍痛把龙云玉佩一分为二！',
-        '原来母妃当年因为保护我，所以终于把玉佩一分为二！',
-        '虽然原来母妃保护我，但是把玉佩一分为二！',
+        '原来母后当年为了保护我，才忍痛把龙云玉佩一分为二！',
+        '原来母后当年因为保护我，所以终于把玉佩一分为二！',
+        '虽然原来母后保护我，但是把玉佩一分为二！',
       ],
       correctIndex: 0,
       hints: [
@@ -539,16 +539,16 @@ const HSK4_HOI_META: Record<
     ],
     grammarSamples: [
       { hanzi: '亲笔密信、暗卫短刀全在此处，事实面前你还能怎么狡辩？', vi: 'Thư mật viết tay và đoản đao ám vệ đều ở đây, trước sự thật ngươi còn chối cãi thế nào được?' },
-      { hanzi: '儿臣今日不仅为母妃申冤，更愿与父皇共守万里河山！', vi: 'Nhi thần hôm nay không chỉ minh oan cho mẫu phi, mà còn nguyện cùng Phụ hoàng giữ vạn dặm giang sơn!' },
+      { hanzi: '儿臣今日不仅为母后申冤，更愿与父皇共守万里河山！', vi: 'Nhi thần hôm nay không chỉ minh oan cho mẫu hậu, mà còn nguyện cùng Phụ hoàng giữ vạn dặm giang sơn!' },
       { hanzi: '你的私兵早就被我们全部控制住了！', vi: 'Tư binh của ngươi sớm đã bị chúng ta khống chế sạch cả rồi!' },
     ],
     challenge: {
       prompt:
-        'Giữa Điện Hàm Nguyên lúc phụ tử trùng phùng (Cảnh 4), Lý Triêu Tu tuyên thệ trước Hoàng đế: "Hôm nay nhi thần không chỉ minh oan cho mẫu phi, mà còn nguyện cùng Phụ hoàng giữ vững giang sơn". Chọn câu chuẩn 不仅…更…:',
+        'Giữa Điện Hàm Nguyên lúc phụ tử trùng phùng (Cảnh 4), Lý Triêu Tu tuyên thệ trước Hoàng đế: "Hôm nay nhi thần không chỉ minh oan cho mẫu hậu, mà còn nguyện cùng Phụ hoàng giữ vững giang sơn". Chọn câu chuẩn 不仅…更…:',
       options: [
-        '儿臣今日不仅为母妃申冤，更愿与父皇共守万里河山！',
-        '儿臣今日不仅为母妃申冤，反而愿与父皇共守万里河山！',
-        '儿臣今日宁可为母妃申冤，也不愿共守万里河山！',
+        '儿臣今日不仅为母后申冤，更愿与父皇共守万里河山！',
+        '儿臣今日不仅为母后申冤，反而愿与父皇共守万里河山！',
+        '儿臣今日宁可为母后申冤，也不愿共守万里河山！',
       ],
       correctIndex: 0,
       hints: [
@@ -1346,9 +1346,9 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
         {
           speaker: 'Lý Triêu Tu',
           pose: 'Khung dưới phải · Quốc yến Đại Minh Cung rực đèn cung đình cùng nhạc vũ huy hoàng, khoác triều phục tím sẫm nâng chén ngọc phát sáng mời sứ đoàn',
-          hanzi: '今日大明国宴，请诸位细细品尝大唐的美酒与礼仪！',
-          pinyin: 'Jīnrì Dàmíng guóyàn, qǐng zhūwèi xìxì pǐncháng Dàtáng de měijiǔ yǔ lǐyí!',
-          vi: 'Quốc yến Đại Minh hôm nay, mời chư vị thưởng thức kỹ mỹ tửu và lễ nghi Đại Đường!',
+          hanzi: '今日大明宫国宴，请诸位细细品尝大唐的美酒与礼仪！',
+          pinyin: 'Jīnrì Dàmínggōng guóyàn, qǐng zhūwèi xìxì pǐncháng Dàtáng de měijiǔ yǔ lǐyí!',
+          vi: 'Quốc yến Đại Minh Cung hôm nay, mời chư vị thưởng thức kỹ mỹ tửu và lễ nghi Đại Đường!',
           bubbleAnchor: { left: 54, top: 8, maxWidth: 38, tail: 'bottom-right' },
         },
         {
@@ -1362,7 +1362,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
         {
           speaker: 'Tô Minh Nguyệt',
           pose: 'Khung dưới trái · Vận váy đào viền lông mềm ghé sát Bùi Chiêu Ly trấn an với nụ cười tự tin',
-          hanzi: '放心吧，清瑶已经悄悄换过酒了，就看他们怎么演戏！',
+          hanzi: '放心吧，青瑶已经悄悄换过酒了，就看他们怎么演戏！',
           pinyin: 'Fàngxīn ba, Qīngyáo yǐjīng qiāoqiāo huànguò jiǔ le, jiù kàn tāmen zěnme yǎnxì!',
           vi: 'Yên tâm đi, Thanh Dao đã lặng lẽ đổi rượu rồi, cứ xem chúng diễn trò ra sao!',
           bubbleAnchor: { left: 6, top: 79, maxWidth: 40, tail: 'top-left' },
@@ -1580,9 +1580,9 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
         {
           speaker: 'Lâm Văn Tuân',
           pose: 'Khung trên trái · Bậc lão thần chắp tay cúi mình bảo chứng nhân phẩm và tài năng của Lý Triêu Tu giữa đại điện',
-          hanzi: '老臣愿以性命担保，李尚书忠心为国，完全通过中期考绩！',
-          pinyin: 'Lǎochén yuàn yǐ xìngmìng dānbǎo, Lǐ Shàngshū zhōngxīn wèiguó, wánquán tōngguò zhōngqī kǎojì!',
-          vi: 'Lão thần nguyện lấy tính mạng đảm bảo, Lý Thượng thư trung thành vì nước, hoàn toàn vượt qua khảo hạch giữa kỳ!',
+          hanzi: '老臣愿以性命担保，李尚书忠心为国，顺利通过中期考绩！',
+          pinyin: 'Lǎochén yuàn yǐ xìngmìng dānbǎo, Lǐ Shàngshū zhōngxīn wèiguó, shùnlì tōngguò zhōngqī kǎojì!',
+          vi: 'Lão thần nguyện lấy tính mạng đảm bảo, Lý Thượng thư trung thành vì nước, thuận lợi vượt qua khảo hạch giữa kỳ!',
           bubbleAnchor: { left: 29, top: 7, maxWidth: 26, tail: 'left' },
         },
         {
@@ -1714,9 +1714,9 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
         {
           speaker: 'Lý Triêu Tu',
           pose: 'Khung cuộn tranh trung tâm · Hai hàng nước mắt lăn dài khi nâng cuộn di chiếu lụa vàng trong tay',
-          hanzi: '原来母妃当年为了保护我，才忍痛把龙云玉佩一分为二！',
-          pinyin: 'Yuánlái mǔfēi dāngnián wèile bǎohù wǒ, cái rěntòng bǎ lóngyún yùpèi yìfēnwéi\'èr!',
-          vi: 'Hóa ra mẫu phi năm xưa vì bảo vệ ta mới nén đau bẻ đôi miếng Ngọc Bội Mây Rồng!',
+          hanzi: '原来母后当年为了保护我，才忍痛把龙云玉佩一分为二！',
+          pinyin: 'Yuánlái mǔhòu dāngnián wèile bǎohù wǒ, cái rěntòng bǎ lóngyún yùpèi yìfēnwéi\'èr!',
+          vi: 'Hóa ra mẫu hậu năm xưa vì bảo vệ ta mới nén đau bẻ đôi miếng Ngọc Bội Mây Rồng!',
           bubbleAnchor: { left: 62, top: 75, maxWidth: 30, tail: 'left' },
         },
       ],
@@ -1727,9 +1727,9 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
         {
           speaker: 'Lý Triêu Tu',
           pose: 'Khung cổng tròn ánh trăng bên trái · Xách đèn lồng dẫn Bùi Chiêu Ly và Diệp Thanh Dao bước vào cổ điện Tây Uyển rêu phong',
-          hanzi: '这座荒废二十年的西苑古殿，一定还留着母妃藏下的线索！',
-          pinyin: 'Zhè zuò huāngfèi èrshí nián de Xīyuàn gǔdiàn, yídìng hái liúzhe mǔfēi cángxià de xiànsuǒ!',
-          vi: 'Ngôi cổ điện Tây Uyển bỏ hoang suốt hai mươi năm này nhất định vẫn còn lưu lại manh mối mẫu phi giấu năm xưa!',
+          hanzi: '这座荒废二十年的西苑古殿，一定还留着母后藏下的线索！',
+          pinyin: 'Zhè zuò huāngfèi èrshí nián de Xīyuàn gǔdiàn, yídìng hái liúzhe mǔhòu cángxià de xiànsuǒ!',
+          vi: 'Ngôi cổ điện Tây Uyển bỏ hoang suốt hai mươi năm này nhất định vẫn còn lưu lại manh mối mẫu hậu giấu năm xưa!',
           bubbleAnchor: { left: 6, top: 7, maxWidth: 39, tail: 'bottom-right' },
         },
         {
@@ -1785,9 +1785,9 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
         {
           speaker: 'Lý Triêu Tu',
           pose: 'Khung trên trái, ngai vàng & khung tròn Song Ngọc · Hai nửa Ngọc Bội Mây Rồng khớp khít rực sáng hào quang, thức tỉnh trọn vẹn huyết thống Tứ Hoàng tử',
-          hanzi: '双玉合璧……我不仅要替母妃洗清冤屈，更要守护整个大唐！',
-          pinyin: 'Shuāngyù hébì…… wǒ bùjǐn yào tì mǔfēi xǐqīng yuānqū, gèng yào shǒuhù zhěnggè Dàtáng!',
-          vi: 'Song ngọc hợp bích… ta không chỉ rửa sạch oan khuất cho mẫu phi, mà còn phải bảo vệ cả Đại Đường!',
+          hanzi: '双玉合璧……我不仅要替母后洗清冤屈，更要守护整个大唐！',
+          pinyin: 'Shuāngyù hébì…… wǒ bùjǐn yào tì mǔhòu xǐqīng yuānqū, gèng yào shǒuhù zhěnggè Dàtáng!',
+          vi: 'Song ngọc hợp bích… ta không chỉ rửa sạch oan khuất cho mẫu hậu, mà còn phải bảo vệ cả Đại Đường!',
           bubbleAnchor: { left: 52, top: 7, maxWidth: 40, tail: 'bottom-left' },
         },
         {

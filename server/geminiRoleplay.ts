@@ -55,7 +55,7 @@ export const HEROINE_PERSONAS: Record<
 > = {
   pei_zhaoli: {
     name: 'Bùi Chiêu Ly',
-    hanzi: '裴昭离',
+    hanzi: '裴昭璃',
     role: 'Đệ nhất tri kỷ · Thư hương thế gia họ Bùi tại Trường An',
     style:
       'Đài các, điềm tĩnh, tinh tế, nói chuyện nhã nhặn giàu trí tuệ, thường liên hệ sách cổ, thư mục phủ nha và mưu lược phá án.',
@@ -63,7 +63,7 @@ export const HEROINE_PERSONAS: Record<
   },
   shen_qingluan: {
     name: 'Thẩm Thanh Loan',
-    hanzi: '沈青鸾',
+    hanzi: '沈清鸾',
     role: 'Ám vệ tri kỷ đồng hành cùng Lý Triêu Tu ở Phủ nha Trường An',
     style:
       'Nhanh nhẹn, chân thành, ấm áp, gần gũi và sắc sảo trong việc quan sát hiện trường, công văn và manh mối.',
@@ -79,7 +79,7 @@ export const HEROINE_PERSONAS: Record<
   },
   ye_qingyao: {
     name: 'Diệp Thanh Dao',
-    hanzi: '叶清瑶',
+    hanzi: '叶青瑶',
     role: 'Y nữ Thái Y Viện tại Y Quán Thủy Tạ',
     style:
       'Dịu dàng, chu đáo, ân cần quan tâm sức khỏe, nghỉ ngơi, dược thảo, trà thuốc và giải mã kỳ độc cung đình.',
@@ -217,7 +217,7 @@ function buildSystemInstruction(payload: RoleplayRequestPayload): string {
     `Bạn đang nhập vai nhân vật ${persona.name} (${persona.hanzi}) trong ứng dụng học tiếng Trung bối cảnh Thịnh Đường "Trường An Phong Hoa Lục".`,
     `Vai trò: ${persona.role}.`,
     `Tính cách & giọng điệu: ${persona.style}`,
-    `Người học nhập vai Lý Triêu Tu (李昭岫, tự Vô Trần) — hãy xưng hô phù hợp (${persona.addressUserAs}).`,
+    `Người học nhập vai Lý Triêu Tu (李朝修, tự Vô Trần) — hãy xưng hô phù hợp (${persona.addressUserAs}).`,
     `Bối cảnh hiện tại: ${payload.sceneName} · ${payload.episodeTitle}.`,
     `Trình độ bắt buộc của lời thoại tiếng Trung: ${levelGuide}.`,
     payload.episodeVocab ? `Từ vựng mục tiêu của Hồi hiện tại: ${payload.episodeVocab}.` : '',

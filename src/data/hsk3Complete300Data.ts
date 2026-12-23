@@ -14,7 +14,7 @@ export const HSK3_HOI_WORD_GROUPS: Record<number, Hsk1MasterWord[]> = {
     { hanzi: '放', pinyin: 'fàng', meaning: 'Đặt, để, bỏ vào', tip: '把密件放好 (đặt mật kiện cho ngay ngắn).', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
     { hanzi: '拿', pinyin: 'ná', meaning: 'Cầm, lấy, mang theo', tip: '拿着钦差金牌 (cầm kim bài Khâm sai).', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
     { hanzi: '决定', pinyin: 'juédìng', meaning: 'Quyết định', tip: '我们决定明天出发 (Chúng ta quyết định mai xuất phát).', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
-    { hanzi: '照顾', pinyin: 'zhàogù', meaning: 'Chăm sóc, lo liệu', tip: '把大家的安危照顾好 (Lo liệu chu toàn an nguy mọi người).', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
+    { hanzi: '照顾', pinyin: 'zhàogù', meaning: 'Chăm sóc, lo liệu', tip: '把大家照顾好 (Chăm lo chu toàn cho mọi người).', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
     { hanzi: '担心', pinyin: 'dānxīn', meaning: 'Lo lắng', tip: '别担心，一路上有慕容霜保护 (Đừng lo, dọc đường có Mộ Dung Sương bảo vệ).', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
     { hanzi: '必须', pinyin: 'bìxū', meaning: 'Bắt buộc, nhất định phải', tip: '我们必须加快速度！(Chúng ta bắt buộc phải tăng tốc!).', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
     { hanzi: '先', pinyin: 'xiān', meaning: 'Trước tiên', tip: 'Khởi đầu chuỗi trình tự: 先…，然后…，最后…', tier: 'story', topic: 'Ngữ pháp & Hành trình', hoi: 3 },
@@ -311,7 +311,7 @@ export const HSK3_HOI_WORD_GROUPS: Record<number, Hsk1MasterWord[]> = {
     { hanzi: '顺利', pinyin: 'shùnlì', meaning: 'Thuận lợi, trôi chảy', tip: '一路虽险但最后十分顺利 (Dọc đường tuy hiểm nhưng cuối cùng vô cùng thuận lợi).', tier: 'story', topic: 'Hồi kinh & Giao thông', hoi: 3 },
     { hanzi: '祝贺', pinyin: 'zhùhè', meaning: 'Chúc mừng (trang trọng)', tip: '长安百姓夹道祝贺凯旋 (Bách tính Trường An đứng hai bên chúc mừng khải hoàn).', tier: 'story', topic: 'Hồi kinh & Giao thông', hoi: 3 },
     { hanzi: '感谢', pinyin: 'gǎnxiè', meaning: 'Cảm ơn, biết ơn', tip: '衷心感谢各位一路相助 (Chân thành cảm ơn mọi người giúp đỡ dọc đường).', tier: 'story', topic: 'Hồi kinh & Giao thông', hoi: 3 },
-    { hanzi: '惊喜', pinyin: 'jīngxǐ', meaning: 'Bất ngờ vui mừng', tip: '老官林文洵带来一个大惊喜 (Lão quan Lâm Văn Tuân mang tới một bất ngờ lớn).', tier: 'story', topic: 'Hồi kinh & Giao thông', hoi: 3 },
+    { hanzi: '惊喜', pinyin: 'jīngxǐ', meaning: 'Bất ngờ vui mừng', tip: '老官林文荀带来一个大惊喜 (Lão quan Lâm Văn Tuân mang tới một bất ngờ lớn).', tier: 'story', topic: 'Hồi kinh & Giao thông', hoi: 3 },
     { hanzi: '地铁', pinyin: 'dìtiě', meaning: 'Tàu điện ngầm', tip: '坐地铁去市中心很快 (Đi tàu điện ngầm vào trung tâm rất nhanh).', tier: 'coverage', topic: 'Du lịch & Phương tiện', hoi: 3 },
     { hanzi: '自行车', pinyin: 'zìxíngchē', meaning: 'Xe đạp', tip: '骑自行车上班 (Đạp xe đạp đi làm).', tier: 'coverage', topic: 'Du lịch & Phương tiện', hoi: 3 },
     { hanzi: '火车', pinyin: 'huǒchē', meaning: 'Tàu hỏa', tip: '坐火车去西安旅游 (Đi tàu hỏa du lịch Tây An).', tier: 'coverage', topic: 'Du lịch & Phương tiện', hoi: 3 },
@@ -466,11 +466,11 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Lên Đường Tây Hành Từ Cổng Tây Trường An (Đọc hiểu HSK 3 · Hồi 1)',
       hanziPassage:
-        '清晨的长安西门旌旗招展。李朝修接过五品钦差金牌，决定立刻带队西行。出发前，他把金牌和重要密件放进铁盒里，曹孟灵把西域各驿站的旧账本认真整理好了，叶青瑶也把解毒丸和清热茶包仔细分好交给沈清鸾保管。慕容霜拍着胸脯保证：“别担心，我一定会把这一路的安危照顾好！”大家展开西行地图，商定好计划：先查函谷关驿站，然后去凉州商号，最后直奔玉门关。可刚出城门，一只白鸽送来急报：函谷关驿站的账房昨晚突然起火，大家必须加快速度！',
+        '清晨的长安西门旌旗招展。李朝修接过五品钦差金牌，决定立刻带队西行。出发前，他把金牌和重要密件放进铁盒里，曹孟灵把西域各驿站的旧账本认真整理好了，叶青瑶也把解毒丸和清热茶包仔细分好交给沈清鸾保管。慕容霜拍着胸脯保证：“别担心，这一路我一定会把你们照顾好！”大家展开西行地图，商定好计划：先查函谷关驿站，然后去凉州商号，最后直奔玉门关。可刚出城门，一只白鸽送来急报：函谷关驿站的账房昨晚突然起火，大家必须加快速度！',
       pinyinPassage:
-        'Qīngchén de Cháng\'ān xīmén jīngqí zhāozhǎn. Lǐ Zhāoxiū jiēguò wǔpǐn qīnchāi jīnpái, juédìng lìkè dàiduì xīxíng. Chūfā qián, tā bǎ jīnpái hé zhòngyào mìjiàn fàngjìn tiěhé lǐ, Cáo Mènglíng bǎ Xīyù gè yìzhàn de jiù zhàngběn rènzhēn zhěnglǐ hǎo le, Yè Qīngyáo yě bǎ jiědúwán hé qīngrè chábāo zǐxì fēnhǎo jiāogěi Shěn Qīngluán bǎoguǎn. Mùróng Shuāng pāizhe xiōngpú bǎozhèng: "Bié dānxīn, wǒ yídìng huì bǎ zhè yílù de ānwēi zhàogù hǎo!" Dàjiā zhǎnkāi xīxíng dìtú, shāngdìng hǎo jìhuà: xiān chá Hángǔguān yìzhàn, ránhòu qù Liángzhōu shānghào, zuìhòu zhíbèn Yùménguān. Kě gāng chū chéngmén, yì zhī báigē sònglái jíbào: Hángǔguān yìzhàn de zhàngfáng zuówǎn tūrán qǐhuǒ, dàjiā bìxū jiākuài sùdù!',
+        'Qīngchén de Cháng\'ān xīmén jīngqí zhāozhǎn. Lǐ Zhāoxiū jiēguò wǔpǐn qīnchāi jīnpái, juédìng lìkè dàiduì xīxíng. Chūfā qián, tā bǎ jīnpái hé zhòngyào mìjiàn fàngjìn tiěhé lǐ, Cáo Mènglíng bǎ Xīyù gè yìzhàn de jiù zhàngběn rènzhēn zhěnglǐ hǎo le, Yè Qīngyáo yě bǎ jiědúwán hé qīngrè chábāo zǐxì fēnhǎo jiāogěi Shěn Qīngluán bǎoguǎn. Mùróng Shuāng pāizhe xiōngpú bǎozhèng: "Bié dānxīn, zhè yílù wǒ yídìng huì bǎ nǐmen zhàogù hǎo!" Dàjiā zhǎnkāi xīxíng dìtú, shāngdìng hǎo jìhuà: xiān chá Hángǔguān yìzhàn, ránhòu qù Liángzhōu shānghào, zuìhòu zhíbèn Yùménguān. Kě gāng chū chéngmén, yì zhī báigē sònglái jíbào: Hángǔguān yìzhàn de zhàngfáng zuówǎn tūrán qǐhuǒ, dàjiā bìxū jiākuài sùdù!',
       viTranslation:
-        'Cổng Tây Trường An sáng sớm cờ xí rợp trời. Lý Triêu Tu nhận kim bài Ngũ phẩm Khâm sai, quyết định lập tức dẫn đội Tây Hành. Trước lúc xuất phát, chàng đặt kim bài và mật kiện quan trọng vào hộp sắt, Tào Mạnh Linh chỉnh lý nghiêm túc toàn bộ sổ cũ các dịch trạm Tây Vực, Diệp Thanh Dao cũng chia tỉ mỉ hoàn giải độc và gói trà thanh nhiệt giao Thẩm Thanh Loan giữ. Mộ Dung Sương vỗ ngực cam đoan: "Đừng lo lắng, ta nhất định lo liệu chu toàn an nguy chặng đường này!" Cả đội mở bản đồ Tây Hành thống nhất kế hoạch: trước tiên tra dịch trạm Hàm Cốc Quan, sau đó sang thương hiệu Lương Châu, cuối cùng thẳng tiến Ngọc Môn Quan. Nhưng vừa ra cổng thành, một chú bồ câu trắng mang tới tin khẩn: phòng sổ sách dịch trạm Hàm Cốc Quan tối qua bất ngờ bốc cháy, mọi người bắt buộc phải tăng tốc!',
+        'Cổng Tây Trường An sáng sớm cờ xí rợp trời. Lý Triêu Tu nhận kim bài Ngũ phẩm Khâm sai, quyết định lập tức dẫn đội Tây Hành. Trước lúc xuất phát, chàng đặt kim bài và mật kiện quan trọng vào hộp sắt, Tào Mạnh Linh chỉnh lý nghiêm túc toàn bộ sổ cũ các dịch trạm Tây Vực, Diệp Thanh Dao cũng chia tỉ mỉ hoàn giải độc và gói trà thanh nhiệt giao Thẩm Thanh Loan giữ. Mộ Dung Sương vỗ ngực cam đoan: "Đừng lo lắng, suốt chặng đường này ta nhất định sẽ chăm lo chu toàn cho mọi người!" Cả đội mở bản đồ Tây Hành thống nhất kế hoạch: trước tiên tra dịch trạm Hàm Cốc Quan, sau đó sang thương hiệu Lương Châu, cuối cùng thẳng tiến Ngọc Môn Quan. Nhưng vừa ra cổng thành, một chú bồ câu trắng mang tới tin khẩn: phòng sổ sách dịch trạm Hàm Cốc Quan tối qua bất ngờ bốc cháy, mọi người bắt buộc phải tăng tốc!',
       questions: [
         {
           id: 'hsk3-h1-r1',
@@ -1078,7 +1078,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đối Chiếu Sổ Hai Lớp Tại Quán Dịch Đôn Hoàng (Đọc hiểu HSK 3 · Hồi 6)',
       hanziPassage:
-        '抵达敦煌驿馆，当地官员一开始百般反对查账，提出许多苛刻条件。李朝修毫不退让，亮出金牌要求立刻核对账目。精通数学的曹孟灵把两本账本放在桌上比较，笑着说：“只要把日期和重量对在一起，假账就会彻底露馅！”与此同时，苏明月联系敦煌商会，各家掌柜一致同意联名作证。裴昭璃还在古经洞里查明这枚假印和长安旧案有直接关系。收到长安林文洵老官的密信后，李朝修坚定地说：“只有立刻赶往玉门关，才能一举抓获幕后黑手！”',
+        '抵达敦煌驿馆，当地官员一开始百般反对查账，提出许多苛刻条件。李朝修毫不退让，亮出金牌要求立刻核对账目。精通数学的曹孟灵把两本账本放在桌上比较，笑着说：“只要把日期和重量对在一起，假账就会彻底露馅！”与此同时，苏明月联系敦煌商会，各家掌柜一致同意联名作证。裴昭璃还在古经洞里查明这枚假印和长安旧案有直接关系。收到长安林文荀老官的密信后，李朝修坚定地说：“只有立刻赶往玉门关，才能一举抓获幕后黑手！”',
       pinyinPassage:
         'Dǐdá Dūnhuáng yìguǎn, dāngdì guānyuán yì kāishǐ bǎibān fǎnduì cházhàng, tíchū xǔduō kēkè tiáojiàn. Lǐ Zhāoxiū háobù tuìràng, liàngchū jīnpái yāoqiú lìkè héduì zhàngmù. Jīngtōng shùxué de Cáo Mènglíng bǎ liǎng běn zhàngběn fàng zài zhuōshàng bǐjiào, xiàozhe shuō: "Zhǐyào bǎ rìqī hé zhòngliàng duì zài yìqǐ, jiǎzhàng jiù huì chèdǐ lòuxiàn!" Yǔcǐ tóngshí, Sū Míngyuè liánxì Dūnhuáng shānghuì, gèjiā zhǎngguì yízhì tóngyì liánmíng zuòzhèng. Péi Zhāolí hái zài gǔjīngdòng lǐ chámíng zhè méi jiǎyìn hé Cháng\'ān jiù\'àn yǒu zhíjiē guānxi. Shōudào Cháng\'ān Lín Wénxún lǎoguān de mìxìn hòu, Lǐ Zhāoxiū jiāndìng de shuō: "Zhǐyǒu lìkè gǎnwǎng Yùménguān, cái néng yìjǔ zhuāhuò mùhòu hēishǒu!"',
       viTranslation:
@@ -1364,7 +1364,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     hoi: 9,
     examLabel: '4 Kỹ Năng HSK 3 · Hồi 9/12 (Đường Hầm Cổ Thành · Lặp động từ & 把…当成…)',
     coverageSummary:
-      'Luyện 25 từ HSK 3 Hồi 9 với cấu trúc lặp động từ (看看 / 想想 / 试一试) và 帮 / 救 / 立刻 trong chiến dịch địa đạo giải cứu nhân chứng.',
+      'Luyện 25 từ HSK 3 Hồi 9 với cấu trúc lặp động từ (看看 / 想想 / 试一试) và 帮 / 救 / 立刻 trong chiến dịch địa đạo giải cứu con tin.',
     listening: [
       {
         id: 'hsk3-h9-l1',
@@ -1682,7 +1682,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Phá Bẫy Cầu Gãy & Khải Hoàn Qua Cổng Chu Tước (Đọc hiểu HSK 3 · Hồi 11)',
       hanziPassage:
-        '秋雨绵绵，凯旋队伍经过回京山道时，敏锐的慕容霜发现前方木桥的柱子被人锯断了，如果直接冲过去，大家差点儿连人带车掉进深谷！李朝修将计就计，把一辆空马车推上桥面引诱伏兵现身。伏兵一头撞进包围圈，李朝修笑着反问：“你们不是以为胜券在握吗？”此时程云凌率长安援军及时赶到，顺便护送全队顺利进入朱雀门！长安百姓夹道祝贺，欢呼声响彻云霄。当晚，众人与老官林文洵深夜会意，准备迎接明晨大明宫大朝盛典！',
+        '秋雨绵绵，凯旋队伍经过回京山道时，敏锐的慕容霜发现前方木桥的柱子被人锯断了，如果直接冲过去，大家差点儿连人带车掉进深谷！李朝修将计就计，把一辆空马车推上桥面引诱伏兵现身。伏兵一头撞进包围圈，李朝修笑着反问：“你们不是以为胜券在握吗？”此时程云凌率长安援军及时赶到，顺便护送全队顺利进入朱雀门！长安百姓夹道祝贺，欢呼声响彻云霄。当晚，众人与老官林文荀深夜会意，准备迎接明晨大明宫大朝盛典！',
       pinyinPassage:
         'Qiūyǔ miánmián, kǎixuán duìwǔ jīngguò huíjīng shāndào shí, mǐnruì de Mùróng Shuāng fāxiàn qiánfāng mùqiáo de zhùzi bèi rén jùduàn le, rúguǒ zhíjiē chōng guòqù, dàjiā chàdiǎnr liánrén-dàichē diàojìn shēngǔ! Lǐ Zhāoxiū jiāngjì-jiùjì, bǎ yí liàng kōng mǎchē tuīshàng qiáomiàn yǐnyòu fúbīng xiànshēn. Fúbīng yìtóu zhuàngjìn bāowéiquān, Lǐ Zhāoxiū xiàozhe fǎnwèn: "Nǐmen búshì yǐwéi shèngquàn-zàiwò ma?" Cǐshí Chéng Yúnlíng shuài Cháng\'ān yuánjūn jíshí gǎndào, shùnbiàn hùsòng quánduì shùnlì jìnrù Zhūquèmén! Cháng\'ān bǎixìng jiādào zhùhè, huānhūshēng xiǎngchè yúnxiāo. Dāngwǎn, zhòngrén yǔ lǎoguān Lín Wénxún shēnyè huìyì, zhǔnbèi yíngjiē míngchén Dàmínggōng dàcháo shèngdiǎn!',
       viTranslation:
@@ -1698,9 +1698,9 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
         {
           id: 'hsk3-h11-r2',
           prompt: 'Lý Triêu Tu đã gặp gỡ hội ý cùng ai vào đêm trước phiên đại triều Đại Minh Cung?',
-          options: ['Lão quan Lâm Văn Tuân (林文洵)', 'Chưởng quỹ Đôn Hoàng', 'Lão tướng Ngọc Môn Quan'],
+          options: ['Lão quan Lâm Văn Tuân (林文荀)', 'Chưởng quỹ Đôn Hoàng', 'Lão tướng Ngọc Môn Quan'],
           correctIndex: 0,
-          explanation: '当晚，众人与老官林文洵深夜会意，准备迎接明晨大明宫大朝盛典！',
+          explanation: '当晚，众人与老官林文荀深夜会意，准备迎接明晨大明宫大朝盛典！',
         },
       ],
     },
@@ -1798,7 +1798,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Khải Hoàn Đại Triều Đại Minh Cung & Mở Màn HSK 4 (Đọc hiểu HSK 3 · Hồi 12)',
       hanziPassage:
-        '大明宫晨钟悠扬，百官肃立。李朝修呈上红印密册与丝路实情，为了国家和人民的和平与幸福，彻底肃清了西域贪腐网。皇帝龙颜大悦，当殿宣读圣旨：封李朝修为三品尚书！午后御花园举行盛大庆功宴，裴昭璃、沈清鸾、苏明月、叶青瑶、慕容霜五位红颜齐聚，大家举杯祝贺深厚友谊，品尝甜酸可口的传统佳肴与热腾腾的饺子，仿佛过节日一般欢乐。宴席尾声，林文洵再次轻声提及第二块玉佩的秘密；忽然宫门外响起低沉铜号——外邦使团正进京朝贺，帘后一双熟悉的目光缓缓望来，第四篇《朝堂风云·HSK4》就此拉开帷幕！',
+        '大明宫晨钟悠扬，百官肃立。李朝修呈上红印密册与丝路实情，为了国家和人民的和平与幸福，彻底肃清了西域贪腐网。皇帝龙颜大悦，当殿宣读圣旨：封李朝修为三品尚书！午后御花园举行盛大庆功宴，裴昭璃、沈清鸾、苏明月、叶青瑶、慕容霜五位红颜齐聚，大家举杯祝贺深厚友谊，品尝甜酸可口的传统佳肴与热腾腾的饺子，仿佛过节日一般欢乐。宴席尾声，林文荀再次轻声提及第二块玉佩的秘密；忽然宫门外响起低沉铜号——外邦使团正进京朝贺，帘后一双熟悉的目光缓缓望来，第四篇《朝堂风云·HSK4》就此拉开帷幕！',
       pinyinPassage:
         'Dàmínggōng chénzhōng yōuyáng, bǎiguān sùlì. Lǐ Zhāoxiū chéngshàng hóngyìn mìcè yǔ Sīlù shíqíng, wèile guójiā hé rénmín de hépíng yǔ xìngfú, chèdǐ sùqīng le Xīyù tānfǔwǎng. Huángdì lóngyán dàyuè, dāngdiàn xuāndú shèngzhǐ: fēng Lǐ Zhāoxiū wéi sānpǐn Shàngshū! Wǔhòu Yùhuāyuán jǔxíng shèngdà qìnggōngyàn, Péi Zhāolí, Shěn Qīngluán, Sū Míngyuè, Yè Qīngyáo, Mùróng Shuāng wǔ wèi hóngyán qíjù, dàjiā jǔbēi zhùhè shēnhòu yǒuyì, pǐncháng tiánsuān kěkǒu de chuántǒng jiāyáo yǔ rèténgténg de jiǎozi, fǎngfú guò jiérì yìbān huānlè. Yànxí wěishēng, Lín Wénxún zàicì qīngshēng tíjí dì\'èr kuài yùpèi de mìmì; hūrán gōngmén wài xiǎngqǐ dīchén tónghào — wàibāng shǐtuán zhèng jìnjīng cháohè, liánhòu yì shuāng shúxī de mùguāng huǎnhuǎn wànglái, dìsì piān "Cháotáng Fēngyún · HSK4" jiùcǐ lākāi wéimù!',
       viTranslation:

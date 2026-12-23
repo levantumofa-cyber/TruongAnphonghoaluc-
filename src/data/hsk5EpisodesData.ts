@@ -290,8 +290,8 @@ const HSK5_HOI_META: Record<
     challenge: {
       prompt: 'Khi Diệp Thanh Dao giải độc thành công trong tẩm điện (Cảnh 3), Ngụy Hồng Linh muốn diễn tả "không chỉ cứu tỉnh thánh giá mà bệnh cũ cũng thuyên giảm luôn". Chọn câu chuẩn:',
       options: [
-        '她不仅护住了圣驾，不仅如此，圣上的旧疾也一并缓解了！',
-        '她不仅护住了圣驾，不仅如此，从而圣上的旧疾缓解了！',
+        '她护住了圣驾，不仅如此，圣上的旧疾也一并缓解了！',
+        '她护住了圣驾，不仅如此，从而圣上的旧疾缓解了！',
         '甚至连圣上的旧疾缓解了，不仅如此，护住了圣驾！',
       ],
       correctIndex: 0,
@@ -506,7 +506,7 @@ const HSK5_HOI_META: Record<
       ],
       correctIndex: 0,
       hints: [
-        'Gợi ý 1: Đặt biện pháp kiểm soát (糊名誊录) ở vế trước, rồi nối ด้วย 以免 + điều xấu muốn ngăn chặn (考官偏心).',
+        'Gợi ý 1: Đặt biện pháp kiểm soát (糊名誊录) ở vế trước, rồi nối bằng 以免 + điều xấu muốn ngăn chặn (考官偏心).',
         'Gợi ý 2: Nếu dùng 从而 sẽ biến "giám khảo thiên vị" thành kết quả đạt được — sai ngược nghĩa!',
       ],
       successLine: 'Hưng học thành công! Mở Nữ học viện & phát hiện vụ rút ruột đê Quan Trung qua bài thi thẳng thắn (+35 Danh vọng)!',

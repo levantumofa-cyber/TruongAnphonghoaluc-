@@ -45,9 +45,9 @@ export const HSK3_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Mộ Dung Sương nhận trọng trách bảo vệ đoàn Khâm sai vượt qua vùng biên ải hiểm trở, dặn Thẩm Thanh Loan không cần lo lắng (别担心).',
         dialogue: {
           speaker: 'Mộ Dung Sương',
-          hanzi: '请大家放心，我一定会把这一路的安危照顾好！',
-          pinyin: 'Qǐng dàjiā fàngxīn, wǒ yídìng huì bǎ zhè yílù de ānwēi zhàogù hǎo!',
-          vi: 'Xin mọi người yên tâm, ta nhất định sẽ lo liệu chu toàn an nguy chặng đường này!',
+          hanzi: '请大家放心，这一路我一定会把你们照顾好！',
+          pinyin: 'Qǐng dàjiā fàngxīn, zhè yílù wǒ yídìng huì bǎ nǐmen zhàogù hǎo!',
+          vi: 'Xin mọi người yên tâm, suốt chặng đường này ta nhất định sẽ chăm lo chu toàn cho mọi người!',
         },
       },
       {
