@@ -111,9 +111,12 @@ export function setupPwa() {
 
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
   if (!navigator.serviceWorker.controller) {
-    navigator.serviceWorker.addEventListener('controllerchange', () => warmCache(navigator.serviceWorker.controller), {
-      once: true,
-    });
+    navigator.serviceWorker.addEventListener(
+      'controllerchange',
+      // Wait a little: files still downloading at this moment are not in the list yet.
+      () => window.setTimeout(() => warmCache(navigator.serviceWorker.controller), 3000),
+      { once: true }
+    );
   }
   // After load, so saving the app never competes with the first lesson.
   const register = () => {
