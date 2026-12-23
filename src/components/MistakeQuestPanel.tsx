@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import {
   AlertCircle,
   CheckCircle2,
@@ -90,7 +91,7 @@ export default function MistakeQuestPanel({
       if (!res.ok) {
         throw new Error(data.error || 'Không thể dựng ngoại truyện phá án lúc này.');
       }
-      setQuest(data);
+      setQuest(shuffleChoicesDeep(data));
       setStageIdx(0);
       setWrongCountOnStage(0);
       setSolvedStages({});

@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import {
   BookOpen,
@@ -210,7 +211,7 @@ function SpeechBubbleTail({
 }
 
 export default function Hoi1ExtendedLessonView({
-  data = HSK1_HOI1_EXTENDED,
+  data: rawData = HSK1_HOI1_EXTENDED,
   initialPageIndex = 0,
   speed,
   focusMode,
@@ -231,6 +232,8 @@ export default function Hoi1ExtendedLessonView({
   onSwitchToVN,
   onMasterPhrase,
 }: Hoi1ExtendedLessonViewProps) {
+  // Reorder answer options so the right one is not always first.
+  const data = useMemo(() => shuffleChoicesDeep(rawData), [rawData]);
   const [pageIndex, setPageIndex] = useState<number>(initialPageIndex);
   const [activePanelId, setActivePanelId] = useState<string>(
     data.storyPages[initialPageIndex]?.panels[0]?.panelId ?? '1-1'

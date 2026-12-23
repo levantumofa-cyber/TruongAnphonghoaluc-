@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import {
   BookOpen,
   CheckCircle2,
@@ -47,13 +48,14 @@ function getScrambledIndices(tokens: string[]): number[] {
 }
 
 export default function Hsk1FourSkillsPanel({
-  pack,
+  pack: rawPack,
   hskLevel = 1,
   speed,
   onOpenWriting,
   onMasterPhrase,
   onOpenCoreExam,
 }: Hsk1FourSkillsPanelProps) {
+  const pack = useMemo(() => shuffleChoicesDeep(rawPack), [rawPack]);
   const [skillTab, setSkillTab] = useState<SkillTab>('listening');
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [tutorContext, setTutorContext] = useState<AiTutorContext | null>(null);

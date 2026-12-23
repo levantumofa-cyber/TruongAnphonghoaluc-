@@ -635,7 +635,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
       {
         id: 'hsk6-h6-l1',
         audioHanzi: '纵观五年政绩，百姓富足、文教昌盛，成效有目共睹、功勋卓著！',
-        pinyin: 'Zòngguān wǔnián zhèngjì, bǎixìng fùzú, wénjiào chāngshèng, chéngxiào yǒumù-gòngdǔ, gōngxūn zhuōzhù!',
+        pinyin: 'Zòngguān wǔnián zhèngjì, bǎixìng fùzú, wénjiào chāngshèng, chéngxiào yǒumù-gòngdǔ, gōngxūn zhuózhù!',
         question: 'Ngụy Đồng Trọng dùng động từ 纵观 và tính từ 卓著 để làm nổi bật điều gì?',
         options: [
           'Chỉ nhìn một phường nhỏ trong một ngày',
@@ -648,7 +648,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
       {
         id: 'hsk6-h6-l2',
         audioHanzi: '成绩固然显著，但唯有正视尚存的弊端并加以完善，盛世才能长久续航！',
-        pinyin: 'Chéngjī gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
+        pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
         question: 'Vì sao Lý Triêu Tu không cho phép báo cáo chỉ toàn lời khen tại Hội nghị 5 năm?',
         options: [
           'Vì muốn nhìn thẳng các khuyết điểm còn sót lại (正视弊端) để kịp thời hoàn thiện và giữ đà bền vững',
@@ -678,7 +678,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
         speaker: 'Lý Triêu Tu',
         context: 'Chỉ rõ ba bất cập cần hoàn thiện ngay sau báo cáo thành tựu 5 năm',
         hanzi: '成绩固然显著，但唯有正视弊端并加以完善，盛世才能长久续航！',
-        pinyin: 'Chéngjī gùrán xiǎnzhù, dàn wéiyǒu zhèngshì bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
+        pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
         vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập để hoàn thiện thì thịnh thế mới bền lâu!',
         toneFocus: 'Nhấn liên từ nhượng bộ 固然 (gùrán) và cặp 显著 / 完善.',
       },
@@ -706,7 +706,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
       hanziPassage:
         '大明宫五年考绩大会上，纵观财政、文教、医药与国防各项指标，百姓富足成效有目共睹，诸位重臣皆功勋卓著，人口与粮储亦录得显著增长。然而李朝修严禁粉饰太平，要求清醒评估偏远地区师资与南下驿路滞后的弊端，以制度完善补齐短板。随后苏明月展开彩绘海图，提出将畅通无阻的陆上丝路与崭新的海上丝绸之路对接；慕容霜组建水师护航编队，叶青瑶配齐远航防败血症药箱，开启南巡开港的辽阔宏图。',
       pinyinPassage:
-        'Dàmínggōng wǔnián kǎojì dàhuì shàng, zòngguān cáizhèng, wénjiào, yīyào yǔ guófáng gèxiàng zhǐbiāo, bǎixìng fùzú chéngxiào yǒumù-gòngdǔ, zhūwèi zhòngchén jiē gōngxūn zhuōzhù, rénkǒu yǔ liángchǔ yì lùdé xiǎnzhù zēngzhǎng. Rán\'ér Lǐ Zhāoxiū yánjìn fěnshì tàipíng, yāoqiú qīngxǐng pínggū piānyuǎn dìqū shīzī yǔ nánxià yìlù zhìhòu de bìduān, yǐ zhìdù wánshàn bǔqí duǎnbǎn. Suíhòu Sū Míngyuè zhǎnkāi cǎihuì hǎitú, tíchū jiāng chàngtōng-wúzǔ de lùshàng sīlù yǔ zhǎnxīn de Hǎishàng Sīchóuzhīlù duìjiē; Mùróng Shuāng zǔjiàn shuǐshī hùháng biānduì, Yè Qīngyáo pèiqí yuǎnháng fáng bàixuèzhèng yàoxiāng, kāiqǐ nánxún kāigǎng de liáokuò hóngtú.',
+        'Dàmínggōng wǔnián kǎojì dàhuì shàng, zòngguān cáizhèng, wénjiào, yīyào yǔ guófáng gèxiàng zhǐbiāo, bǎixìng fùzú chéngxiào yǒumù-gòngdǔ, zhūwèi zhòngchén jiē gōngxūn zhuózhù, rénkǒu yǔ liángchǔ yì lùdé xiǎnzhù zēngzhǎng. Rán\'ér Lǐ Zhāoxiū yánjìn fěnshì tàipíng, yāoqiú qīngxǐng pínggū piānyuǎn dìqū shīzī yǔ nánxià yìlù zhìhòu de bìduān, yǐ zhìdù wánshàn bǔqí duǎnbǎn. Suíhòu Sū Míngyuè zhǎnkāi cǎihuì hǎitú, tíchū jiāng chàngtōng-wúzǔ de lùshàng sīlù yǔ zhǎnxīn de Hǎishàng Sīchóuzhīlù duìjiē; Mùróng Shuāng zǔjiàn shuǐshī hùháng biānduì, Yè Qīngyáo pèiqí yuǎnháng fáng bàixuèzhèng yàoxiāng, kāiqǐ nánxún kāigǎng de liáokuò hóngtú.',
       viTranslation:
         'Tại đại hội đánh giá 5 năm ở Đại Minh Cung, nhìn bao quát các chỉ tiêu tài chính, văn giáo, y dược và quốc phòng, thành tựu dân giàu ai cũng thấy rõ, các đại thần đều công huân trác tuyệt, dân số và kho lương cũng ghi nhận tăng trưởng rõ rệt. Thế nhưng Lý Triêu Tu nghiêm cấm tô hồng thực tế, yêu cầu đánh giá tỉnh táo các bất cập về giáo viên vùng xa và tuyến trạm dịch phía Nam chậm trễ để hoàn thiện thể chế, lấp đầy chỗ khuyết. Tiếp đó Tô Minh Nguyệt trải hải đồ màu đề xuất kết nối Con đường Tơ lụa trên bộ đang thông suốt với Con đường Tơ lụa trên biển mới mẻ; Mộ Dung Sương lập hạm đội thủy sư hộ tống, Diệp Thanh Dao chuẩn bị đủ tủ thuốc viễn dương phòng bệnh biển, mở ra đại đồ Nam tuần khai cảng mênh mông.',
       questions: [
@@ -739,7 +739,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
         id: 'hsk6-h6-w1',
         promptVi: 'Sắp xếp câu báo cáo 纵观: "Nhìn bao quát thành tựu năm năm, hiệu quả ai cũng thấy rõ, công huân trác tuyệt."',
         targetHanzi: '纵观五年政绩，成效有目共睹，功勋卓著。',
-        pinyin: 'Zòngguān wǔnián zhèngjì, chéngxiào yǒumù-gòngdǔ, gōngxūn zhuōzhù.',
+        pinyin: 'Zòngguān wǔnián zhèngjì, chéngxiào yǒumù-gòngdǔ, gōngxūn zhuózhù.',
         tokens: ['纵观', '五年政绩，', '成效有目共睹，', '功勋卓著。'],
         focusChars: ['纵', '卓', '弊'],
       },
@@ -747,7 +747,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
         id: 'hsk6-h6-w2',
         promptVi: 'Sắp xếp câu cầu tiến Hồi 6: "Thành tích tuy rõ rệt nhưng vẫn cần nhìn thẳng vào bất cập để hoàn thiện."',
         targetHanzi: '成绩固然显著，仍需正视弊端并加以完善。',
-        pinyin: 'Chéngjī gùrán xiǎnzhù, réngxū zhèngshì bìduān bìng jiāyǐ wánshàn.',
+        pinyin: 'Chéngjì gùrán xiǎnzhù, réngxū zhèngshì bìduān bìng jiāyǐ wánshàn.',
         tokens: ['成绩固然显著，', '仍需正视', '弊端', '并加以完善。'],
         focusChars: ['显', '善', '航'],
       },

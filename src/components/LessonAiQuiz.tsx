@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import { CheckCircle2, Headphones, Loader2, RotateCcw, Sparkles, Trophy, Volume2, XCircle } from 'lucide-react';
 import type { SpeechSpeed } from '../data/changanData';
 import { ancientSfx } from '../utils/ancientSound';
@@ -92,7 +93,7 @@ export default function LessonAiQuiz({
       if (!res.ok || !Array.isArray(data.questions) || data.questions.length === 0) {
         throw new Error(data.error || 'AI chưa ra được đề. Bạn thử lại nhé.');
       }
-      setQuiz({ titleVi: data.titleVi || 'Đề luyện AI', questions: data.questions });
+      setQuiz({ titleVi: data.titleVi || 'Đề luyện AI', questions: shuffleChoicesDeep(data.questions) });
       setIndex(0);
       setPicked(null);
       setScore(0);

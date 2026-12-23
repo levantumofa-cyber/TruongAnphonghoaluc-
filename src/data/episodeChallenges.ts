@@ -1,4 +1,5 @@
 import type { HeroineId } from './heroinesData';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import type { ScriptEpisodeBible } from './scriptBibleTypes';
 
 export interface EpisodeDialogueLine {
@@ -396,6 +397,10 @@ export function registerEpisodeChallengeResolver(resolver: EpisodeChallengeResol
 }
 
 export function getEpisodeChallenge(episodeId: number): EpisodeChallenge {
+  return shuffleChoicesDeep(findEpisodeChallenge(episodeId));
+}
+
+function findEpisodeChallenge(episodeId: number): EpisodeChallenge {
   const own = EPISODE_CHALLENGES[episodeId];
   if (own) return own;
   for (const resolve of levelChallengeResolvers) {

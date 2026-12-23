@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import {
   Award,
   BookOpen,
@@ -106,7 +107,7 @@ export default function CoreBundleExamHub({
   }, [passedExamIds]);
 
   const chapter = useMemo(() => getCoreChapterByHoi(selectedHoi), [selectedHoi]);
-  const exam = useMemo(() => getCoreExamByHoi(selectedHoi), [selectedHoi]);
+  const exam = useMemo(() => shuffleChoicesDeep(getCoreExamByHoi(selectedHoi)), [selectedHoi]);
   const gate = useMemo(
     () => evaluateChapterExamGate(selectedHoi, completedSkillMap),
     [selectedHoi, completedSkillMap]

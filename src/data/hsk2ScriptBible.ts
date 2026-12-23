@@ -855,7 +855,7 @@ export const HSK2_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         dialogue: {
           speaker: 'Bùi Chiêu Ly',
           hanzi: '船舱底下果然有暗格，还掉了一块校场铜牌！',
-          pinyin: 'Chuáncāng dǐxia guǒrán yǒu àngé, hái diào le yí kuài xiàochǎng tóngpái!',
+          pinyin: 'Chuáncāng dǐxia guǒrán yǒu àngé, hái diào le yí kuài jiàochǎng tóngpái!',
           vi: 'Dưới khoang thuyền quả nhiên có ngăn bí mật, lại còn rơi một tấm thẻ đồng thao trường!',
         },
       },
@@ -881,7 +881,7 @@ export const HSK2_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         dialogue: {
           speaker: 'Mộ Dung Sương',
           hanzi: '明天校场有蹴鞠大会，我们去查清谁在暗中接应！',
-          pinyin: 'Míngtiān xiàochǎng yǒu cùjū dàhuì, wǒmen qù cháqīng shéi zài ànzhōng jiēyìng!',
+          pinyin: 'Míngtiān jiàochǎng yǒu cùjū dàhuì, wǒmen qù cháqīng shéi zài ànzhōng jiēyìng!',
           vi: 'Ngày mai thao trường có hội Xúc cúc, chúng ta tới tra rõ ai đang tiếp ứng trong bóng tối!',
         },
       },
