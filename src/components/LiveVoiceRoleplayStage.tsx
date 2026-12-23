@@ -40,7 +40,7 @@ interface LiveVoiceRoleplayStageProps {
   activeArc: 'hsk1' | 'hsk2' | 'hsk3' | 'hsk4' | 'hsk5' | 'hsk6';
   episode: Hsk1Episode;
   activeHeroine: HeroineProfile;
-  activeScene: TangSceneAsset;
+  activeScene: Pick<TangSceneAsset, 'name'>;
   backdropUrl: string;
   portraitUrl: string;
   activeBond: number;

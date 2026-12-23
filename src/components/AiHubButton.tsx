@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Sparkles, X } from 'lucide-react';
+import ThuDongAvatar from './ThuDongAvatar';
 
 export interface AiHubItem {
   key: string;
@@ -72,7 +73,7 @@ export default function AiHubButton({ groups }: { groups: AiHubGroup[] }) {
           <div className="h-1.5 bg-[repeating-linear-gradient(90deg,#8E2323_0_10px,#C9A24A_10px_14px)] sm:rounded-t-[14px]" aria-hidden="true" />
           <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-1">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-hanzi inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#8E2323] text-base text-[#FFE9C2]">童</span>
+              <ThuDongAvatar pose="vui" crop="nguoi" className="h-16 w-16" />
               <div className="min-w-0">
                 <p className="text-sm font-black text-[#1F120A]">Thư đồng AI</p>
                 <p className="text-xs text-[#5C3A21]">Hôm nay muốn luyện gì?</p>
@@ -129,7 +130,7 @@ export default function AiHubButton({ groups }: { groups: AiHubGroup[] }) {
           open ? 'bg-[#1F120A] text-[#FFF3D6]' : 'bg-[#8E2323] text-[#FFF3D6] hover:bg-[#721B1B]'
         }`}
       >
-        <span className="font-hanzi inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#FFF3D6] text-base text-[#8E2323]">童</span>
+        <ThuDongAvatar pose="vui" className="h-11 w-11 rounded-full bg-[#FFF3D6]" />
         <span className="hidden sm:inline text-sm font-bold whitespace-nowrap">Thư đồng AI</span>
         <Sparkles className="hidden sm:block h-4 w-4 text-[#FFD166]" aria-hidden="true" />
       </button>

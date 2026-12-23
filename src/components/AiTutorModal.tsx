@@ -10,6 +10,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import ThuDongAvatar from './ThuDongAvatar';
 import type { SpeechSpeed } from '../data/changanData';
 import { speakChinese } from '../utils/speech';
 import { readApiJson } from '../utils/apiJson';
@@ -285,7 +286,7 @@ export default function AiTutorModal({ context, speed, onClose }: AiTutorModalPr
 
           {isLoading && (
             <div className="flex items-center gap-2 text-xs font-semibold text-[#7A5124] px-1">
-              <Loader2 className="w-4 h-4 animate-spin text-[#B84233]" />
+              <ThuDongAvatar pose="suynghi" className="h-10 w-10 motion-safe:animate-pulse" />
               <span>Gia sư AI đang soạn câu trả lời...</span>
             </div>
           )}

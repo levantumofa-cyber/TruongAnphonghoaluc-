@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import ThuDongAvatar, { type ThuDongPose } from './ThuDongAvatar';
 import { loadSrsState } from '../utils/srsEngine';
 import type { MistakeRecord } from '../utils/studioEngine';
 
@@ -50,9 +51,11 @@ export default function ThuDongGuide({
   const weakWords = Array.from(new Set(courseMistakes.map((m) => m.correctOption))).slice(0, 3);
 
   let line: ReactNode = defaultTip;
+  let pose: ThuDongPose = 'vui';
   let action: { label: string; onClick: () => void } | null = null;
 
   if (courseMistakes.length > 0) {
+    pose = 'nhac';
     line = (
       <>
         Con hay nhầm <strong className="text-[#8E2323]">{courseMistakes.length} câu</strong>
@@ -75,6 +78,7 @@ export default function ThuDongGuide({
     );
     action = { label: 'Ôn lỗi ngay', onClick: onReviewMistakes };
   } else if (srsDue > 0 && onOpenSrs) {
+    pose = 'nhac';
     line = (
       <>
         Có <strong className="text-[#8E2323]">{srsDue} thẻ nhớ</strong> đến hạn ôn hôm nay. Ôn đúng hạn giúp
@@ -83,6 +87,7 @@ export default function ThuDongGuide({
     );
     action = { label: 'Ôn thẻ đến hạn', onClick: onOpenSrs };
   } else if (episodeCompleted && nextEpisodeTitle && onNextEpisode) {
+    pose = 'khen';
     line = (
       <>
         Hồi này đã xong. Sẵn sàng sang <strong className="text-[#8E2323]">{nextEpisodeTitle}</strong>?
@@ -93,12 +98,10 @@ export default function ThuDongGuide({
 
   return (
     <div data-testid="thu-dong-guide" className="flex min-w-0 flex-1 items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="font-hanzi grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-[#C88A2E] bg-[#1F120A] text-base text-[#F5CF76] shadow-[0_2px_6px_rgba(59,36,22,0.3)]"
-      >
-        童
-      </span>
+      <ThuDongAvatar
+        pose={pose}
+        className="h-14 w-14 rounded-full border-2 border-[#C88A2E] bg-[#F6E3B8] shadow-[0_2px_6px_rgba(59,36,22,0.3)]"
+      />
       <p className="min-w-0 text-xs sm:text-sm text-[#4A301F]">
         <strong className="text-[#1F120A]">Thư đồng nhắc:</strong> {line}
       </p>

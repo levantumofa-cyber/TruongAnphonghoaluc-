@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { shuffleChoicesDeep } from '../utils/shuffleChoices';
-import { CheckCircle2, Headphones, Loader2, RotateCcw, Sparkles, Trophy, Volume2, XCircle } from 'lucide-react';
+import { CheckCircle2, Headphones, Loader2, RotateCcw, Sparkles, Volume2, XCircle } from 'lucide-react';
+import ThuDongAvatar from './ThuDongAvatar';
 import type { SpeechSpeed } from '../data/changanData';
 import { ancientSfx } from '../utils/ancientSound';
 import { speakChinese } from '../utils/speech';
@@ -270,7 +271,11 @@ export default function LessonAiQuiz({
       {quiz && finished && (
         <div className="mt-4 rounded-xl bg-[#2B1A12] text-[#FFF3D6] p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Trophy className="w-8 h-8 text-[#FFD166]" />
+            <ThuDongAvatar
+              pose={score >= Math.ceil(quiz.questions.length * 0.8) ? 'khen' : 'nhac'}
+              crop="nguoi"
+              className="h-20 w-20"
+            />
             <div>
               <p className="text-lg font-bold">
                 {score}/{quiz.questions.length} câu đúng
