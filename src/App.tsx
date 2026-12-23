@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, lazy, Suspense } from 'react';
 import { Cloud, CloudCheck, Coffee, Download, Eye, EyeOff, Loader2, LogOut, MessageCircle, Pause, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import type { ExploreTab } from './components/ExploreDrawer';
 import type { TeaPlanActionType } from './components/TeaStovePlannerModal';
@@ -9,6 +9,8 @@ import { useFirebase } from './contexts/FirebaseContext';
 import { HSK1_EPISODES, type SpeechSpeed } from './data/changanData';
 import BrocadePouchMenu from './components/BrocadePouchMenu';
 import AiHubButton from './components/AiHubButton';
+import InstallAppBanner from './components/InstallAppBanner';
+import { getInstallState, promptInstall, subscribeInstall } from './utils/pwa';
 import { getCanh, type CanhInfo, type CanhPhase } from './utils/canhGio';
 import { PROTAGONIST, getHeroineById, type HeroineId } from './data/heroinesData';
 
@@ -18,6 +20,7 @@ const TeaStovePlannerModal = lazy(() => import('./components/TeaStovePlannerModa
 const WritingModal = lazy(() => import('./components/WritingModal'));
 const AiSelectionExplainer = lazy(() => import('./components/AiSelectionExplainer'));
 const JournalModal = lazy(() => import('./components/JournalModal'));
+const InstallAppGuide = lazy(() => import('./components/InstallAppGuide'));
 import type { ScriptHskLevel } from './data/scriptBibleTypes';
 import {
   findLoadedEpisode,
@@ -140,6 +143,12 @@ export default function App() {
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
   const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
   const [journalOpen, setJournalOpen] = useState<boolean>(false);
+  const install = useSyncExternalStore(subscribeInstall, getInstallState);
+  const [installGuideOpen, setInstallGuideOpen] = useState<boolean>(false);
+  const handleInstallApp = () => {
+    if (install.canPrompt) void promptInstall();
+    else setInstallGuideOpen(true);
+  };
   const [practiceRequest, setPracticeRequest] = useState<number>(0);
   const [exploreOpen, setExploreOpen] = useState<boolean>(false);
   const [exploreTab, setExploreTab] = useState<ExploreTab>('heroines');
@@ -726,6 +735,18 @@ export default function App() {
                   testId: 'open-journal-btn',
                   onClick: () => setJournalOpen(true),
                 },
+                ...(install.installed
+                  ? []
+                  : [
+                      {
+                        key: 'install',
+                        glyph: '装',
+                        label: 'Cài app vào máy',
+                        hint: 'Mở nhanh, xem lại bài khi mất mạng',
+                        testId: 'install-app-btn',
+                        onClick: handleInstallApp,
+                      },
+                    ]),
               ]}
               footer={
                   <div data-testid="ta-course-topbar" className="flex flex-col items-start gap-2">
@@ -1211,6 +1232,15 @@ export default function App() {
               onRecordMistake={handleRecordMistake}
               onEarnReputation={handleEarnReputation}
             />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {mode === 'main' && <InstallAppBanner install={install} onInstall={handleInstallApp} />}
+      {installGuideOpen && (
+        <ErrorBoundary scopeLabel="InstallAppGuide" onReset={() => setInstallGuideOpen(false)}>
+          <Suspense fallback={null}>
+            <InstallAppGuide onClose={() => setInstallGuideOpen(false)} />
           </Suspense>
         </ErrorBoundary>
       )}

@@ -599,3 +599,22 @@ dialog.ta-native-dialog::backdrop {
 .ta-canh[data-canh='dusk'] #storyComicContainer {
   box-shadow: 0 0 0 1px rgba(222, 120, 60, 0.2), 0 18px 48px rgba(222, 120, 60, 0.22);
 }
+
+/* Install banner and guide (PWA) */
+.ta-install-banner {
+  animation: ta-install-rise 0.35s ease-out;
+}
+@keyframes ta-install-rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.ta-install-guide,
+.ta-install-guide::backdrop {
+  overscroll-behavior: contain;
+}
+.ta-install-guide::backdrop {
+  overflow: hidden;
+  background: rgb(31 18 10 / 0.65);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ta-install-banner { animation: none; }
+}
