@@ -10,6 +10,7 @@ import { HSK1_EPISODES, type SpeechSpeed } from './data/changanData';
 import BrocadePouchMenu from './components/BrocadePouchMenu';
 import AiHubButton from './components/AiHubButton';
 import InstallAppBanner from './components/InstallAppBanner';
+import PlacementInvite from './components/PlacementInvite';
 import { getInstallState, promptInstall, subscribeInstall } from './utils/pwa';
 import { getCanh, type CanhInfo, type CanhPhase } from './utils/canhGio';
 import { PROTAGONIST, getHeroineById, type HeroineId } from './data/heroinesData';
@@ -21,15 +22,19 @@ const WritingModal = lazy(() => import('./components/WritingModal'));
 const AiSelectionExplainer = lazy(() => import('./components/AiSelectionExplainer'));
 const JournalModal = lazy(() => import('./components/JournalModal'));
 const InstallAppGuide = lazy(() => import('./components/InstallAppGuide'));
+const PlacementTestModal = lazy(() => import('./components/PlacementTestModal'));
 import type { ScriptHskLevel } from './data/scriptBibleTypes';
 import {
+  EPISODES_PER_HSK_LEVEL,
   findLoadedEpisode,
+  firstEpisodeIdForLevel,
   getLoadedHskLevel,
   hskLevelForEpisodeId,
   hskLevelFromArc,
   isHskLevelReady,
   loadHskLevel,
   useHskLevelsVersion,
+  type AnyHskLevel,
 } from './data/hskLevelBundles';
 import {
   addHeroineBond,
@@ -60,6 +65,7 @@ import {
   saveProgress,
   type PersistedProgress,
 } from './utils/storage';
+import { closePlacementInvite, isPlacementInviteClosed, loadPlacementRecord } from './utils/placementTest';
 import { loadTtsMode, saveTtsMode, type TtsEngineMode } from './utils/speech';
 import {
   addMistakeRecord,
@@ -143,6 +149,20 @@ export default function App() {
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
   const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
   const [journalOpen, setJournalOpen] = useState<boolean>(false);
+  const [placementOpen, setPlacementOpen] = useState<boolean>(false);
+  // Stays mounted after the first opening, so closing by accident keeps the answers.
+  const [placementMounted, setPlacementMounted] = useState<boolean>(false);
+  const [placementInviteClosed, setPlacementInviteClosed] = useState<boolean>(
+    () => isPlacementInviteClosed() || loadPlacementRecord() !== null
+  );
+  const openPlacement = () => {
+    setPlacementMounted(true);
+    setPlacementOpen(true);
+  };
+  const dismissPlacementInvite = () => {
+    closePlacementInvite();
+    setPlacementInviteClosed(true);
+  };
   const install = useSyncExternalStore(subscribeInstall, getInstallState);
   const [installGuideOpen, setInstallGuideOpen] = useState<boolean>(false);
   const handleInstallApp = () => {
@@ -498,6 +518,34 @@ export default function App() {
     );
   };
 
+  const completedCount =
+    completedEpisodeIds.length +
+    completedHsk2EpisodeIds.length +
+    completedHsk3EpisodeIds.length +
+    completedHsk4EpisodeIds.length +
+    completedHsk5EpisodeIds.length +
+    completedHsk6EpisodeIds.length;
+
+  /** Opens the first unfinished episode of the level the placement test recommends. */
+  const handleStartPlacedLevel = (level: AnyHskLevel) => {
+    const done = new Set([
+      ...completedEpisodeIds,
+      ...completedHsk2EpisodeIds,
+      ...completedHsk3EpisodeIds,
+      ...completedHsk4EpisodeIds,
+      ...completedHsk5EpisodeIds,
+      ...completedHsk6EpisodeIds,
+    ]);
+    const first = firstEpisodeIdForLevel(level);
+    const ids = Array.from({ length: EPISODES_PER_HSK_LEVEL }, (_, i) => first + i);
+    handleSelectEpisode(ids.find((id) => !done.has(id)) ?? first);
+    setMode('main');
+    dismissPlacementInvite();
+    setPlacementOpen(false);
+    setPlacementMounted(false);
+    window.scrollTo({ top: 0 });
+  };
+
   const handleEarnReputation = (delta: number) => {
     setReputation((prev) => prev + delta);
   };
@@ -727,6 +775,14 @@ export default function App() {
                 </>
               }
               items={[
+                {
+                  key: 'placement',
+                  glyph: '考',
+                  label: 'Kiểm tra đầu vào',
+                  hint: 'Xem nên học từ cấp HSK nào',
+                  testId: 'open-placement-btn',
+                  onClick: openPlacement,
+                },
                 {
                   key: 'journal',
                   glyph: '记',
@@ -984,6 +1040,9 @@ export default function App() {
       )}
       {/* Main Workspace: Finalized Option 1 (Main) & Option 2 (Hội Thoại 1:1 Visual Novel) */}
       <main className="flex-1 px-3 sm:px-6 pt-2 pb-20 sm:py-4">
+        {mode === 'main' && completedCount === 0 && !placementInviteClosed && (
+          <PlacementInvite onStart={openPlacement} onClose={dismissPlacementInvite} />
+        )}
         <ErrorBoundary
           scopeLabel={mode === 'main' ? 'OptionOneSplitScreen' : 'OptionTwoVisualNovel'}
           onReset={() => setMode('main')}
@@ -1027,6 +1086,7 @@ export default function App() {
               onChangeSpeed={setSpeed}
               onSelectArc={handleSelectArc}
               onSelectEpisode={handleSelectEpisode}
+              onOpenPlacement={openPlacement}
               onCompleteEpisode={handleCompleteEpisode}
               onRecordMistake={handleRecordMistake}
               onMarkMistakeReviewed={handleMarkMistakeReviewed}
@@ -1231,6 +1291,19 @@ export default function App() {
               onClose={() => setJournalOpen(false)}
               onRecordMistake={handleRecordMistake}
               onEarnReputation={handleEarnReputation}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {placementMounted && (
+        <ErrorBoundary scopeLabel="PlacementTestModal" onReset={() => setPlacementMounted(false)}>
+          <Suspense fallback={null}>
+            <PlacementTestModal
+              isOpen={placementOpen}
+              onClose={() => setPlacementOpen(false)}
+              onFinished={dismissPlacementInvite}
+              onStartLevel={handleStartPlacedLevel}
             />
           </Suspense>
         </ErrorBoundary>

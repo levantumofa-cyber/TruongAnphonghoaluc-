@@ -20,6 +20,7 @@ interface ChangAnWardMapProps {
   nextId: number | null;
   onSelectEpisode: (id: number) => void;
   onSelectArc: (arc: ArcId) => void;
+  onOpenPlacement?: () => void;
 }
 
 const ARCS: ArcId[] = ['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6'];
@@ -51,6 +52,7 @@ export default function ChangAnWardMap({
   nextId,
   onSelectEpisode,
   onSelectArc,
+  onOpenPlacement,
 }: ChangAnWardMapProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -263,6 +265,22 @@ export default function ChangAnWardMap({
                 <span className="ml-1 font-sans font-bold">Cổng Minh Đức</span>
               </span>
             </div>
+            {onOpenPlacement && (
+              <p className="mt-3 text-center text-sm text-[#4A301F]">
+                Chưa biết nên học cấp nào?{' '}
+                <button
+                  type="button"
+                  data-testid="ward-map-placement-btn"
+                  onClick={() => {
+                    setOpen(false);
+                    onOpenPlacement();
+                  }}
+                  className="min-h-9 cursor-pointer font-bold text-[#8E2323] underline underline-offset-4 hover:text-[#1F120A]"
+                >
+                  Làm bài kiểm tra đầu vào
+                </button>
+              </p>
+            )}
           </div>
         </div>
       )}
