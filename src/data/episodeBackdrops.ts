@@ -12,9 +12,9 @@ type BackdropRow = [name: string, ambientType: EpisodeBackdrop['ambientType'], a
 
 /**
  * One row per Hồi, in order. The picture of row n is /assets/backdrops/hsk{level}-hoi{n}.webp.
- * Levels without rows, and null rows, keep the four shared scenes in worldAssets.ts.
+ * Levels without rows keep the four shared scenes in worldAssets.ts.
  */
-const BACKDROP_ROWS: Partial<Record<number, (BackdropRow | null)[]>> = {
+const BACKDROP_ROWS: Partial<Record<number, BackdropRow[]>> = {
   3: [
     ['Cổng thành Tây Trường An', 'none', 'Sương sớm trước giờ lên đường'],
     ['Ải Hàm Cốc Quan', 'leaves', 'Lá thu trong hẻm núi'],
@@ -63,8 +63,7 @@ const BACKDROP_ROWS: Partial<Record<number, (BackdropRow | null)[]>> = {
     ['Kênh dẫn nước Quan Trung', 'none', 'Nắng gắt đồng hạn'],
     ['Đài quan thiên Trường An', 'none', 'Dải ngân hà đêm hè'],
     ['Chính điện Đại Minh Cung', 'none', 'Nắng chiều trong điện'],
-    // The first picture had a real-world sea map with dashed lines on the wall; waiting for a redraw.
-    null,
+    ['Sảnh Nghị Chính', 'none', 'Nắng sớm bên tranh biển'],
     ['Thương cảng Quảng Châu', 'none', 'Gió biển nhiệt đới'],
     ['Hồ Nguyệt Nha Tuyền', 'none', 'Trăng trên cồn cát'],
     ['Vườn Hữu Nghị Vạn Quốc', 'none', 'Sáng trong bên hồ'],
