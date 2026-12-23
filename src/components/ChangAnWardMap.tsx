@@ -130,7 +130,7 @@ export default function ChangAnWardMap({
   };
 
   return (
-    <div ref={rootRef} className="relative flex items-center gap-1 min-w-0">
+    <div ref={rootRef} className="relative flex flex-1 xl:flex-none items-center gap-1 min-w-0">
       <button
         type="button"
         data-testid="prev-episode-btn"
@@ -150,7 +150,7 @@ export default function ChangAnWardMap({
           ancientSfx.playPanelRustle();
           setOpen((v) => !v);
         }}
-        className="group inline-flex min-w-0 items-center gap-2 rounded-xl border border-[#3B2416]/30 bg-[#1F120A] pl-1.5 pr-2.5 py-1 text-left text-[#FFF3D6] hover:bg-[#2C1B12] cursor-pointer"
+        className="group inline-flex flex-1 sm:flex-none min-w-0 items-center gap-2 rounded-xl border border-[#3B2416]/30 bg-[#1F120A] pl-1.5 pr-2.5 py-1 text-left text-[#FFF3D6] hover:bg-[#2C1B12] cursor-pointer"
       >
         <span className="font-hanzi inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#F5CF76]/70 bg-[#8E2323] text-[13px] leading-none text-[#FFE9C2]">
           坊
@@ -159,11 +159,11 @@ export default function ChangAnWardMap({
           <span className="block text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: glazeFor(arcIdx + 1).light }}>
             {arcPart.level} · Hồi {current ? hoiNumber(current.title, currentIdx + 1) : 1}/{episodes.length}
           </span>
-          <span className="block max-w-[180px] xl:max-w-[240px] truncate text-xs font-bold">
+          <span className="block max-w-[150px] min-[400px]:max-w-[180px] xl:max-w-[240px] truncate text-xs font-bold">
             {current ? shortTitle(current.title) : ''}
           </span>
         </span>
-        <ChevronDown className={`h-4 w-4 shrink-0 text-[#F5CF76] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`ml-auto h-4 w-4 shrink-0 text-[#F5CF76] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       <button
         type="button"

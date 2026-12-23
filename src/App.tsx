@@ -8,6 +8,7 @@ import TangBgmPlayer from './components/TangBgmPlayer';
 import { useFirebase } from './contexts/FirebaseContext';
 import { HSK1_EPISODES, type SpeechSpeed } from './data/changanData';
 import BrocadePouchMenu from './components/BrocadePouchMenu';
+import AiHubButton from './components/AiHubButton';
 import { getCanh, type CanhInfo, type CanhPhase } from './utils/canhGio';
 import { PROTAGONIST, getHeroineById, type HeroineId } from './data/heroinesData';
 
@@ -139,6 +140,7 @@ export default function App() {
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
   const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
   const [journalOpen, setJournalOpen] = useState<boolean>(false);
+  const [practiceRequest, setPracticeRequest] = useState<number>(0);
   const [exploreOpen, setExploreOpen] = useState<boolean>(false);
   const [exploreTab, setExploreTab] = useState<ExploreTab>('heroines');
   const [exploreCoreHoi, setExploreCoreHoi] = useState<number>(1);
@@ -871,11 +873,11 @@ export default function App() {
       </header>
 
       {/* Mobile Clean Navigation Strip (< md) */}
-      <div className="md:hidden border-b border-[#3B2416]/10 bg-[#F3E5CA]/70 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div className="md:hidden border-b border-[#3B2416]/10 bg-[#F3E5CA]/70 px-3 py-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button
           type="button"
           onClick={() => setMode('main')}
-          className={`py-2 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+          className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
             mode === 'main'
               ? 'bg-[#3B2416] text-[#FAF3E3]'
               : 'bg-[#FAF3E3] text-[#6B4C35]'
@@ -886,28 +888,28 @@ export default function App() {
         <button
           type="button"
           onClick={() => setWritingInitialText('茶')}
-          className="py-2 px-3 rounded-lg bg-[#FAF3E3] text-[#3B2416] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+          className="py-1.5 px-2.5 rounded-lg bg-[#FAF3E3] text-[#3B2416] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
         >
           Chữ Hán
         </button>
         <button
           type="button"
           onClick={() => handleOpenExplore('episodes')}
-          className="py-2 px-3 rounded-lg bg-[#FAF3E3] text-[#3B2416] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+          className="py-1.5 px-2.5 rounded-lg bg-[#FAF3E3] text-[#3B2416] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
         >
           Lộ Trình 1–6
         </button>
         <button
           type="button"
           onClick={() => handleOpenExplore('world')}
-          className="py-2 px-3 rounded-lg bg-[#FAF3E3] text-[#3B2416] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+          className="py-1.5 px-2.5 rounded-lg bg-[#FAF3E3] text-[#3B2416] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
         >
           Bối Cảnh
         </button>
         <button
           type="button"
           onClick={() => setMode('dialogue1v1')}
-          className={`py-2 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+          className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
             mode === 'dialogue1v1'
               ? 'bg-[#5F7A61] text-[#FAF3E3]'
               : 'bg-[#FAF3E3] text-[#6B4C35]'
@@ -917,8 +919,50 @@ export default function App() {
         </button>
       </div>
 
+      {mode === 'main' && (
+      <AiHubButton
+        groups={[
+          {
+            title: 'Nói',
+            items: [
+              { key: 'roleplay', glyph: '话', label: 'Hội thoại 1:1 nhập vai', hint: 'Trò chuyện với nhân vật, AI chấm và gợi ý câu đáp', onClick: () => setMode('dialogue1v1') },
+              { key: 'drama', glyph: '剧', label: 'Kịch truyền thanh AI', hint: 'AI dựng kịch ngắn từ từ vựng của bạn, nghe rồi trả lời', onClick: () => handleOpenExplore('audioDrama') },
+            ],
+          },
+          {
+            title: 'Viết',
+            items: [
+              { key: 'journal', glyph: '记', label: 'Nhật ký Trường An', hint: 'Viết vài câu tiếng Trung, thầy AI chữa từng câu', onClick: () => setJournalOpen(true) },
+              { key: 'writing', glyph: '字', label: 'Luyện viết chữ Hán', hint: 'Tập viết từng nét, hỏi gia sư AI về chữ', onClick: () => setWritingInitialText('茶') },
+            ],
+          },
+          {
+            title: 'Ôn tập',
+            items: [
+              {
+                key: 'practice',
+                glyph: '练',
+                label: 'Đề luyện AI & Sổ lỗi',
+                hint: 'AI ra đề theo hồi đang học và các lỗi bạn hay mắc',
+                onClick: () => {
+                  setMode('main');
+                  setPracticeRequest((n) => n + 1);
+                },
+              },
+              { key: 'planner', glyph: '茶', label: 'Cố vấn 20 phút hôm nay', hint: 'AI xếp lịch học 20 phút theo tiến độ của bạn', onClick: () => setTeaPlannerOpen(true) },
+            ],
+          },
+          {
+            title: 'Khám phá',
+            items: [
+              { key: 'vision', glyph: '镜', label: 'Ống kính Trường An', hint: 'Đưa ảnh đồ vật, AI gọi tên bằng tiếng Trung và tạo thẻ nhớ', onClick: () => handleOpenExplore('visionLens') },
+            ],
+          },
+        ]}
+      />
+      )}
       {/* Main Workspace: Finalized Option 1 (Main) & Option 2 (Hội Thoại 1:1 Visual Novel) */}
-      <main className="flex-1 px-4 sm:px-6 py-3 sm:py-4">
+      <main className="flex-1 px-3 sm:px-6 pt-2 pb-20 sm:py-4">
         <ErrorBoundary
           scopeLabel={mode === 'main' ? 'OptionOneSplitScreen' : 'OptionTwoVisualNovel'}
           onReset={() => setMode('main')}
@@ -945,6 +989,7 @@ export default function App() {
             </div>
           ) : mode === 'main' ? (
             <OptionOneSplitScreen
+              practiceRequest={practiceRequest}
               activeArc={activeArc}
               episode={activeEpisode}
               completedEpisodeIds={completedEpisodeIds}

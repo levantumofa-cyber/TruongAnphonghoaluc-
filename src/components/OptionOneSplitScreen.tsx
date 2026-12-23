@@ -65,6 +65,8 @@ import { InteractiveComicStoryBoard } from './InteractiveComicStoryBoard';
 import TruongAnStudioPanel from './TruongAnStudioPanel';
 
 interface OptionOneSplitScreenProps {
+  /** Bumped by the Thư đồng AI hub to jump to Bước 3 (AI quiz & mistake notebook). */
+  practiceRequest?: number;
   activeArc: 'hsk1' | 'hsk2' | 'hsk3' | 'hsk4' | 'hsk5' | 'hsk6';
   episode: Hsk1Episode;
   completedEpisodeIds: number[];
@@ -98,6 +100,7 @@ interface OptionOneSplitScreenProps {
 }
 
 export default function OptionOneSplitScreen({
+  practiceRequest = 0,
   activeArc,
   episode,
   completedEpisodeIds,
@@ -130,6 +133,13 @@ export default function OptionOneSplitScreen({
   onEarnReputation,
 }: OptionOneSplitScreenProps) {
   const [learningStep, setLearningStep] = useState<'lesson' | 'comic' | 'practice'>('lesson');
+  useEffect(() => {
+    if (practiceRequest > 0) {
+      setComicOnlyView(false);
+      setLearningStep('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [practiceRequest]);
   const [comicSubTab, setComicSubTab] = useState<'storyboard5' | 'bambooScroll'>('storyboard5');
   const [progress, setProgress] = useState<number>(8);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -534,11 +544,12 @@ export default function OptionOneSplitScreen({
           </button>
         </div>
       </nav>
-      <div className="flex items-center gap-1.5 shrink-0 ml-auto xl:ml-0">
+      <div className="flex items-center gap-1.5 shrink-0 sm:ml-auto xl:ml-0">
       <BrocadePouchMenu
         testId="brocade-pouch-btn"
         glyph="囊"
-        label="Túi gấm"
+        label={<span className="hidden sm:inline">Túi gấm</span>}
+        ariaLabel="Túi gấm"
         items={[
           { key: 'heroine', glyph: '红', label: `Hồng Nhan: ${getHeroineById(activeHeroineId).name}`, hint: 'Chọn người đồng hành', onClick: onOpenHeroines },
           { key: 'cast', glyph: '人', label: 'Nhân vật (12)', hint: 'Tuyến nhân vật Trường An', testId: 'open-supporting-cast-btn', onClick: onOpenCast },
@@ -546,8 +557,18 @@ export default function OptionOneSplitScreen({
           { key: 'tones', glyph: '声', label: 'Bốn thanh điệu', hint: 'Luyện thanh & biến điệu', onClick: onOpenTones },
         ]}
       />
+      <button
+        type="button"
+        data-testid="speed-cycle-btn"
+        onClick={() => onChangeSpeed(speed === 0.75 ? 1.0 : 0.75)}
+        aria-label={`Tốc độ đọc ${speed === 0.75 ? '0.75' : '1.0'}x, bấm để đổi`}
+        title="Tốc độ phát âm tiếng Trung"
+        className="sm:hidden min-h-9 min-w-11 px-2 rounded-lg bg-[#1F120A] text-[#FFFDF8] text-xs font-semibold font-mono-tabular cursor-pointer"
+      >
+        {speed === 0.75 ? '0.75×' : '1.0×'}
+      </button>
           <div
-        className="inline-flex items-center p-0.5 rounded-lg bg-[#EFE0C2] border border-[#3B2416]/25"
+        className="hidden sm:inline-flex items-center p-0.5 rounded-lg bg-[#EFE0C2] border border-[#3B2416]/25"
         role="group"
         aria-label="Tốc độ phát âm tiếng Trung"
       >
