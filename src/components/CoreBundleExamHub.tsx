@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import {
   Award,
   BookOpen,
@@ -106,7 +107,7 @@ export default function CoreBundleExamHub({
   }, [passedExamIds]);
 
   const chapter = useMemo(() => getCoreChapterByHoi(selectedHoi), [selectedHoi]);
-  const exam = useMemo(() => getCoreExamByHoi(selectedHoi), [selectedHoi]);
+  const exam = useMemo(() => shuffleChoicesDeep(getCoreExamByHoi(selectedHoi)), [selectedHoi]);
   const gate = useMemo(
     () => evaluateChapterExamGate(selectedHoi, completedSkillMap),
     [selectedHoi, completedSkillMap]
@@ -352,7 +353,7 @@ export default function CoreBundleExamHub({
           <div data-testid="core-story-panel" className="space-y-4">
             <div className="rounded-xl bg-[#FAF3E3] border border-[#C88A2E]/45 p-4 space-y-2">
               <p className="text-xs font-bold text-[#734610]">
-                Mạch Hoàng Tử Xuyên Không (Lý Triêu Tu · 李兆修)
+                Mạch Hoàng Tử Xuyên Không (Lý Triêu Tu · 李朝修)
               </p>
               <p className="text-sm text-[#1F120A] leading-relaxed">{chapter.princeArc}</p>
             </div>

@@ -165,7 +165,7 @@ export const HSK2_HOI12_EXTENDED: Hoi1ExtendedData = {
           speaker: 'Ngụy Đồng Trọng',
           pose: 'Khung trên trái · Mở hoàng chiếu sắc vàng tuyên phong Lý Triêu Tu trước công đường',
           hanzi: '奉旨升李朝修为五品钦差，赐云龙金牌，即日西行巡查！',
-          pinyin: 'Fèngzhǐ shēng Lǐ Cháoxiū wéi wǔpǐn qīnchāi, cì yúnlóng jīnpái, jírì xīxíng xúnchá!',
+          pinyin: 'Fèngzhǐ shēng Lǐ Zhāoxiū wéi wǔpǐn qīnchāi, cì yúnlóng jīnpái, jírì xīxíng xúnchá!',
           vi: 'Phụng chỉ thăng Lý Triêu Tu làm Ngũ phẩm Khâm sai, ban kim bài Mây Rồng, lập tức Tây hành tuần tra!',
           bubbleAnchor: { left: 25, top: 5, maxWidth: 29, tail: 'left' },
         },

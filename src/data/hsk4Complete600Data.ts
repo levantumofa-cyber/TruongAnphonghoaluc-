@@ -67,7 +67,7 @@ const RAW_HSK4_GROUPS: Record<number, RawHsk4WordTuple[]> = {
     ['沟通', 'gōutōng', 'Trao đổi, truyền thông', '及时沟通可以化解许多误会。', 'coverage', 'Giao tiếp & Xã giao'],
     ['误会', 'wùhuì', 'Hiểu lầm', '解释清楚后，这场误会终于消除。', 'coverage', 'Giao tiếp & Xã giao'],
     ['商量', 'shāngliang', 'Thương lượng, bàn bạc', '重要条款需要细细商量。', 'coverage', 'Giao tiếp & Xã giao'],
-    ['建议', 'jiànyì', 'Kiến nghị, đề xuất', '裴昭离提出了极有价值的建议。', 'coverage', 'Giao tiếp & Xã giao'],
+    ['建议', 'jiànyì', 'Kiến nghị, đề xuất', '裴昭璃提出了极有价值的建议。', 'coverage', 'Giao tiếp & Xã giao'],
     ['提案', 'tí\'àn', 'Đề án, kiến nghị', '仔细审查这份西域通商提案。', 'coverage', 'Giao tiếp & Xã giao'],
     ['条款', 'tiáokuǎn', 'Điều khoản', '逐条核对协议里的每一项条款。', 'coverage', 'Giao tiếp & Xã giao'],
     ['协议', 'xiéyì', 'Hiệp nghị, thỏa thuận', '双方最终签署了平等互利协议。', 'coverage', 'Giao tiếp & Xã giao'],
@@ -77,7 +77,7 @@ const RAW_HSK4_GROUPS: Record<number, RawHsk4WordTuple[]> = {
     ['风度', 'fēngdù', 'Phong độ, phong thái', '大唐尚书不卑不亢的风度令人敬佩。', 'coverage', 'Giao tiếp & Xã giao'],
     ['举止', 'jǔzhǐ', 'Cử chỉ, hành vi', '从容大方的举止赢得众人好感。', 'coverage', 'Giao tiếp & Xã giao'],
     ['表情', 'biǎoqíng', 'Biểu cảm', '她脸上的表情透露出一丝紧张。', 'coverage', 'Giao tiếp & Xã giao'],
-    ['眼神', 'yǎnshén', 'Ánh mắt', '裴昭离一个眼神便传递了警示。', 'coverage', 'Giao tiếp & Xã giao'],
+    ['眼神', 'yǎnshén', 'Ánh mắt', '裴昭璃一个眼神便传递了警示。', 'coverage', 'Giao tiếp & Xã giao'],
     ['暗示', 'ànshì', 'Ám thị, gợi ý ngầm', '字里行间藏着巧妙的暗示。', 'coverage', 'Giao tiếp & Xã giao'],
     ['试探', 'shìtàn', 'Dò xét, thử phản ứng', '外邦副使故意借礼制试探朝廷底线。', 'coverage', 'Giao tiếp & Xã giao'],
     ['警惕', 'jǐngtì', 'Cảnh giác', '面对糖衣炮弹更要提高警惕。', 'coverage', 'Giao tiếp & Xã giao'],
@@ -233,11 +233,11 @@ const RAW_HSK4_GROUPS: Record<number, RawHsk4WordTuple[]> = {
     ['保存', 'bǎocún', 'Bảo tồn, lưu giữ', '藏书阁恒温干燥，古卷保存完好。', 'coverage', 'Văn học & Ngôn ngữ'],
     ['查找', 'cházhǎo', 'Tra cứu, tìm kiếm', '在浩如烟海的典籍中查找铁证。', 'coverage', 'Văn học & Ngôn ngữ'],
     ['对照', 'duìzhào', 'Đối chiếu', '把两份笔迹放在烛光下仔细对照。', 'coverage', 'Văn học & Ngôn ngữ'],
-    ['推理', 'tuīlǐ', 'Suy luận', '裴昭离的逻辑推理令人叹服。', 'coverage', 'Tư duy & Suy luận'],
+    ['推理', 'tuīlǐ', 'Suy luận', '裴昭璃的逻辑推理令人叹服。', 'coverage', 'Tư duy & Suy luận'],
     ['判断', 'pànduàn', 'Phán đoán', '根据客观证据做出理性判断。', 'coverage', 'Tư duy & Suy luận'],
     ['猜测', 'cāicè', 'Phỏng đoán, suy đoán', '破案不能只靠猜测，必须有实证。', 'coverage', 'Tư duy & Suy luận'],
     ['逻辑', 'luóji', 'Lô-gic', '层层递进的逻辑让谎言不攻自破。', 'coverage', 'Tư duy & Suy luận'],
-    ['灵感', 'línggǎn', 'Cảm hứng, lóe sáng ý tưởng', '翻到牡丹诗时，裴昭离突然闪过灵感。', 'coverage', 'Tư duy & Suy luận'],
+    ['灵感', 'línggǎn', 'Cảm hứng, lóe sáng ý tưởng', '翻到牡丹诗时，裴昭璃突然闪过灵感。', 'coverage', 'Tư duy & Suy luận'],
     ['启发', 'qǐfā', 'Gợi mở, truyền cảm hứng', '林老的话给众人带来重要启发。', 'coverage', 'Tư duy & Suy luận'],
     ['思考', 'sīkǎo', 'Suy nghĩ, suy ngẫm', '遇事多冷静思考，切莫冲动行事。', 'coverage', 'Tư duy & Suy luận'],
     ['理解', 'lǐjiě', 'Thấu hiểu, lĩnh hội', '读懂诗中典故才真正理解其深意。', 'coverage', 'Tư duy & Suy luận'],
@@ -374,7 +374,7 @@ const RAW_HSK4_GROUPS: Record<number, RawHsk4WordTuple[]> = {
     ['温暖', 'wēnnuǎn', 'Ấm áp', '程老夫人的慈爱让人倍感温暖。', 'coverage', 'Gia đình & Ký ức'],
     ['温柔', 'wēnróu', 'Dịu dàng, ôn nhu', '沈清鸾性情温柔体贴，善解人意。', 'coverage', 'Gia đình & Ký ức'],
     ['善良', 'shànliáng', 'Hiền lành, lương thiện', '永葆一颗善良正直的赤子之心。', 'coverage', 'Gia đình & Ký ức'],
-    ['忠诚', 'zhōngchéng', 'Trung thành', '林文遵毕生对大唐忠心耿耿、无比忠诚。', 'coverage', 'Gia đình & Ký ức'],
+    ['忠诚', 'zhōngchéng', 'Trung thành', '林文荀毕生对大唐忠心耿耿、无比忠诚。', 'coverage', 'Gia đình & Ký ức'],
     ['孝顺', 'xiàoshùn', 'Hiếu thảo', '敬重长辈，孝顺父母是传统美德。', 'coverage', 'Gia đình & Ký ức'],
     ['童年', 'tóngnián', 'Tuổi thơ', '遥远模糊的童年记忆渐渐清晰起来。', 'coverage', 'Gia đình & Ký ức'],
     ['青春', 'qīngchūn', 'Tuổi trẻ, thanh xuân', '意气风发的青春岁月正当建功立业。', 'coverage', 'Gia đình & Ký ức'],
@@ -386,7 +386,7 @@ const RAW_HSK4_GROUPS: Record<number, RawHsk4WordTuple[]> = {
     ['难忘', 'nánwàng', 'Khó quên', '西苑双玉合璧之夜终生难忘。', 'coverage', 'Gia đình & Ký ức'],
     ['深刻', 'shēnkè', 'Sâu sắc', '前辈的教诲在他心中留下深刻烙印。', 'coverage', 'Gia đình & Ký ức'],
     ['真诚', 'zhēnchéng', 'Chân thành', '以真诚待人，方能收获生死之交。', 'coverage', 'Gia đình & Ký ức'],
-    ['体贴', 'tǐtiē', 'Chu đáo, ân cần', '裴昭离总是细心体贴地替他分忧。', 'coverage', 'Gia đình & Ký ức'],
+    ['体贴', 'tǐtiē', 'Chu đáo, ân cần', '裴昭璃总是细心体贴地替他分忧。', 'coverage', 'Gia đình & Ký ức'],
     ['宽容', 'kuānróng', 'Khoan dung', '对无心之过报以宽容，对恶行绝不姑息。', 'coverage', 'Gia đình & Ký ức'],
     ['原谅', 'yuánliàng', 'Tha thứ', '犯错能诚心悔改，或许能获得原谅。', 'coverage', 'Gia đình & Ký ức'],
     ['陪伴', 'péibàn', 'Đồng hành, ở bên', '感恩一路上有知己并肩陪伴。', 'coverage', 'Gia đình & Ký ức'],
@@ -807,7 +807,7 @@ export const HSK4_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Hồng Lô Tự Tiếp Sứ & Chiếc Trâm Bạc Bí Ẩn',
       hanziPassage:
-        '李朝修升任三品尚书后，在鸿胪寺正式接待外邦使团。面对傲慢的副使，他不仅保持礼貌与冷静，而且用“既然来参加国宴，就应互相尊重”巧妙化解了刁难。宴后，裴昭离在使者座旁捡到一枚刻着户部密库编号的银簪，说明朝中已有内奸。',
+        '李朝修升任三品尚书后，在鸿胪寺正式接待外邦使团。面对傲慢的副使，他不仅保持礼貌与冷静，而且用“既然来参加国宴，就应互相尊重”巧妙化解了刁难。宴后，裴昭璃在使者座旁捡到一枚刻着户部密库编号的银簪，说明朝中已有内奸。',
       pinyinPassage:
         'Lǐ Zhāoxiū shēngrèn sānpǐn Shàngshū hòu, zài Hónglúsì zhèngshì jiēdài wàibāng shǐtuán. Miànduì àomàn de fùshǐ, tā bùjǐn bǎochí lǐmào yǔ lěngjìng, érqiě yòng "jìrán lái cānjiā guóyàn, jiù yīng hùxiāng zūnzhòng" qiǎomiào huàjiě le diāonàn. Yànhòu, Péi Zhāolí zài shǐzhě zuòpáng jiǎndào yì méi kèzhe Hùbù mìkù biānhào de yínzān, shuōmíng cháozhōng yǐ yǒu nèijiān.',
       viTranslation:
@@ -1184,7 +1184,7 @@ export const HSK4_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Tàng Thư Các & Chìa Khóa Thơ Cổ',
       hanziPassage:
-        '在程日灵和林安若的协助下，李朝修与裴昭离连夜翻阅藏书阁古籍。这封西域密信采用唐诗倒韵密码，连经验丰富的老学者都束手无策。裴昭离耐心对比先皇后留下的诗集，不但顺利翻译出全文内容，反而顺藤摸瓜查出朝中内应正是手握大权的奸臣。',
+        '在程日灵和林安若的协助下，李朝修与裴昭璃连夜翻阅藏书阁古籍。这封西域密信采用唐诗倒韵密码，连经验丰富的老学者都束手无策。裴昭璃耐心对比先皇后留下的诗集，不但顺利翻译出全文内容，反而顺藤摸瓜查出朝中内应正是手握大权的奸臣。',
       pinyinPassage:
         'Zài Chéng Rìlíng hé Lín Ānruò de xiézhù xià, Lǐ Zhāoxiū yǔ Péi Zhāolí liányè fānyuè Cángshūgé gǔjí. Zhè fēng Xīyù mìxìn cǎiyòng Tángshī dàoyùn mìmǎ, lián jīngyàn fēngfù de lǎo xuézhě dōu shùshǒu-wúcè. Péi Zhāolí nàixīn duìbǐ Xiān Huánghòu liúxià de shījí, búdàn shùnlì fānyì chū quánwén nèiróng, fǎn\'ér shùnténg-mōguā cháchū cháozhōng nèiyìng zhèng shì shǒuwò dàquán de jiānchén.',
       viTranslation:
@@ -1561,9 +1561,9 @@ export const HSK4_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Song Ngọc Hợp Bích & Thân Thế Tứ Hoàng Tử',
       hanziPassage:
-        '顺着紫檀盒中的指引，李朝修与裴昭离来到西苑古殿，见到了林文遵与程老夫人。二十年来，两位长辈一直守护着先皇后遗诏与另一半云龙玉佩。当两块玉佩严丝合缝合二为一时，众人无不感动流泪——原来李朝修正是失散二十年的四皇子！就在此时，窗外忽然闪过黑衣暗卫的身影。',
+        '顺着紫檀盒中的指引，李朝修与裴昭璃来到西苑古殿，见到了林文荀与程老夫人。二十年来，两位长辈一直守护着先皇后遗诏与另一半云龙玉佩。当两块玉佩严丝合缝合二为一时，众人无不感动流泪——原来李朝修正是失散二十年的四皇子！就在此时，窗外忽然闪过黑衣暗卫的身影。',
       pinyinPassage:
-        'Shùnzhe zǐtánhé zhōng de zhǐyǐn, Lǐ Zhāoxiū yǔ Péi Zhāolí láidào Xīyuàn gǔdiàn, jiàndào le Lín Wénzūn yǔ Chéng lǎofūrén. Èrshí nián lái, liǎng wèi zhǎngbèi yìzhí shǒuhùzhe Xiān Huánghòu yízhào yǔ lìng yíbàn yúnlóng yùpèi. Dāng liǎng kuài yùpèi yánsī-héfèng hé\'èr-wéiyī shí, zhòngrén wúbù gǎndòng liúlèi — yuánlái Lǐ Zhāoxiū zhèng shì shīsàn èrshí nián de Sì Huángzǐ! Jiù zài cǐshí, chuāngwài hūrán shǎnguò hēiyī ànwèi de shēnyǐng.',
+        'Shùnzhe zǐtánhé zhōng de zhǐyǐn, Lǐ Zhāoxiū yǔ Péi Zhāolí láidào Xīyuàn gǔdiàn, jiàndào le Lín Wénxún yǔ Chéng lǎofūrén. Èrshí nián lái, liǎng wèi zhǎngbèi yìzhí shǒuhùzhe Xiān Huánghòu yízhào yǔ lìng yíbàn yúnlóng yùpèi. Dāng liǎng kuài yùpèi yánsī-héfèng hé\'èr-wéiyī shí, zhòngrén wúbù gǎndòng liúlèi — yuánlái Lǐ Zhāoxiū zhèng shì shīsàn èrshí nián de Sì Huángzǐ! Jiù zài cǐshí, chuāngwài hūrán shǎnguò hēiyī ànwèi de shēnyǐng.',
       viTranslation:
         'Theo chỉ dẫn trong hộp gỗ tử đàn, Lý Triêu Tu cùng Bùi Chiêu Ly tới cổ điện Tây Uyển gặp Lâm Văn Tuân và Trình lão phu nhân. Hai mươi năm qua, hai bậc trưởng bối luôn gìn giữ di chiếu Cố Hoàng hậu và nửa mảnh Ngọc Bội Mây Rồng còn lại. Khi hai mảnh ngọc khớp nhau hoàn hảo, mọi người đều xúc động rơi lệ — hóa ra Lý Triêu Tu chính là Tứ Hoàng tử thất lạc hai mươi năm trước! Đúng lúc ấy, ngoài cửa sổ bỗng lóe lên bóng ám vệ áo đen.',
       questions: [
@@ -2053,9 +2053,9 @@ export const HSK4_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Hàm Nguyên Điện Luận Tội & Song Ngọc Nhận Thân',
       hanziPassage:
-        '大明宫含元殿上，李朝修依次呈上宰相亲笔密信、暗卫短刀与黑皮账本，环环相扣的证据链令奸臣无从狡辩。当奸臣绝望厉声质问李朝修凭什么审问自己时，李朝修高举合璧的云龙双玉与先皇后遗诏，林文遵、程老夫人当殿作证！满朝文武震惊跪拜，奸相依法伏法，二十年冤屈终于彻底昭雪。',
+        '大明宫含元殿上，李朝修依次呈上宰相亲笔密信、暗卫短刀与黑皮账本，环环相扣的证据链令奸臣无从狡辩。当奸臣绝望厉声质问李朝修凭什么审问自己时，李朝修高举合璧的云龙双玉与先皇后遗诏，林文荀、程老夫人当殿作证！满朝文武震惊跪拜，奸相依法伏法，二十年冤屈终于彻底昭雪。',
       pinyinPassage:
-        'Dàmínggōng Hányuándiàn shàng, Lǐ Zhāoxiū yīcì chéngshàng zǎixiàng qīnbǐ mìxìn, ànwèi duǎndāo yǔ hēipí zhàngběn, huánhuán-xiāngkòu de zhèngjùliàn lìng jiānchén wúcóng jiǎobiàn. Dāng jiānchén juéwàng lìshēng zhìwèn Lǐ Zhāoxiū píng shénme shěnwèn zìjǐ shí, Lǐ Zhāoxiū gāojǔ hébì de yúnlóng shuāngyù yǔ Xiān Huánghòu yízhào, Lín Wénzūn, Chéng lǎofūrén dāngdiàn zuòzhèng! Mǎncháo wénwǔ zhènjīng guìbài, jiānxiàng yīfǎ fúfǎ, èrshí nián yuānqū zhōngyú chèdǐ zhāoxuě.',
+        'Dàmínggōng Hányuándiàn shàng, Lǐ Zhāoxiū yīcì chéngshàng zǎixiàng qīnbǐ mìxìn, ànwèi duǎndāo yǔ hēipí zhàngběn, huánhuán-xiāngkòu de zhèngjùliàn lìng jiānchén wúcóng jiǎobiàn. Dāng jiānchén juéwàng lìshēng zhìwèn Lǐ Zhāoxiū píng shénme shěnwèn zìjǐ shí, Lǐ Zhāoxiū gāojǔ hébì de yúnlóng shuāngyù yǔ Xiān Huánghòu yízhào, Lín Wénxún, Chéng lǎofūrén dāngdiàn zuòzhèng! Mǎncháo wénwǔ zhènjīng guìbài, jiānxiàng yīfǎ fúfǎ, èrshí nián yuānqū zhōngyú chèdǐ zhāoxuě.',
       viTranslation:
         'Trên điện Hàm Nguyên Đại Minh Cung, Lý Triêu Tu lần lượt dâng mật thư bút tích Tể tướng, đoản đao ám vệ và mật sổ bìa đen, chuỗi chứng cứ khớp kín khiến gian thần hết đường ngụy biện. Khi gian thần tuyệt vọng gào hỏi Lý Triêu Tu lấy tư cách gì thẩm vấn mình, chàng nâng cao Song Ngọc Mây Rồng hợp bích cùng di chiếu Cố Hoàng hậu, có Lâm Văn Tuân và Trình lão phu nhân trực tiếp làm chứng! Cả triều chấn kinh quỳ lạy, gian tướng chịu tội theo quốc pháp, nỗi oan hai mươi năm cuối cùng rửa sạch hoàn toàn.',
       questions: [

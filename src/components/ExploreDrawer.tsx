@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import {
   Award,
   BookOpen,
@@ -234,7 +235,7 @@ export default function ExploreDrawer({
   if (!isOpen) return null;
 
   const rank = getRankByReputation(reputation);
-  const activeQuestions =
+  const activeQuestions = shuffleChoicesDeep(
     activeExam === 'hsk6'
       ? HSK6_EXAM_QUIZ
       : activeExam === 'hsk5'
@@ -247,7 +248,8 @@ export default function ExploreDrawer({
               ? HSK2_EXAM_QUIZ
               : activeExam === 'final'
                 ? FINAL_EXAM_QUIZ
-                : MIDTERM_EXAM_QUIZ;
+                : MIDTERM_EXAM_QUIZ,
+  );
   const solvedCount = activeQuestions.filter((q) => questionStates[q.id]?.result?.isCorrect).length;
   const currentExamAlreadyPassed =
     activeExam === 'hsk6'

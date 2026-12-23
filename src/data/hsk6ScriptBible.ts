@@ -522,7 +522,7 @@ export const HSK6_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         dialogue: {
           speaker: 'Ngụy Đồng Trọng',
           hanzi: '纵观五年政绩，百姓富足、文教昌盛，成效有目共睹、功勋卓著！',
-          pinyin: 'Zòngguān wǔnián zhèngjì, bǎixìng fùzú, wénjiào chāngshèng, chéngxiào yǒumùgòngdǔ, gōngxūn zhuōzhù!',
+          pinyin: 'Zòngguān wǔnián zhèngjì, bǎixìng fùzú, wénjiào chāngshèng, chéngxiào yǒumùgòngdǔ, gōngxūn zhuózhù!',
           vi: 'Nhìn bao quát chính tích năm năm, bách tính sung túc, văn giáo xương thịnh, hiệu quả ai cũng thấy rõ, công huân trác tuyệt!',
         },
       },
@@ -535,7 +535,7 @@ export const HSK6_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         dialogue: {
           speaker: 'Lý Triêu Tu',
           hanzi: '成绩固然显著，但唯有正视尚存的弊端并加以完善，盛世才能长久续航！',
-          pinyin: 'Chéngjī gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
+          pinyin: 'Chéngjì gùrán xiǎnzhù, dàn wéiyǒu zhèngshì shàngcún de bìduān bìng jiāyǐ wánshàn, shèngshì cáinéng chángjiǔ xùháng!',
           vi: 'Thành tích tuy rất rõ rệt, nhưng chỉ khi nhìn thẳng vào bất cập còn tồn tại để hoàn thiện thì thịnh thế mới bền lâu!',
         },
       },

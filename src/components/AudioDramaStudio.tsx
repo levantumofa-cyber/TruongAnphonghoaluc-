@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import {
   AlertCircle,
   CheckCircle2,
@@ -201,7 +202,7 @@ export default function AudioDramaStudio({
       const nextUrl =
         data.audioBase64 ? createPlayableAudioBlobUrl(data.audioBase64, data.audioMimeType) : null;
       setAudioUrl(nextUrl);
-      setDrama(data);
+      setDrama(shuffleChoicesDeep(data));
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Lỗi kết nối Kịch Truyền Thanh AI.');
     } finally {

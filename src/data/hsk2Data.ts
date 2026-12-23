@@ -1169,7 +1169,7 @@ export const HSK2_CHALLENGES: Record<number, EpisodeChallenge> = {
         speaker: 'Bùi Chiêu Ly',
         pose: 'Nhặt chiếc lệnh bài đồng dưới khoang thuyền',
         hanzi: '大人快看！这是禁卫校场的铜牌！',
-        pinyin: 'Dàrén kuài kàn! Zhè shì jìnwèi xiàochǎng de tóngpái!',
+        pinyin: 'Dàrén kuài kàn! Zhè shì jìnwèi jiàochǎng de tóngpái!',
         vi: 'Đại nhân mau nhìn! Đây là đồng bài của thao trường Cấm vệ!',
       },
     ],

@@ -73,7 +73,7 @@ export interface Hsk1FourSkillPack {
 
 export const HSK1_HOI1_WORDS_75: Hsk1MasterWord[] = [
   // TẦNG 1: 38 TỪ TRONG 12 CẢNH HỒI 1
-  { hanzi: '我', pinyin: 'wǒ', meaning: 'Tôi, ta', tip: 'Đại từ ngôi thứ nhất: 我是李兆修.', tier: 'story', topic: 'Xưng hô & Giao tiếp', hoi: 1 },
+  { hanzi: '我', pinyin: 'wǒ', meaning: 'Tôi, ta', tip: 'Đại từ ngôi thứ nhất: 我是李朝修.', tier: 'story', topic: 'Xưng hô & Giao tiếp', hoi: 1 },
   { hanzi: '你', pinyin: 'nǐ', meaning: 'Bạn, cô, huynh', tip: 'Đại từ ngôi thứ hai: 你好！你叫什么名字？', tier: 'story', topic: 'Xưng hô & Giao tiếp', hoi: 1 },
   { hanzi: '他', pinyin: 'tā', meaning: 'Anh ấy, ông ấy', tip: 'Bộ nhân đứng (亻) chỉ nam giới.', tier: 'story', topic: 'Xưng hô & Giao tiếp', hoi: 1 },
   { hanzi: '她', pinyin: 'tā', meaning: 'Cô ấy, nàng ấy', tip: 'Bộ nữ (女) chỉ nữ giới: 她是我的朋友.', tier: 'story', topic: 'Xưng hô & Giao tiếp', hoi: 1 },
@@ -294,8 +294,8 @@ export const HSK1_FOUR_SKILL_PACKS: Record<1 | 2, Hsk1FourSkillPack> = {
         id: 'h1-speak-1',
         speaker: 'Lý Triêu Tu',
         context: 'Xin lỗi & xưng họ tên rõ ràng',
-        hanzi: '对不起！我姓李，叫李兆修。请问，你叫什么名字？',
-        pinyin: 'Duìbuqǐ! Wǒ xìng Lǐ, jiào Lǐ Zhàoxiū. Qǐngwèn, nǐ jiào shénme míngzi?',
+        hanzi: '对不起！我姓李，叫李朝修。请问，你叫什么名字？',
+        pinyin: 'Duìbuqǐ! Wǒ xìng Lǐ, jiào Lǐ Zhāoxiū. Qǐngwèn, nǐ jiào shénme míngzi?',
         vi: 'Xin lỗi! Ta họ Lý, tên Lý Triêu Tu. Xin hỏi, cô tên là gì?',
         toneFocus: 'Chú ý thanh nhẹ ở 名字 (míngzi) và 对不起 (duìbuqǐ).',
       },
@@ -321,9 +321,9 @@ export const HSK1_FOUR_SKILL_PACKS: Record<1 | 2, Hsk1FourSkillPack> = {
     reading: {
       title: 'Bản Ghi Quán Trà Cửa Tây (Đọc hiểu HSK 1 — Nửa đầu)',
       hanziPassage:
-        '你好！我叫李兆修，我不是长安人。今天我和我的朋友沈清鸾去西门茶馆喝茶。茶馆的伙计叫张方河，他很热情。九岁的林秀英来茶馆，她有东西要给我。我们都是好朋友，我也爱学习汉语！',
+        '你好！我叫李朝修，我不是长安人。今天我和我的朋友沈清鸾去西门茶馆喝茶。茶馆的伙计叫张方河，他很热情。九岁的林秀英来茶馆，她有东西要给我。我们都是好朋友，我也爱学习汉语！',
       pinyinPassage:
-        'Nǐ hǎo! Wǒ jiào Lǐ Zhàoxiū, wǒ bú shì Cháng\'ān rén. Jīntiān wǒ hé wǒ de péngyou Shěn Qīngluán qù Xīmén cháguǎn hē chá. Cháguǎn de huǒji jiào Zhāng Fānghé, tā hěn rèqíng. Jiǔ suì de Lín Xiùyīng lái cháguǎn, tā yǒu dōngxi yào gěi wǒ. Wǒmen dōu shì hǎo péngyou, wǒ yě ài xuéxí Hànyǔ!',
+        'Nǐ hǎo! Wǒ jiào Lǐ Zhāoxiū, wǒ bú shì Cháng\'ān rén. Jīntiān wǒ hé wǒ de péngyou Shěn Qīngluán qù Xīmén cháguǎn hē chá. Cháguǎn de huǒji jiào Zhāng Fānghé, tā hěn rèqíng. Jiǔ suì de Lín Xiùyīng lái cháguǎn, tā yǒu dōngxi yào gěi wǒ. Wǒmen dōu shì hǎo péngyou, wǒ yě ài xuéxí Hànyǔ!',
       viTranslation:
         'Xin chào! Ta tên là Lý Triêu Tu, ta không phải người Trường An. Hôm nay ta và bạn Thẩm Thanh Loan tới quán trà Cửa Tây uống trà. Tiểu nhị quán trà tên Trương Phương Hà, huynh ấy rất nhiệt tình. Bé Lâm Tú Anh 9 tuổi tới quán trà, bé có đồ vật muốn đưa cho ta. Chúng ta đều là bạn tốt, ta cũng thích học tiếng Hán!',
       questions: [
@@ -618,9 +618,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Gặp Gỡ Tại Quán Trà Cửa Tây (Đọc hiểu Hồi 1)',
       hanziPassage:
-        '你好！我叫李兆修。今天我在长安西门遇到一位姑娘，她叫沈清鸾。我们一起去西门茶馆喝茶。茶馆的伙计张方河很热情，他说：“两位请坐，请喝茶！”今天我们先去书房，不去客栈。',
+        '你好！我叫李朝修。今天我在长安西门遇到一位姑娘，她叫沈清鸾。我们一起去西门茶馆喝茶。茶馆的伙计张方河很热情，他说：“两位请坐，请喝茶！”今天我们先去书房，不去客栈。',
       pinyinPassage:
-        "Nǐ hǎo! Wǒ jiào Lǐ Zhàoxiū. Jīntiān wǒ zài Cháng'ān Xīmén yùdào yí wèi gūniang, tā jiào Shěn Qīngluán. Wǒmen yìqǐ qù Xīmén cháguǎn hē chá. Cháguǎn de huǒji Zhāng Fānghé hěn rèqíng, tā shuō: “Liǎng wèi qǐng zuò, qǐng hē chá!” Jīntiān wǒmen xiān qù shūfáng, bú qù kèzhàn.",
+        "Nǐ hǎo! Wǒ jiào Lǐ Zhāoxiū. Jīntiān wǒ zài Cháng'ān Xīmén yùdào yí wèi gūniang, tā jiào Shěn Qīngluán. Wǒmen yìqǐ qù Xīmén cháguǎn hē chá. Cháguǎn de huǒji Zhāng Fānghé hěn rèqíng, tā shuō: “Liǎng wèi qǐng zuò, qǐng hē chá!” Jīntiān wǒmen xiān qù shūfáng, bú qù kèzhàn.",
       viTranslation:
         'Xin chào! Ta tên là Lý Triêu Tu. Hôm nay ta gặp một cô nương ở cửa Tây Trường An, nàng tên Thẩm Thanh Loan. Chúng ta cùng tới quán trà Cửa Tây uống trà. Tiểu nhị Trương Phương Hà rất nhiệt tình, huynh ấy nói: “Mời hai vị ngồi, mời uống trà!” Hôm nay chúng ta đi thư phòng trước, không đi khách điếm.',
       questions: [
@@ -738,9 +738,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Chiếc Trâm Gỗ & Cô Bé Đưa Tin (Đọc hiểu Hồi 2)',
       hanziPassage:
-        '张方河问：“你们是长安人吗？”李兆修说：“我不是长安人，沈清鸾是我的朋友。”这时，九岁的林秀英跑进茶馆，她说：“请问，哪位是李公子？林家书房的一位客人留下一支木簪给您！”沈清鸾问书房在哪里，秀英笑着带他们一起去书房。',
+        '张方河问：“你们是长安人吗？”李朝修说：“我不是长安人，沈清鸾是我的朋友。”这时，九岁的林秀英跑进茶馆，她说：“请问，哪位是李公子？林家书房的一位客人留下一支木簪给您！”沈清鸾问书房在哪里，秀英笑着带他们一起去书房。',
       pinyinPassage:
-        "Zhāng Fānghé wèn: “Nǐmen shì Cháng'ān rén ma?” Lǐ Zhàoxiū shuō: “Wǒ bú shì Cháng'ān rén, Shěn Qīngluán shì wǒ de péngyou.” Zhè shí, jiǔ suì de Lín Xiùyīng pǎo jìn cháguǎn, tā shuō: “Qǐngwèn, nǎ wèi shì Lǐ gōngzǐ? Línjiā shūfáng de yí wèi kèrén liúxià yì zhī mùzān gěi nín!” Shěn Qīngluán wèn shūfáng zài nǎlǐ, Xiùyīng xiàozhe dài tāmen yìqǐ qù shūfáng.",
+        "Zhāng Fānghé wèn: “Nǐmen shì Cháng'ān rén ma?” Lǐ Zhāoxiū shuō: “Wǒ bú shì Cháng'ān rén, Shěn Qīngluán shì wǒ de péngyou.” Zhè shí, jiǔ suì de Lín Xiùyīng pǎo jìn cháguǎn, tā shuō: “Qǐngwèn, nǎ wèi shì Lǐ gōngzǐ? Línjiā shūfáng de yí wèi kèrén liúxià yì zhī mùzān gěi nín!” Shěn Qīngluán wèn shūfáng zài nǎlǐ, Xiùyīng xiàozhe dài tāmen yìqǐ qù shūfáng.",
       viTranslation:
         'Trương Phương Hà hỏi: “Các vị là người Trường An phải không?” Lý Triêu Tu đáp: “Ta không phải người Trường An, Thẩm Thanh Loan là bạn của ta.” Đúng lúc đó, bé Lâm Tú Anh 9 tuổi chạy vào quán trà nói: “Xin hỏi vị nào là Lý công tử? Một vị khách ở thư phòng Lâm gia để lại một chiếc trâm gỗ cho ngài!” Thẩm Thanh Loan hỏi thư phòng ở đâu, Tú Anh cười tươi dẫn hai người cùng đi tới thư phòng.',
       questions: [
@@ -854,9 +854,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Chiếc Hộp Đáy Kép Tại Thư Phòng Lâm Gia (Đọc hiểu Hồi 3)',
       hanziPassage:
-        '林安若请李兆修和沈清鸾进书房。桌子上有一个木盒。盒子的上面没有书，但是下面有一支玉簪和一本旧档案。这时，裴昭璃走进书房说：“那支玉簪和那支木簪都是我的。我不是坏人，我找的人就是李公子。”',
+        '林安若请李朝修和沈清鸾进书房。桌子上有一个木盒。盒子的上面没有书，但是下面有一支玉簪和一本旧档案。这时，裴昭璃走进书房说：“那支玉簪和那支木簪都是我的。我不是坏人，我找的人就是李公子。”',
       pinyinPassage:
-        "Lín Ānruò qǐng Lǐ Zhàoxiū hé Shěn Qīngluán jìn shūfáng. Zhuōzi shàng yǒu yí ge mùhé. Hézi de shàngmiàn méiyǒu shū, dànshì xiàmiàn yǒu yì zhī yùzān hé yì běn jiù dàng'àn. Zhè shí, Péi Zhāolí zǒu jìn shūfáng shuō: “Nà zhī yùzān hé nà zhī mùzān dōu shì wǒ de. Wǒ bú shì huàirén, wǒ zhǎo de rén jiù shì Lǐ gōngzǐ.”",
+        "Lín Ānruò qǐng Lǐ Zhāoxiū hé Shěn Qīngluán jìn shūfáng. Zhuōzi shàng yǒu yí ge mùhé. Hézi de shàngmiàn méiyǒu shū, dànshì xiàmiàn yǒu yì zhī yùzān hé yì běn jiù dàng'àn. Zhè shí, Péi Zhāolí zǒu jìn shūfáng shuō: “Nà zhī yùzān hé nà zhī mùzān dōu shì wǒ de. Wǒ bú shì huàirén, wǒ zhǎo de rén jiù shì Lǐ gōngzǐ.”",
       viTranslation:
         'Lâm An Nhược mời Lý Triêu Tu và Thẩm Thanh Loan vào thư phòng. Trên bàn có một chiếc hộp gỗ. Phía trên hộp không có sách, nhưng phía dưới có một chiếc trâm ngọc và một tập hồ sơ cũ. Đúng lúc ấy, Bùi Chiêu Ly bước vào nói: “Chiếc trâm ngọc kia và chiếc trâm gỗ kia đều là của ta. Ta không phải người xấu, người ta tìm chính là Lý công tử.”',
       questions: [
@@ -1045,9 +1045,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Phiên Chợ Tây Thị & Gác Trà Tô Minh Nguyệt (Đọc hiểu Hồi 5)',
       hanziPassage:
-        '上午九点，李兆修、沈清鸾和裴昭璃来到西市。西市人很多，商店也很多。沈清鸾在水果店买了三个苹果，一共五块钱。后来他们在程云绫的店里看杯子，又在楼上认识了苏明月。苏明月说，那张纸上的红印章和长安府档案库有关！',
+        '上午九点，李朝修、沈清鸾和裴昭璃来到西市。西市人很多，商店也很多。沈清鸾在水果店买了三个苹果，一共五块钱。后来他们在程云绫的店里看杯子，又在楼上认识了苏明月。苏明月说，那张纸上的红印章和长安府档案库有关！',
       pinyinPassage:
-        "Shàngwǔ jiǔ diǎn, Lǐ Zhàoxiū, Shěn Qīngluán hé Péi Zhāolí láidào Xīshì. Xīshì rén hěn duō, shāngdiàn yě hěn duō. Shěn Qīngluán zài shuǐguǒdiàn mǎi le sān ge píngguǒ, yígòng wǔ kuài qián. Hòulái tāmen zài Chéng Yúnlíng de diàn lǐ kàn bēizi, yòu zài lóushàng rènshi le Sū Míngyuè. Sū Míngyuè shuō, nà zhāng zhǐ shàng de hóng yìnzhāng hé Cháng'ānfǔ dàng'ànkù yǒuguān!",
+        "Shàngwǔ jiǔ diǎn, Lǐ Zhāoxiū, Shěn Qīngluán hé Péi Zhāolí láidào Xīshì. Xīshì rén hěn duō, shāngdiàn yě hěn duō. Shěn Qīngluán zài shuǐguǒdiàn mǎi le sān ge píngguǒ, yígòng wǔ kuài qián. Hòulái tāmen zài Chéng Yúnlíng de diàn lǐ kàn bēizi, yòu zài lóushàng rènshi le Sū Míngyuè. Sū Míngyuè shuō, nà zhāng zhǐ shàng de hóng yìnzhāng hé Cháng'ānfǔ dàng'ànkù yǒuguān!",
       viTranslation:
         'Chín giờ sáng, Lý Triêu Tu, Thẩm Thanh Loan và Bùi Chiêu Ly đến Tây Thị. Tây Thị rất đông người, cửa hàng cũng rất nhiều. Thẩm Thanh Loan mua ba quả táo ở sạp hoa quả, tổng cộng hết năm đồng. Sau đó họ xem chén trà ở tiệm của Trình Vân Lăng, rồi quen biết Tô Minh Nguyệt trên lầu hai. Tô Minh Nguyệt nói dấu triện đỏ trên tờ giấy có liên quan tới kho lưu trữ Phủ Nha Trường An!',
       questions: [
@@ -1165,9 +1165,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Kho Công Văn Phủ Nha & Mật Chiếu Quyển Thượng (Đọc hiểu Hồi 6)',
       hanziPassage:
-        '下午两点，李兆修、沈清鸾和裴昭璃来到长安府。书房在前面，档案库在后面。管理员程日灵请他们进去，并说：“我们先看目录，再打开木箱。”李兆修认真读记录，找到了带红印章的密卷。上司魏同重笑着说：“你们都在这里认真工作，做得太好了！”',
+        '下午两点，李朝修、沈清鸾和裴昭璃来到长安府。书房在前面，档案库在后面。管理员程日灵请他们进去，并说：“我们先看目录，再打开木箱。”李朝修认真读记录，找到了带红印章的密卷。上司魏同重笑着说：“你们都在这里认真工作，做得太好了！”',
       pinyinPassage:
-        "Xiàwǔ liǎng diǎn, Lǐ Zhàoxiū, Shěn Qīngluán hé Péi Zhāolí láidào Cháng'ānfǔ. Shūfáng zài qiánmiàn, dàng'ànkù zài hòumiàn. Guǎnlǐyuán Chéng Rìlíng qǐng tāmen jìnqù, bìng shuō: “Wǒmen xiān kàn mùlù, zài dǎkāi mùxiāng.” Lǐ Zhàoxiū rènzhēn dú jìlù, zhǎodào le dài hóng yìnzhāng de mìjuàn. Shàngsī Wèi Tóngzhòng xiàozhe shuō: “Nǐmen dōu zài zhèlǐ rènzhēn gōngzuò, zuò de tài hǎo le!”",
+        "Xiàwǔ liǎng diǎn, Lǐ Zhāoxiū, Shěn Qīngluán hé Péi Zhāolí láidào Cháng'ānfǔ. Shūfáng zài qiánmiàn, dàng'ànkù zài hòumiàn. Guǎnlǐyuán Chéng Rìlíng qǐng tāmen jìnqù, bìng shuō: “Wǒmen xiān kàn mùlù, zài dǎkāi mùxiāng.” Lǐ Zhāoxiū rènzhēn dú jìlù, zhǎodào le dài hóng yìnzhāng de mìjuàn. Shàngsī Wèi Tóngzhòng xiàozhe shuō: “Nǐmen dōu zài zhèlǐ rènzhēn gōngzuò, zuò de tài hǎo le!”",
       viTranslation:
         'Hai giờ chiều, Lý Triêu Tu, Thẩm Thanh Loan và Bùi Chiêu Ly đến Phủ Nha Trường An. Thư phòng ở phía trước, kho lưu trữ ở phía sau. Thủ thư Trình Nhật Linh mời họ vào và nói: “Chúng ta xem mục lục trước, rồi hãy mở hòm gỗ.” Lý Triêu Tu chăm chú đọc ghi chép, tìm thấy cuộn mật văn có dấu triện đỏ. Thượng cấp Ngụy Đồng Trọng mỉm cười khen: “Các vị đều đang chăm chỉ làm việc ở đây, làm tốt lắm!”',
       questions: [
@@ -1285,9 +1285,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Bữa Tối Tửu Điếm & Túi Hương Bí Ẩn (Đọc hiểu Hồi 7)',
       hanziPassage:
-        '晚上七点，李兆修、沈清鸾和裴昭璃回到西门茶馆。九岁的林秀英高兴地跑进来，说张方河大哥找到了新线索。张大哥请大家坐下，十分钟后送来热米饭和好吃的菜。吃饭的时候，一只小猫坐在椅子上，一只小狗在桌子下面睡觉。最后张大哥拿出一只药香袋和一张茶园请帖，大家约定回家睡觉，明天上午一起去林家茶园。',
+        '晚上七点，李朝修、沈清鸾和裴昭璃回到西门茶馆。九岁的林秀英高兴地跑进来，说张方河大哥找到了新线索。张大哥请大家坐下，十分钟后送来热米饭和好吃的菜。吃饭的时候，一只小猫坐在椅子上，一只小狗在桌子下面睡觉。最后张大哥拿出一只药香袋和一张茶园请帖，大家约定回家睡觉，明天上午一起去林家茶园。',
       pinyinPassage:
-        "Wǎnshang qī diǎn, Lǐ Zhàoxiū, Shěn Qīngluán hé Péi Zhāolí huídào Xīmén cháguǎn. Jiǔ suì de Lín Xiùyīng gāoxìng de pǎo jìnlái, shuō Zhāng Fānghé dàgē zhǎodào le xīn xiànsuǒ. Zhāng dàgē qǐng dàjiā zuòxià, shí fēnzhōng hòu sònglái rè mǐfàn hé hǎochī de cài. Chīfàn de shíhou, yì zhī xiǎomāo zuò zài yǐzi shàng, yì zhī xiǎogǒu zài zhuōzi xiàmiàn shuìjiào. Zuìhòu Zhāng dàgē náchū yì zhī yàoxiāngdài hé yì zhāng cháyuán qǐngtiě, dàjiā yuēdìng huíjiā shuìjiào, míngtiān shàngwǔ yìqǐ qù Línjiā cháyuán.",
+        "Wǎnshang qī diǎn, Lǐ Zhāoxiū, Shěn Qīngluán hé Péi Zhāolí huídào Xīmén cháguǎn. Jiǔ suì de Lín Xiùyīng gāoxìng de pǎo jìnlái, shuō Zhāng Fānghé dàgē zhǎodào le xīn xiànsuǒ. Zhāng dàgē qǐng dàjiā zuòxià, shí fēnzhōng hòu sònglái rè mǐfàn hé hǎochī de cài. Chīfàn de shíhou, yì zhī xiǎomāo zuò zài yǐzi shàng, yì zhī xiǎogǒu zài zhuōzi xiàmiàn shuìjiào. Zuìhòu Zhāng dàgē náchū yì zhī yàoxiāngdài hé yì zhāng cháyuán qǐngtiě, dàjiā yuēdìng huíjiā shuìjiào, míngtiān shàngwǔ yìqǐ qù Línjiā cháyuán.",
       viTranslation:
         'Bảy giờ tối, Lý Triêu Tu, Thẩm Thanh Loan và Bùi Chiêu Ly quay về quán trà Cửa Tây. Bé Lâm Tú Anh 9 tuổi vui vẻ chạy vào báo đại ca Trương Phương Hà tìm được manh mối mới. Trương đại ca mời mọi người ngồi xuống, mười phút sau bưng ra cơm nóng và món ăn ngon. Lúc ăn cơm, một chú mèo con ngồi trên ghế, còn chú chó con ngủ dưới gầm bàn. Cuối buổi, Trương đại ca lấy ra một túi thơm thảo dược cùng tấm thiếp mời vườn trà; cả nhóm hẹn về nhà ngủ sớm để sáng mai cùng tới vườn trà Lâm gia.',
       questions: [
@@ -1413,9 +1413,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Yến Tiệc Vườn Trà Hoa Quế & Thần Y Diệp Thanh Dao (Đọc hiểu Hồi 8)',
       hanziPassage:
-        '今天上午，大家来到林文遵老先生的大茶园。茶园很漂亮，花香满院。程明霞老夫人今年六十六岁，她亲切地请大家喝茶吃月饼，还聊起爸爸妈妈和家人的故事。席间，李兆修展示书法，大家夸他会写很漂亮的汉字。这时，太医院的叶青瑶姑娘走进竹门。她仔细闻了闻张方河给的香袋，说她能辨认里面的草药，请大家明天去药房查明真相！',
+        '今天上午，大家来到林文荀老先生的大茶园。茶园很漂亮，花香满院。程明霞老夫人今年六十六岁，她亲切地请大家喝茶吃月饼，还聊起爸爸妈妈和家人的故事。席间，李朝修展示书法，大家夸他会写很漂亮的汉字。这时，太医院的叶青瑶姑娘走进竹门。她仔细闻了闻张方河给的香袋，说她能辨认里面的草药，请大家明天去药房查明真相！',
       pinyinPassage:
-        "Jīntiān shàngwǔ, dàjiā láidào Lín Wénzūn lǎoxiānsheng de dà cháyuán. Cháyuán hěn piàoliang, huāxiāng mǎnyuàn. Chéng Míngxiá lǎofūrén jīnnián liùshíliù suì, tā qīnqiè de qǐng dàjiā hē chá chī yuèbǐng, hái liáoqǐ bàba māma hé jiārén de gùshi. Xíjiān, Lǐ Zhàoxiū zhǎnshì shūfǎ, dàjiā kuā tā huì xiě hěn piàoliang de Hànzì. Zhè shí, Tàiyīyuàn de Yè Qīngyáo gūniang zǒu jìn zhúmén. Tā zǐxì wén le wén Zhāng Fānghé gěi de xiāngdài, shuō tā néng biànrèn lǐmiàn de cǎoyào, qǐng dàjiā míngtiān qù yàofáng chámíng zhēnxiàng!",
+        "Jīntiān shàngwǔ, dàjiā láidào Lín Wénxún lǎoxiānsheng de dà cháyuán. Cháyuán hěn piàoliang, huāxiāng mǎnyuàn. Chéng Míngxiá lǎofūrén jīnnián liùshíliù suì, tā qīnqiè de qǐng dàjiā hē chá chī yuèbǐng, hái liáoqǐ bàba māma hé jiārén de gùshi. Xíjiān, Lǐ Zhāoxiū zhǎnshì shūfǎ, dàjiā kuā tā huì xiě hěn piàoliang de Hànzì. Zhè shí, Tàiyīyuàn de Yè Qīngyáo gūniang zǒu jìn zhúmén. Tā zǐxì wén le wén Zhāng Fānghé gěi de xiāngdài, shuō tā néng biànrèn lǐmiàn de cǎoyào, qǐng dàjiā míngtiān qù yàofáng chámíng zhēnxiàng!",
       viTranslation:
         'Sáng nay, mọi người tới khu vườn trà rộng lớn của lão tiên sinh Lâm Văn Tuân. Vườn trà vô cùng xinh đẹp, hương hoa ngập tràn sân viện. Trình Minh Hà lão phu nhân năm nay 66 tuổi, bà niềm nở mời mọi người uống trà ăn bánh trung thu, còn trò chuyện về cha mẹ và gia đình. Trong tiệc, Lý Triêu Tu trổ tài thư pháp, ai nấy đều khen chàng biết viết chữ Hán rất đẹp. Đúng lúc ấy, cô nương Diệp Thanh Dao của Thái Y Viện bước qua cổng trúc. Nàng cẩn thận ngửi chiếc túi thơm do Trương Phương Hà đưa, nói rằng nàng có thể nhận diện thảo dược bên trong và mời mọi người ngày mai tới dược phòng tra rõ chân tướng!',
       questions: [
@@ -1541,9 +1541,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Cơn Mưa Thu Tại Dược Phòng Thái Y (Đọc hiểu Hồi 9)',
       hanziPassage:
-        '今天上午下雨了，长安的天气很冷。李兆修、沈清鸾和裴昭璃打伞来到太医院药房。魏红灵医生和叶青瑶请大家喝一点儿热姜茶。他们仔细看香袋里的草药，发现里面有宫廷红花。这时沈清鸾大叫：“我刚才看见一个黑衣人在门口！”李兆修往外看，却没有看见。雨停后，叶青瑶递给他们一张写着日期的出药记录！',
+        '今天上午下雨了，长安的天气很冷。李朝修、沈清鸾和裴昭璃打伞来到太医院药房。魏红灵医生和叶青瑶请大家喝一点儿热姜茶。他们仔细看香袋里的草药，发现里面有宫廷红花。这时沈清鸾大叫：“我刚才看见一个黑衣人在门口！”李朝修往外看，却没有看见。雨停后，叶青瑶递给他们一张写着日期的出药记录！',
       pinyinPassage:
-        "Jīntiān shàngwǔ xiàyǔ le, Cháng'ān de tiānqì hěn lěng. Lǐ Zhàoxiū, Shěn Qīngluán hé Péi Zhāolí dǎsǎn láidào Tàiyīyuàn yàofáng. Wèi Hónglíng yīshēng hé Yè Qīngyáo qǐng dàjiā hē yìdiǎnr rè jiāngchá. Tāmen zǐxì kàn xiāngdài lǐ de cǎoyào, fāxiàn lǐmiàn yǒu gōngtíng hónghuā. Zhè shí Shěn Qīngluán dàjiào: “Wǒ gāngcái kànjiàn yí ge hēiyīrén zài ménkǒu!” Lǐ Zhàoxiū wǎngwài kàn, què méiyǒu kànjiàn. Yǔ tíng hòu, Yè Qīngyáo dìgěi tāmen yì zhāng xiězhe rìqī de chūyào jìlù!",
+        "Jīntiān shàngwǔ xiàyǔ le, Cháng'ān de tiānqì hěn lěng. Lǐ Zhāoxiū, Shěn Qīngluán hé Péi Zhāolí dǎsǎn láidào Tàiyīyuàn yàofáng. Wèi Hónglíng yīshēng hé Yè Qīngyáo qǐng dàjiā hē yìdiǎnr rè jiāngchá. Tāmen zǐxì kàn xiāngdài lǐ de cǎoyào, fāxiàn lǐmiàn yǒu gōngtíng hónghuā. Zhè shí Shěn Qīngluán dàjiào: “Wǒ gāngcái kànjiàn yí ge hēiyīrén zài ménkǒu!” Lǐ Zhāoxiū wǎngwài kàn, què méiyǒu kànjiàn. Yǔ tíng hòu, Yè Qīngyáo dìgěi tāmen yì zhāng xiězhe rìqī de chūyào jìlù!",
       viTranslation:
         'Sáng nay trời đổ mưa, thời tiết Trường An rất lạnh. Lý Triêu Tu, Thẩm Thanh Loan và Bùi Chiêu Ly che ô tới Dược Phòng Thái Y Viện. Lang y Ngụy Hồng Linh và Diệp Thanh Dao mời mọi người uống một chút trà gừng nóng. Họ cẩn thận xem thảo dược trong túi thơm, phát hiện có cánh hồng hoa cung đình. Đúng lúc đó Thẩm Thanh Loan kêu lên: “Vừa nãy muội nhìn thấy một người áo đen ở ngoài cổng!” Lý Triêu Tu nhìn ra nhưng không thấy. Khi mưa tạnh, Diệp Thanh Dao trao cho họ một tờ ghi chép xuất dược có ghi rõ ngày tháng!',
       questions: [
@@ -1669,9 +1669,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Nhật Ký Tháng Năm & Thùng Gỗ Ấn Sen Đỏ (Đọc hiểu Hồi 10)',
       hanziPassage:
-        '五月十一号星期四上午，林文遵老先生和林安若核对记录，发现药材是昨天五月十号运去长安驿站的。李兆修立刻飞鸽报信（就像给朋友打电话一样），通知魏同仲大人和程云绫。接着大家坐出租车赶到车站，在苏明月的帮助下找到了盖着红莲印章的木箱！傍晚时分，神秘女子胡红绒掀开车帘冷冷一笑，一场大对决即将开始！',
+        '五月十一号星期四上午，林文荀老先生和林安若核对记录，发现药材是昨天五月十号运去长安驿站的。李朝修立刻飞鸽报信（就像给朋友打电话一样），通知魏同仲大人和程云绫。接着大家坐出租车赶到车站，在苏明月的帮助下找到了盖着红莲印章的木箱！傍晚时分，神秘女子胡红绒掀开车帘冷冷一笑，一场大对决即将开始！',
       pinyinPassage:
-        "Wǔ yuè shíyī hào xīngqīsì shàngwǔ, Lín Wénzūn lǎoxiānsheng hé Lín Ānruò héduì jìlù, fāxiàn yàocái shì zuótiān wǔ yuè shí hào yùnqù Cháng'ān yìzhàn de. Lǐ Zhàoxiū lìkè fēigē bàoxìn (jiù xiàng gěi péngyou dǎ diànhuà yíyàng), tōngzhī Wèi Tóngzhòng dàrén hé Chéng Yúnlíng. Jiēzhe dàjiā zuò chūzūchē gǎndào chēzhàn, zài Sū Míngyuè de bāngzhù xià zhǎodào le gàizhe hónglián yìnzhāng de mùxiāng! Bàngwǎn shífēn, shénmì nǚzǐ Hú Hóngróng xiānkāi chēlián lěnglěng yí xiào, yì chǎng dà duìjué jíjiāng kāishǐ!",
+        "Wǔ yuè shíyī hào xīngqīsì shàngwǔ, Lín Wénxún lǎoxiānsheng hé Lín Ānruò héduì jìlù, fāxiàn yàocái shì zuótiān wǔ yuè shí hào yùnqù Cháng'ān yìzhàn de. Lǐ Zhāoxiū lìkè fēigē bàoxìn (jiù xiàng gěi péngyou dǎ diànhuà yíyàng), tōngzhī Wèi Tóngzhòng dàrén hé Chéng Yúnlíng. Jiēzhe dàjiā zuò chūzūchē gǎndào chēzhàn, zài Sū Míngyuè de bāngzhù xià zhǎodào le gàizhe hónglián yìnzhāng de mùxiāng! Bàngwǎn shífēn, shénmì nǚzǐ Hú Hóngróng xiānkāi chēlián lěnglěng yí xiào, yì chǎng dà duìjué jíjiāng kāishǐ!",
       viTranslation:
         'Sáng Thứ Năm ngày 11 tháng 5, lão tiên sinh Lâm Văn Tuân và Lâm An Nhược đối chiếu sổ sách, phát hiện dược liệu bị chuyển tới Dịch Trạm Trường An vào hôm qua 10 tháng 5. Lý Triêu Tu lập tức thả bồ câu cấp báo (giống như gọi điện thoại cho bạn bè), thông báo tới Ngụy Đồng Trọng đại nhân và Trình Vân Lăng. Sau đó mọi người thuê xe chạy gấp tới bến trạm, được Tô Minh Nguyệt giúp tìm ra thùng gỗ đóng dấu hoa sen đỏ! Lúc hoàng hôn, nữ nhân bí ẩn Hồ Hồng Nhung vén rèm xe mỉm cười lạnh lùng — một màn đấu trí lớn sắp bắt đầu!',
       questions: [
@@ -1789,9 +1789,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Mật Hội Đình Đèn Lồng & Nữ Hiệp Mộ Dung Sương (Đọc hiểu Hồi 11)',
       hanziPassage:
-        '灯笼夜，李兆修和裴昭离来到小亭，遇见了神秘的胡红绒。突然，女侠慕容霜从屋檐跃下保护大家！他们在桌子上发现了账本，又在桌子下找到了藏着的密卷。胡红绒笑着说：“我没拿钱，也没做坏事，我一直在暗中查那个贪官！”魏同仲大人带人抓住了真正的坏人。破案以后，大家高兴地去夜市商店买了苹果、水果和漂亮杯子，还接到了除夕升官的诏书！',
+        '灯笼夜，李朝修和裴昭璃来到小亭，遇见了神秘的胡红绒。突然，女侠慕容霜从屋檐跃下保护大家！他们在桌子上发现了账本，又在桌子下找到了藏着的密卷。胡红绒笑着说：“我没拿钱，也没做坏事，我一直在暗中查那个贪官！”魏同仲大人带人抓住了真正的坏人。破案以后，大家高兴地去夜市商店买了苹果、水果和漂亮杯子，还接到了除夕升官的诏书！',
       pinyinPassage:
-        'Dēnglong yè, Lǐ Zhàoxiū hé Péi Zhāolí láidào xiǎotíng, yùjiàn le shénmì de Hú Hóngróng. Tūrán, nǚxiá Mùróng Shuāng cóng wūyán yuèxià bǎohù dàjiā! Tāmen zài zhuōzi shàng fāxiàn le zhàngběn, yòu zài zhuōzi xià zhǎodào le cángzhe de mìjuàn. Hú Hóngróng xiàozhe shuō: "Wǒ méi ná qián, yě méi zuò huàishì, wǒ yìzhí zài ànzhōng chá nàge tānguān!" Wèi Tóngzhòng dàrén dài rén zhuāzhù le zhēnzhèng de huàirén. Pò\'àn yǐhòu, dàjiā gāoxìng de qù yèshì shāngdiàn mǎi le píngguǒ, shuǐguǒ hé piàoliang bēizi, hái jiēdào le Chúxī shēngguān de zhàoshū!',
+        'Dēnglong yè, Lǐ Zhāoxiū hé Péi Zhāolí láidào xiǎotíng, yùjiàn le shénmì de Hú Hóngróng. Tūrán, nǚxiá Mùróng Shuāng cóng wūyán yuèxià bǎohù dàjiā! Tāmen zài zhuōzi shàng fāxiàn le zhàngběn, yòu zài zhuōzi xià zhǎodào le cángzhe de mìjuàn. Hú Hóngróng xiàozhe shuō: "Wǒ méi ná qián, yě méi zuò huàishì, wǒ yìzhí zài ànzhōng chá nàge tānguān!" Wèi Tóngzhòng dàrén dài rén zhuāzhù le zhēnzhèng de huàirén. Pò\'àn yǐhòu, dàjiā gāoxìng de qù yèshì shāngdiàn mǎi le píngguǒ, shuǐguǒ hé piàoliang bēizi, hái jiēdào le Chúxī shēngguān de zhàoshū!',
       viTranslation:
         'Đêm đèn lồng, Lý Triêu Tu và Bùi Chiêu Ly tới tiểu đình gặp Hồ Hồng Nhung bí ẩn. Bất ngờ nữ hiệp Mộ Dung Sương từ mái hiên nhảy xuống bảo vệ mọi người! Họ phát hiện quyển sổ trên bàn, lại tìm thấy mật quyển giấu dưới gầm bàn. Hồ Hồng Nhung mỉm cười nói: "Ta không lấy tiền, cũng không làm việc xấu, ta vẫn luôn âm thầm điều tra tên tham quan kia!" Ngụy Đồng Trọng đại nhân dẫn người bắt gọn hung thủ thật sự. Phá án xong, cả nhóm vui vẻ ra phố chợ đêm mua táo, trái cây cùng chén sứ đẹp, và đón nhận chiếu chỉ thăng phẩm đêm Giao Thừa!',
       questions: [
@@ -1913,9 +1913,9 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
     reading: {
       title: 'Đêm Giao Thừa Thăng Phẩm & Mật Chiếu HSK 2 (Đọc hiểu Tổng kết Hồi 12)',
       hanziPassage:
-        '除夕上午，长安下着小雪，天气很冷，但大殿里很暖和。魏同仲大人亲自为李兆修升官！中午，沈青鸾、裴昭离、苏明月、慕容霜和叶青瑶五位红颜一起在梅花亭做饭庆祝。下午大家看灯影戏，就像看电影和电视一样精彩！傍晚，一封金色密诏送来——长安外府出现新奇案！在漫天烟花下，李兆修微笑着说：“我爱长安，我也会听、说、读、写汉语了！明天一起开启HSK二级吧！”',
+        '除夕上午，长安下着小雪，天气很冷，但大殿里很暖和。魏同仲大人亲自为李朝修升官！中午，沈青鸾、裴昭璃、苏明月、慕容霜和叶青瑶五位红颜一起在梅花亭做饭庆祝。下午大家看灯影戏，就像看电影和电视一样精彩！傍晚，一封金色密诏送来——长安外府出现新奇案！在漫天烟花下，李朝修微笑着说：“我爱长安，我也会听、说、读、写汉语了！明天一起开启HSK二级吧！”',
       pinyinPassage:
-        "Chúxī shàngwǔ, Cháng'ān xiàzhe xiǎoxuě, tiānqì hěn lěng, dàn dàdiàn lǐ hěn nuǎnhuo. Wèi Tóngzhòng dàrén qīnzì wèi Lǐ Zhàoxiū shēngguān! Zhōngwǔ, Shěn Qīngluán, Péi Zhāolí, Sū Míngyuè, Mùróng Shuāng hé Yè Qīngyáo wǔ wèi hóngyán yìqǐ zài Méihuātíng zuòfàn qìngzhù. Xiàwǔ dàjiā kàn dēngyǐngxì, jiù xiàng kàn diànyǐng hé diànshì yíyàng jīngcǎi! Bàngwǎn, yì fēng jīnsè mìzhào sònglái — Cháng'ān wàifǔ chūxiàn xīn qí'àn! Zài màntiān yānhuā xià, Lǐ Zhàoxiū wēixiàozhe shuō: \"Wǒ ài Cháng'ān, wǒ yě huì tīng, shuō, dú, xiě Hànyǔ le! Míngtiān yìqǐ kāiqǐ HSK èrjí ba!\"",
+        "Chúxī shàngwǔ, Cháng'ān xiàzhe xiǎoxuě, tiānqì hěn lěng, dàn dàdiàn lǐ hěn nuǎnhuo. Wèi Tóngzhòng dàrén qīnzì wèi Lǐ Zhāoxiū shēngguān! Zhōngwǔ, Shěn Qīngluán, Péi Zhāolí, Sū Míngyuè, Mùróng Shuāng hé Yè Qīngyáo wǔ wèi hóngyán yìqǐ zài Méihuātíng zuòfàn qìngzhù. Xiàwǔ dàjiā kàn dēngyǐngxì, jiù xiàng kàn diànyǐng hé diànshì yíyàng jīngcǎi! Bàngwǎn, yì fēng jīnsè mìzhào sònglái — Cháng'ān wàifǔ chūxiàn xīn qí'àn! Zài màntiān yānhuā xià, Lǐ Zhāoxiū wēixiàozhe shuō: \"Wǒ ài Cháng'ān, wǒ yě huì tīng, shuō, dú, xiě Hànyǔ le! Míngtiān yìqǐ kāiqǐ HSK èrjí ba!\"",
       viTranslation:
         'Sáng Giao Thừa, Trường An rơi tuyết nhẹ, trời rất lạnh nhưng trong đại điện vô cùng ấm áp. Ngụy Đồng Trọng đại nhân đích thân làm lễ thăng phẩm cho Lý Triêu Tu! Buổi trưa, năm vị hồng nhan Thẩm Thanh Loan, Bùi Chiêu Ly, Tô Minh Nguyệt, Mộ Dung Sương và Diệp Thanh Dao cùng quây quần nấu tiệc mừng dưới Đình Hoa Mai. Buổi chiều mọi người thưởng thức ảnh kịch đèn kéo quân, đặc sắc như xem phim và truyền hình vậy! Lúc chập tối, một phong Mật Chiếu hoàng kim được đưa tới — ngoại phủ Trường An xuất hiện kỳ án mới! Dưới bầu trời pháo hoa rực rỡ, Lý Triêu Tu mỉm cười nói: "Ta yêu Trường An, ta cũng đã biết nghe, nói, đọc, viết tiếng Hán rồi! Ngày mai cùng mở ra HSK 2 nhé!"',
       questions: [
@@ -1924,7 +1924,7 @@ export const HSK1_12HOI_FOUR_SKILL_PACKS: Record<
           prompt: 'Lễ thăng phẩm của Lý Triêu Tu diễn ra vào buổi nào trong ngày Giao Thừa?',
           options: ['Buổi sáng (上午)', 'Buổi trưa (中午)', 'Nửa đêm'],
           correctIndex: 0,
-          explanation: '除夕上午……魏同仲大人亲自为李兆修升官！(Sáng Giao Thừa được thăng phẩm).',
+          explanation: '除夕上午……魏同仲大人亲自为李朝修升官！(Sáng Giao Thừa được thăng phẩm).',
         },
         {
           id: 'h12-read-q2',

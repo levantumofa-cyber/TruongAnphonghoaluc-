@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import {
   AlertCircle,
   BookMarked,
@@ -293,7 +294,7 @@ export default function TruongAnStudioPanel({
       if (!res.ok) {
         throw new Error(data.error || 'Không thể phân tích Sổ lỗi sai lúc này. Vui lòng thử lại.');
       }
-      setMistakeAnalysis(data);
+      setMistakeAnalysis(shuffleChoicesDeep(data));
     } catch (err: unknown) {
       setMistakeAnalysisError(
         err instanceof Error

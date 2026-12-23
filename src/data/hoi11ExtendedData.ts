@@ -78,7 +78,7 @@ export const HSK1_HOI11_EXTENDED: Hoi1ExtendedData = {
           panelId: '11-1-1',
           speaker: 'Lý Triêu Tu',
           pose: 'Bước vào hành lang đèn lồng bên Bùi Chiêu Ly · Cảnh giác quan sát tiểu đình',
-          hanzi: '昭离你看，胡红绒怎么一个人在这里等我们？',
+          hanzi: '昭璃你看，胡红绒怎么一个人在这里等我们？',
           pinyin: 'Zhāolí nǐ kàn, Hú Hóngróng zěnme yígè rén zài zhèlǐ děng wǒmen?',
           vi: 'Chiêu Ly nhìn kìa, sao Hồ Hồng Nhung lại đợi chúng ta một mình ở đây?',
           bubbleAnchor: { left: 27, top: 8, maxWidth: 21, tail: 'left' },

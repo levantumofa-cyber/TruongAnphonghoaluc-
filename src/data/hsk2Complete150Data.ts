@@ -318,9 +318,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Hồ Sơ Mật Chiếu Ngân Khố Trường An (Đọc hiểu HSK 2 · Hồi 1)',
       hanziPassage:
-        '新年刚过，七品判官李兆修收到了府尹魏同仲的金色密诏。银库房间里的门开着，蜡封已经破了，箱子里少了一箱官银，桌子上只放着一个奇怪的红色印章。裴昭离仔细看了看，告诉大家：“这种波浪莲花印，我在府衙从来没见过，它是什么意思呢？”沈清鸾想起西市商会的铜牌，大家马上知道问题出在西市！傍晚，李兆修告诉慕容霜帮忙守城，然后一起去西市找苏明月查明真相。',
+        '新年刚过，七品判官李朝修收到了府尹魏同仲的金色密诏。银库房间里的门开着，蜡封已经破了，箱子里少了一箱官银，桌子上只放着一个奇怪的红色印章。裴昭璃仔细看了看，告诉大家：“这种波浪莲花印，我在府衙从来没见过，它是什么意思呢？”沈清鸾想起西市商会的铜牌，大家马上知道问题出在西市！傍晚，李朝修告诉慕容霜帮忙守城，然后一起去西市找苏明月查明真相。',
       pinyinPassage:
-        'Xīnnián gāng guò, qīpǐn pànguān Lǐ Zhàoxiū shōudào le fǔyǐn Wèi Tóngzhòng de jīnsè mìzhào. Yínkù fángjiān lǐ de mén kāi zhe, làfēng yǐjīng pò le, xiāngzi lǐ shǎo le yì xiāng guānyín, zhuōzi shàng zhǐ fàng zhe yí gè qíguài de hóngsè yìnzhāng. Péi Zhāolí zǐxì kàn le kàn, gàosu dàjiā: "Zhè zhǒng bōlàng liánhuā yìn, wǒ zài fǔyá cónglái méi jiàn guo, tā shì shénme yìsi ne?" Shěn Qīngluán xiǎngqǐ Xīshì shānghuì de tóngpái, dàjiā mǎshàng zhīdào wèntí chū zài Xīshì! Bàngwǎn, Lǐ Zhàoxiū gàosu Mùróng Shuāng bāngmáng shǒuchéng, ránhòu yìqǐ qù Xīshì zhǎo Sū Míngyuè chámíng zhēnxiàng.',
+        'Xīnnián gāng guò, qīpǐn pànguān Lǐ Zhāoxiū shōudào le fǔyǐn Wèi Tóngzhòng de jīnsè mìzhào. Yínkù fángjiān lǐ de mén kāi zhe, làfēng yǐjīng pò le, xiāngzi lǐ shǎo le yì xiāng guānyín, zhuōzi shàng zhǐ fàng zhe yí gè qíguài de hóngsè yìnzhāng. Péi Zhāolí zǐxì kàn le kàn, gàosu dàjiā: "Zhè zhǒng bōlàng liánhuā yìn, wǒ zài fǔyá cónglái méi jiàn guo, tā shì shénme yìsi ne?" Shěn Qīngluán xiǎngqǐ Xīshì shānghuì de tóngpái, dàjiā mǎshàng zhīdào wèntí chū zài Xīshì! Bàngwǎn, Lǐ Zhāoxiū gàosu Mùróng Shuāng bāngmáng shǒuchéng, ránhòu yìqǐ qù Xīshì zhǎo Sū Míngyuè chámíng zhēnxiàng.',
       viTranslation:
         'Năm mới vừa qua, Thất phẩm Phán quan Lý Triêu Tu nhận được mật chiếu hoàng kim của Phủ Doãn Ngụy Đồng Trọng. Cửa gian phòng ngân khố đang để mở, dấu niêm phong sáp đã bị vỡ, trong rương thiếu mất một rương bạc công, trên bàn chỉ đang đặt một con dấu màu đỏ kỳ lạ. Bùi Chiêu Ly xem xét kỹ lưỡng rồi nói với mọi người: "Loại dấu hoa sen sóng nước này, ta chưa từng thấy bao giờ ở phủ nha, nó có ý nghĩa gì nhỉ?" Thẩm Thanh Loan nhớ tới đồng bài thương hội Tây Thị, cả nhóm lập tức biết vấn đề xuất phát từ Tây Thị! Chập tối, Lý Triêu Tu báo cho Mộ Dung Sương hỗ trợ tuần thành, rồi cùng nhau tới Tây Thị tìm Tô Minh Nguyệt làm rõ chân tướng.',
       questions: [
@@ -445,9 +445,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Ba Canh Giờ Mất Tích Trên Đường Tây Thị (Đọc hiểu HSK 2 · Hồi 2)',
       hanziPassage:
-        '西市商会每天都很忙。苏明月请李兆修和裴昭离进账房查账，书吏程云凌看起来很累。李兆修看完账本，马上发现时间不对：官银车早上七点就从府衙出发了，平时一个小时就能到，可今天十点才到西市，整整慢了两个小时！与此同时，沈清鸾在仓库看见工人们正在准备新箱子呢，她在车轮上发现了荷花渠的淤泥和碎红蜡。晚上，程云凌终于交出了一块铜牌——所有线索都指向平准署的大银秤！',
+        '西市商会每天都很忙。苏明月请李朝修和裴昭璃进账房查账，书吏程云凌看起来很累。李朝修看完账本，马上发现时间不对：官银车早上七点就从府衙出发了，平时一个小时就能到，可今天十点才到西市，整整慢了两个小时！与此同时，沈清鸾在仓库看见工人们正在准备新箱子呢，她在车轮上发现了荷花渠的淤泥和碎红蜡。晚上，程云凌终于交出了一块铜牌——所有线索都指向平准署的大银秤！',
       pinyinPassage:
-        'Xīshì shānghuì měitiān dōu hěn máng. Sū Míngyuè qǐng Lǐ Zhàoxiū hé Péi Zhāolí jìn zhàngfáng cházhàng, shūlì Chéng Yúnlíng kàn qǐlái hěn lèi. Lǐ Zhàoxiū kànwán zhàngběn, mǎshàng fāxiàn shíjiān bú duì: guānyínchē zǎoshang qī diǎn jiù cóng fǔyá chūfā le, píngshí yí gè xiǎoshí jiù néng dào, kě jīntiān shí diǎn cái dào Xīshì, zhěngzhěng màn le liǎng gè xiǎoshí! Yǔcǐ tóngshí, Shěn Qīngluán zài cāngkù kànjiàn gōngrénmen zhèngzài zhǔnbèi xīn xiāngzi ne, tā zài chēlún shàng fāxiàn le héhuāqú de yūní hé suì hónglà. Wǎnshang, Chéng Yúnlíng zhōngyú jiāochū le yí kuài tóngpái — suǒyǒu xiànsuǒ dōu zhǐxiàng Píngzhǔnshǔ de dàyínchèng!',
+        'Xīshì shānghuì měitiān dōu hěn máng. Sū Míngyuè qǐng Lǐ Zhāoxiū hé Péi Zhāolí jìn zhàngfáng cházhàng, shūlì Chéng Yúnlíng kàn qǐlái hěn lèi. Lǐ Zhāoxiū kànwán zhàngběn, mǎshàng fāxiàn shíjiān bú duì: guānyínchē zǎoshang qī diǎn jiù cóng fǔyá chūfā le, píngshí yí gè xiǎoshí jiù néng dào, kě jīntiān shí diǎn cái dào Xīshì, zhěngzhěng màn le liǎng gè xiǎoshí! Yǔcǐ tóngshí, Shěn Qīngluán zài cāngkù kànjiàn gōngrénmen zhèngzài zhǔnbèi xīn xiāngzi ne, tā zài chēlún shàng fāxiàn le héhuāqú de yūní hé suì hónglà. Wǎnshang, Chéng Yúnlíng zhōngyú jiāochū le yí kuài tóngpái — suǒyǒu xiànsuǒ dōu zhǐxiàng Píngzhǔnshǔ de dàyínchèng!',
       viTranslation:
         'Thương hội Tây Thị mỗi ngày đều rất bận rộn. Tô Minh Nguyệt mời Lý Triêu Tu và Bùi Chiêu Ly vào phòng kế toán kiểm sổ, thư lại kho bạc Trình Vân Lăng trông rất mệt mỏi. Lý Triêu Tu xem xong sổ lập tức phát hiện thời gian không đúng: xe bạc công sáng sớm 7 giờ đã xuất phát từ phủ nha, bình thường 1 tiếng là tới được, thế nhưng hôm nay tận 10 giờ mới tới Tây Thị, chậm trọn hai tiếng đồng hồ! Cùng lúc đó, Thẩm Thanh Loan ở nhà kho thấy các nhân công đang chuẩn bị rương mới, nàng phát hiện trên vành bánh xe dính bùn kênh hoa sen và mảnh sáp đỏ vỡ. Buổi tối, Trình Vân Lăng cuối cùng giao ra một tấm đồng bài thông hành — mọi manh mối đều chỉ thẳng về chiếc cân bạc lớn tại Bình Chuẩn Thự!',
       questions: [
@@ -572,9 +572,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đại Cân Bình Chuẩn Thự & Màn Đối Đầu Hồ Hồng Nhung (Đọc hiểu HSK 2 · Hồi 3)',
       hanziPassage:
-        '来到平准署，库官打开了一箱新官银。苏明月拿起一块仔细看，觉得外面跟真的一样，但手感不对。放到大银秤上一比，这块新银果然比真银轻一点儿！李兆修把假银劈开，里面竟然是便宜的铅芯，夹缝里还藏着一层带着冷香的白粉。裴昭离查出账本也改错了，说查清幕后主使比追回银子更重要。这时，手持黑玉烟管的胡红绒从屏风后走出来，笑着反问谁对谁错。李兆修收好白粉，决定立刻去水榭药坊找最清楚奇毒的叶青瑶！',
+        '来到平准署，库官打开了一箱新官银。苏明月拿起一块仔细看，觉得外面跟真的一样，但手感不对。放到大银秤上一比，这块新银果然比真银轻一点儿！李朝修把假银劈开，里面竟然是便宜的铅芯，夹缝里还藏着一层带着冷香的白粉。裴昭璃查出账本也改错了，说查清幕后主使比追回银子更重要。这时，手持黑玉烟管的胡红绒从屏风后走出来，笑着反问谁对谁错。李朝修收好白粉，决定立刻去水榭药坊找最清楚奇毒的叶青瑶！',
       pinyinPassage:
-        'Láidào Píngzhǔnshǔ, kùguān dǎkāi le yì xiāng xīn guānyín. Sū Míngyuè náqǐ yí kuài zǐxì kàn, juéde wàimiàn gēn zhēn de yíyàng, dàn shǒugǎn búduì. Fàngdào dàyínchèng shàng yì bǐ, zhè kuài xīnyín guǒrán bǐ zhēnyín qīng yìdiǎnr! Lǐ Zhàoxiū bǎ jiǎyín pīkāi, lǐmiàn jìngrán shì piányi de qiānxīn, jiāfèng lǐ hái cáng zhe yì céng dài zhe lěngxiāng de báifěn. Péi Zhāolí cháchū zhàngběn yě gǎicuò le, shuō cháqīng mùhòu zhǔshǐ bǐ zhuīhuí yínzi gèng zhòngyào. Zhè shí, shǒuchí hēiyù yānguǎn de Hú Hóngróng cóng píngfēng hòu zǒu chūlái, xiào zhe fǎnwèn shéi duì shéi cuò. Lǐ Zhàoxiū shōuhǎo báifěn, juédìng lìkè qù Shuǐxiè yàofáng zhǎo zuì qīngchu qídú de Yè Qīngyáo!',
+        'Láidào Píngzhǔnshǔ, kùguān dǎkāi le yì xiāng xīn guānyín. Sū Míngyuè náqǐ yí kuài zǐxì kàn, juéde wàimiàn gēn zhēn de yíyàng, dàn shǒugǎn búduì. Fàngdào dàyínchèng shàng yì bǐ, zhè kuài xīnyín guǒrán bǐ zhēnyín qīng yìdiǎnr! Lǐ Zhāoxiū bǎ jiǎyín pīkāi, lǐmiàn jìngrán shì piányi de qiānxīn, jiāfèng lǐ hái cáng zhe yì céng dài zhe lěngxiāng de báifěn. Péi Zhāolí cháchū zhàngběn yě gǎicuò le, shuō cháqīng mùhòu zhǔshǐ bǐ zhuīhuí yínzi gèng zhòngyào. Zhè shí, shǒuchí hēiyù yānguǎn de Hú Hóngróng cóng píngfēng hòu zǒu chūlái, xiào zhe fǎnwèn shéi duì shéi cuò. Lǐ Zhāoxiū shōuhǎo báifěn, juédìng lìkè qù Shuǐxiè yàofáng zhǎo zuì qīngchu qídú de Yè Qīngyáo!',
       viTranslation:
         'Tới Bình Chuẩn Thự, quan kho mở ra một rương bạc công mới. Tô Minh Nguyệt nhấc một thỏi lên xem kỹ, cảm thấy bên ngoài giống hệt đồ thật nhưng cảm giác cầm tay không ổn. Đặt lên đại cân đồng so thử, thỏi bạc mới này quả nhiên nhẹ hơn bạc thật một chút! Lý Triêu Tu bổ đôi thỏi bạc giả, bên trong lại là lõi chì rẻ tiền, giữa khe đúc còn giấu một lớp bột trắng tỏa hương lạnh. Bùi Chiêu Ly tra ra sổ sách cũng bị sửa sai, nói rằng tra rõ kẻ chủ mưu đứng sau còn quan trọng hơn thu hồi bạc. Đúng lúc ấy, Hồ Hồng Nhung tay cầm tẩu ngọc đen bước ra từ sau bình phong, mỉm cười vặn hỏi ai đúng ai sai. Lý Triêu Tu gói kỹ mẫu bột trắng, quyết định lập tức tới Y quán Thủy Tạ tìm Diệp Thanh Dao — người rõ về kỳ độc nhất!',
       questions: [
@@ -700,9 +700,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Ngân Châm Hóa Tím & Chiếc Túi Hương Của Thần Y (Đọc hiểu HSK 2 · Hồi 4)',
       hanziPassage:
-        '李兆修和裴昭离来到水榭药坊，叶青瑶微笑着给他们倒热茶，劝公子要注意身体、好好休息。随后，叶青瑶和魏红绫一起把白粉磨开试毒，银针瞬间变紫——他们查得很清楚，这是宫廷奇毒“寒莲散”，而且和李兆修碎玉上的紫痕一样！见公子眼睛红了，叶青瑶立刻端来热药让他按时吃药，别生病。休息片刻后，李兆修认真抄下解毒方子，叶青瑶夸他写字写得很好。沈青鸾在旧医案里发现了五色花印，裴昭离觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案。临行前，叶青瑶亲手系上药囊，希望能帮助公子一路平安！',
+        '李朝修和裴昭璃来到水榭药坊，叶青瑶微笑着给他们倒热茶，劝公子要注意身体、好好休息。随后，叶青瑶和魏红绫一起把白粉磨开试毒，银针瞬间变紫——他们查得很清楚，这是宫廷奇毒“寒莲散”，而且和李朝修碎玉上的紫痕一样！见公子眼睛红了，叶青瑶立刻端来热药让他按时吃药，别生病。休息片刻后，李朝修认真抄下解毒方子，叶青瑶夸他写字写得很好。沈青鸾在旧医案里发现了五色花印，裴昭璃觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案。临行前，叶青瑶亲手系上药囊，希望能帮助公子一路平安！',
       pinyinPassage:
-        'Lǐ Zhàoxiū hé Péi Zhāolí láidào Shuǐxiè yàofáng, Yè Qīngyáo wēixiào zhe gěi tāmen dào rèchá, quàn gōngzǐ yào zhùyì shēntǐ, hǎohāo xiūxi. Suíhòu, Yè Qīngyáo hé Wèi Hónglíng yìqǐ bǎ báifěn mókāi shìdú, yínzhēn shùnjiān biàn zǐ — tāmen chá de hěn qīngchu, zhè shì gōngtíng qídú "Hánliánsǎn", érqiě hé Lǐ Zhàoxiū suìyù shàng de zǐhén yíyàng! Jiàn gōngzǐ yǎnjing hóng le, Yè Qīngyáo lìkè duānlái rèyào ràng tā ànshí chīyào, bié shēngbìng. Xiūxi piànkè hòu, Lǐ Zhàoxiū rènzhēn chāoxià jiědú fāngzi, Yè Qīngyáo kuā tā xiězì xiě de hěn hǎo. Shěn Qīngluán zài jiù yī\'àn lǐ fāxiàn le wǔsè huāyìn, Péi Zhāolí juéde zhè kěnéng gēn Péijiā jiùzhàng yǒuguān, biàn zhǔdòng tíchū dài dàjiā qù Péifǔ chá\'àn. Línxíng qián, Yè Qīngyáo qīnshǒu jìshàng yàonáng, xīwàng néng bāngzhù gōngzǐ yílù píng\'ān!',
+        'Lǐ Zhāoxiū hé Péi Zhāolí láidào Shuǐxiè yàofáng, Yè Qīngyáo wēixiào zhe gěi tāmen dào rèchá, quàn gōngzǐ yào zhùyì shēntǐ, hǎohāo xiūxi. Suíhòu, Yè Qīngyáo hé Wèi Hónglíng yìqǐ bǎ báifěn mókāi shìdú, yínzhēn shùnjiān biàn zǐ — tāmen chá de hěn qīngchu, zhè shì gōngtíng qídú "Hánliánsǎn", érqiě hé Lǐ Zhāoxiū suìyù shàng de zǐhén yíyàng! Jiàn gōngzǐ yǎnjing hóng le, Yè Qīngyáo lìkè duānlái rèyào ràng tā ànshí chīyào, bié shēngbìng. Xiūxi piànkè hòu, Lǐ Zhāoxiū rènzhēn chāoxià jiědú fāngzi, Yè Qīngyáo kuā tā xiězì xiě de hěn hǎo. Shěn Qīngluán zài jiù yī\'àn lǐ fāxiàn le wǔsè huāyìn, Péi Zhāolí juéde zhè kěnéng gēn Péijiā jiùzhàng yǒuguān, biàn zhǔdòng tíchū dài dàjiā qù Péifǔ chá\'àn. Línxíng qián, Yè Qīngyáo qīnshǒu jìshàng yàonáng, xīwàng néng bāngzhù gōngzǐ yílù píng\'ān!',
       viTranslation:
         'Lý Triêu Tu và Bùi Chiêu Ly tới Y quán Thủy Tạ, Diệp Thanh Dao mỉm cười rót trà nóng cho họ, khuyên công tử chú ý sức khỏe, nghỉ ngơi tử tế. Sau đó, Diệp Thanh Dao cùng Ngụy Hồng Linh giã bột trắng thử độc, ngân châm lập tức biến tím — họ kiểm tra rất rõ đây là kỳ độc cung đình "Hàn Liên Tán", hơn nữa còn giống hệt vết tím trên mảnh ngọc vỡ của Lý Triêu Tu! Thấy mắt công tử đỏ lên, Diệp Thanh Dao lập tức bưng bát thuốc nóng bảo chàng uống thuốc đúng giờ kẻo đổ bệnh. Nghỉ một lát, Lý Triêu Tu chăm chú chép lại đơn giải độc, Diệp Thanh Dao khen chàng viết chữ rất đẹp. Thẩm Thanh Loan phát hiện dấu hoa ngũ sắc trong sổ y án cũ, Bùi Chiêu Ly cảm thấy có lẽ liên quan tới sổ cũ nhà họ Bùi nên chủ động đề nghị dẫn mọi người về phủ họ Bùi tra án. Trước lúc lên đường, Diệp Thanh Dao tự tay buộc túi hương thuốc, hy vọng có thể giúp công tử thượng lộ bình an!',
       questions: [
@@ -715,7 +715,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Bột trắng là thuốc bổ giúp dễ ngủ',
           ],
           correctIndex: 1,
-          explanation: '银针瞬间变紫 — 是宫廷奇毒“寒莲散”，而且和李兆修碎玉上的紫痕一样！',
+          explanation: '银针瞬间变紫 — 是宫廷奇毒“寒莲散”，而且和李朝修碎玉上的紫痕一样！',
         },
         {
           id: 'hsk2-h4-r2',
@@ -726,7 +726,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Đi ra bến thuyền Khúc Giang dự tiệc ngay',
           ],
           correctIndex: 0,
-          explanation: '裴昭离觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案 (Nối thẳng sang Hồi 5!).',
+          explanation: '裴昭璃觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案 (Nối thẳng sang Hồi 5!).',
         },
       ],
     },
@@ -828,9 +828,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Phủ Họ Bùi & Bí Ẩn Mảnh Gấm Tam Sắc (Đọc hiểu HSK 2 · Hồi 5)',
       hanziPassage:
-        '李兆修跟着裴昭离来到裴府，见到了慈祥的老夫人和她的弟弟、妹妹。大家看到银库旁找到的残布，老夫人非常吃惊，说这种红、白、黑三种颜色的锦缎是裴家织坊专织的，外头根本买不到！这时，府里的孩子林俊明跑来说，昨晚他看见一个客人穿着黑红色的衣服、拿着黑玉烟管偷偷来到织坊。在林文荀的见证下，织坊管事承认为了给妻子凑药钱，把三色锦缎卖给了一位姓胡的夫人。李兆修立刻明白，那正是胡红绒！临走前，老夫人送给李兆修一身新青袍，林文荀也叮嘱他准备明天的中期考试。',
+        '李朝修跟着裴昭璃来到裴府，见到了慈祥的老夫人和她的弟弟、妹妹。大家看到银库旁找到的残布，老夫人非常吃惊，说这种红、白、黑三种颜色的锦缎是裴家织坊专织的，外头根本买不到！这时，府里的孩子林俊明跑来说，昨晚他看见一个客人穿着黑红色的衣服、拿着黑玉烟管偷偷来到织坊。在林文荀的见证下，织坊管事承认为了给妻子凑药钱，把三色锦缎卖给了一位姓胡的夫人。李朝修立刻明白，那正是胡红绒！临走前，老夫人送给李朝修一身新青袍，林文荀也叮嘱他准备明天的中期考试。',
       pinyinPassage:
-        'Lǐ Zhàoxiū gēn zhe Péi Zhāolí láidào Péifǔ, jiàndào le cíxiáng de lǎofūrén hé tā de dìdi, mèimei. Dàjiā kàndào yínkù páng zhǎodào de cánbù, lǎofūrén fēicháng chījīng, shuō zhè zhǒng hóng, bái, hēi sān zhǒng yánsè de jǐnduàn shì Péijiā zhīfáng zhuānzhī de, wàitou gēnběn mǎibudào! Zhè shí, fǔlǐ de háizi Lín Jùnmíng pǎo lái shuō, zuówǎn tā kànjiàn yí gè kèrén chuān zhe hēihóngsè de yīfu, ná zhe hēiyù yānguǎn tōutōu láidào zhīfáng. Zài Lín Wénxún de jiànzhèng xià, zhīfáng guǎnshì chéngrèn wèile gěi qīzi còu yàoqián, bǎ sānsè jǐnduàn mài gěi le yí wèi xìng Hú de fūrén. Lǐ Zhàoxiū lìkè míngbai, nà zhèng shì Hú Hóngróng! Línzǒu qián, lǎofūrén sòng gěi Lǐ Zhàoxiū yì shēn xīn qīngpáo, Lín Wénxún yě dīngzhǔ tā zhǔnbèi míngtiān de zhōngqī kǎoshì.',
+        'Lǐ Zhāoxiū gēn zhe Péi Zhāolí láidào Péifǔ, jiàndào le cíxiáng de lǎofūrén hé tā de dìdi, mèimei. Dàjiā kàndào yínkù páng zhǎodào de cánbù, lǎofūrén fēicháng chījīng, shuō zhè zhǒng hóng, bái, hēi sān zhǒng yánsè de jǐnduàn shì Péijiā zhīfáng zhuānzhī de, wàitou gēnběn mǎibudào! Zhè shí, fǔlǐ de háizi Lín Jùnmíng pǎo lái shuō, zuówǎn tā kànjiàn yí gè kèrén chuān zhe hēihóngsè de yīfu, ná zhe hēiyù yānguǎn tōutōu láidào zhīfáng. Zài Lín Wénxún de jiànzhèng xià, zhīfáng guǎnshì chéngrèn wèile gěi qīzi còu yàoqián, bǎ sānsè jǐnduàn mài gěi le yí wèi xìng Hú de fūrén. Lǐ Zhāoxiū lìkè míngbai, nà zhèng shì Hú Hóngróng! Línzǒu qián, lǎofūrén sòng gěi Lǐ Zhāoxiū yì shēn xīn qīngpáo, Lín Wénxún yě dīngzhǔ tā zhǔnbèi míngtiān de zhōngqī kǎoshì.',
       viTranslation:
         'Lý Triêu Tu theo Bùi Chiêu Ly tới phủ họ Bùi, gặp lão phu nhân hiền hậu cùng em trai và em gái nàng. Mọi người xem mảnh vải tìm thấy bên ngân khố, lão phu nhân vô cùng kinh ngạc, nói loại gấm phối ba sắc đỏ, trắng, đen này là xưởng họ Bùi chuyên dệt, bên ngoài căn bản không mua được! Lúc ấy, đứa trẻ trong phủ là Lâm Tuấn Minh chạy tới nói tối qua thấy một vị khách mặc áo màu đen đỏ, cầm tẩu ngọc đen lén tới xưởng dệt. Dưới sự chứng kiến của Lâm Văn Tuân, quản sự xưởng dệt thừa nhận vì gom tiền thuốc cho vợ nên đã bán gấm tam sắc cho một vị phu nhân họ Hồ. Lý Triêu Tu lập tức hiểu ra đó chính là Hồ Hồng Nhung! Trước lúc về, lão phu nhân tặng Lý Triêu Tu một bộ thanh bào mới, Lâm Văn Tuân cũng dặn chàng chuẩn bị cho kỳ thi giữa kỳ ngày mai.',
       questions: [
@@ -854,7 +854,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Đóng cửa xưởng dệt vĩnh viễn và không tra án nữa',
           ],
           correctIndex: 0,
-          explanation: '老夫人送给李兆修一身新青袍，林文荀也叮嘱他准备明天的中期考试 (Nối thẳng sang Hồi 6!).',
+          explanation: '老夫人送给李朝修一身新青袍，林文荀也叮嘱他准备明天的中期考试 (Nối thẳng sang Hồi 6!).',
         },
       ],
     },
@@ -947,8 +947,8 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
         id: 'hsk2-h6-s3',
         speaker: 'Ngụy Đồng Trọng',
         context: 'Công bố hạng Nhất 第一 cùng phó từ mức độ 非常',
-        hanzi: '李昭修此次考核得第一，非常出色！',
-        pinyin: 'Lǐ Zhàoxiū cǐcì kǎohé dé dì-yī, fēicháng chūsè!',
+        hanzi: '李朝修此次考核得第一，非常出色！',
+        pinyin: 'Lǐ Zhāoxiū cǐcì kǎohé dé dì-yī, fēicháng chūsè!',
         vi: 'Lý Triêu Tu kỳ khảo hạch lần này đạt hạng Nhất, vô cùng xuất sắc!',
         toneFocus: 'Đọc rõ 第一 (dì-yī: thanh 4 + thanh 1) và 非常 (fēicháng: thanh 1 + thanh 2).',
       },
@@ -956,9 +956,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Khảo Hạch Giữa Kỳ Công Đường & Tấm Thiệp Mời Khúc Giang (Đọc hiểu HSK 2 · Hồi 6)',
       hanziPassage:
-        '今天是府衙今年第一次大考试，魏府尹要求大家都要自己核对账目。李兆修一边打算盘，一边仔细看每一张单据，很快查出银库一共少了两千三百两银子！裴昭离和沈青鸾把破印、假银和五色单据摆上公堂，说明这两件证物互相关联，没有别的解释。随后，苏明月带着西市商会的底账进来作证，说自己来过三次平准署，每次记录都跟李大人算的一样。最后，魏府尹盖下红印，宣布李兆修得第一，非常出色！傍晚，他们又收到一张金边红帖，准备一起去曲江夜宴继续查案。',
+        '今天是府衙今年第一次大考试，魏府尹要求大家都要自己核对账目。李朝修一边打算盘，一边仔细看每一张单据，很快查出银库一共少了两千三百两银子！裴昭璃和沈青鸾把破印、假银和五色单据摆上公堂，说明这两件证物互相关联，没有别的解释。随后，苏明月带着西市商会的底账进来作证，说自己来过三次平准署，每次记录都跟李大人算的一样。最后，魏府尹盖下红印，宣布李朝修得第一，非常出色！傍晚，他们又收到一张金边红帖，准备一起去曲江夜宴继续查案。',
       pinyinPassage:
-        'Jīntiān shì fǔyá jīnnián dì-yī cì dà kǎoshì, Wèi Fǔyǐn yāoqiú dàjiā dōu yào zìjǐ héduì zhàngmù. Lǐ Zhàoxiū yìbiān dǎ suànpán, yìbiān zǐxì kàn měi yì zhāng dānjù, hěn kuài cháchū yínkù yígòng shǎo le liǎngqiān sānbǎi liǎng yínzi! Péi Zhāolí hé Shěn Qīngluán bǎ pòyìn, jiǎyín hé wǔsè dānjù bǎishàng gōngtáng, shuōmíng zhè liǎng jiàn zhèngwù hùxiāng guānlián, méiyǒu biéde jiěshì. Suíhòu, Sū Míngyuè dài zhe Xīshì shānghuì de dǐzhàng jìnlái zuòzhèng, shuō zìjǐ lái guo sān cì Píngzhǔnshǔ, měi cì jìlù dōu gēn Lǐ dàrén suàn de yíyàng. Zuìhòu, Wèi Fǔyǐn gàixià hóngyìn, xuānbù Lǐ Zhàoxiū dé dì-yī, fēicháng chūsè! Bàngwǎn, tāmen yòu shōudào yì zhāng jīnbiān hóngtiě, zhǔnbèi yìqǐ qù Qǔjiāng yèyàn jìxù chá\'àn.',
+        'Jīntiān shì fǔyá jīnnián dì-yī cì dà kǎoshì, Wèi Fǔyǐn yāoqiú dàjiā dōu yào zìjǐ héduì zhàngmù. Lǐ Zhāoxiū yìbiān dǎ suànpán, yìbiān zǐxì kàn měi yì zhāng dānjù, hěn kuài cháchū yínkù yígòng shǎo le liǎngqiān sānbǎi liǎng yínzi! Péi Zhāolí hé Shěn Qīngluán bǎ pòyìn, jiǎyín hé wǔsè dānjù bǎishàng gōngtáng, shuōmíng zhè liǎng jiàn zhèngwù hùxiāng guānlián, méiyǒu biéde jiěshì. Suíhòu, Sū Míngyuè dài zhe Xīshì shānghuì de dǐzhàng jìnlái zuòzhèng, shuō zìjǐ lái guo sān cì Píngzhǔnshǔ, měi cì jìlù dōu gēn Lǐ dàrén suàn de yíyàng. Zuìhòu, Wèi Fǔyǐn gàixià hóngyìn, xuānbù Lǐ Zhāoxiū dé dì-yī, fēicháng chūsè! Bàngwǎn, tāmen yòu shōudào yì zhāng jīnbiān hóngtiě, zhǔnbèi yìqǐ qù Qǔjiāng yèyàn jìxù chá\'àn.',
       viTranslation:
         'Hôm nay là kỳ khảo hạch lớn lần thứ nhất trong năm của Phủ nha, Phủ Doãn họ Ngụy yêu cầu mọi người đều phải tự mình đối chiếu sổ sách. Lý Triêu Tu vừa gảy bàn tính vừa xem kỹ mỗi một tờ chứng từ, rất nhanh tra ra ngân khố tổng cộng thiếu 2.300 lượng bạc! Bùi Chiêu Ly và Thẩm Thanh Loan bày mảnh ấn vỡ, bạc giả và tờ chứng từ ngũ sắc lên công đường, giải thích hai món vật chứng này liên kết chặt với nhau, không còn cách giải thích nào khác. Ngay sau đó, Tô Minh Nguyệt mang sổ gốc của Thương hội Tây Thị vào làm chứng, nói bản thân từng tới Bình Chuẩn Thự 3 lần, mỗi lần ghi chép đều khớp hệt với số Lý đại nhân tính. Cuối cùng, Phủ Doãn họ Ngụy đóng ấn son, tuyên bố Lý Triêu Tu đạt hạng Nhất, vô cùng xuất sắc! Chiều tối, họ lại nhận được một tấm thiệp đỏ viền vàng, chuẩn bị cùng nhau dự Yến tiệc đêm Khúc Giang tiếp tục tra án.',
       questions: [
@@ -971,7 +971,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Chưa có kết quả vì thiếu sổ gốc Thương hội Tây Thị',
           ],
           correctIndex: 0,
-          explanation: '银库一共少了两千三百两银子... 宣布李兆修得第一，非常出色！',
+          explanation: '银库一共少了两千三百两银子... 宣布李朝修得第一，非常出色！',
         },
         {
           id: 'hsk2-h6-r2',
@@ -998,9 +998,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
       {
         id: 'hsk2-h6-w2',
         promptVi: 'Ghép câu: "Lý Triêu Tu kỳ khảo hạch lần này đạt hạng Nhất, vô cùng xuất sắc!"',
-        targetHanzi: '李昭修这次考试得第一，非常出色！',
-        pinyin: 'Lǐ Zhàoxiū zhè cì kǎoshì dé dì-yī, fēicháng chūsè!',
-        tokens: ['李昭修', '这次考试', '得第一，', '非常出色！'],
+        targetHanzi: '李朝修这次考试得第一，非常出色！',
+        pinyin: 'Lǐ Zhāoxiū zhè cì kǎoshì dé dì-yī, fēicháng chūsè!',
+        tokens: ['李朝修', '这次考试', '得第一，', '非常出色！'],
         focusChars: ['次', '第', '百'],
       },
     ],
@@ -1083,9 +1083,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đêm Hoa Đăng Khúc Giang & Phong Mật Thư Sáp Đỏ (Đọc hiểu HSK 2 · Hồi 7)',
       hanziPassage:
-        '傍晚，曲江水榭挂满了红灯笼。苏明月笑着对李兆修和裴昭离说：“欢迎您来曲江宴！今晚有烤羊肉、鲜鱼、面条、鸡蛋汤、西域西瓜，还有热牛奶和咖啡，都非常好吃！”席间，胡红绒故意举杯敬茶，屏风后却有人悄悄放了一封信。热心的服务员张方河端来茶盘，小声提醒李大人。李兆修一看，服务员刚送给他的茶盘下面，果然压着一封红蜡密信！裴昭离认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。这时天空开始飘雪，三人披上斗篷，趁夜赶往城外！',
+        '傍晚，曲江水榭挂满了红灯笼。苏明月笑着对李朝修和裴昭璃说：“欢迎您来曲江宴！今晚有烤羊肉、鲜鱼、面条、鸡蛋汤、西域西瓜，还有热牛奶和咖啡，都非常好吃！”席间，胡红绒故意举杯敬茶，屏风后却有人悄悄放了一封信。热心的服务员张方河端来茶盘，小声提醒李大人。李朝修一看，服务员刚送给他的茶盘下面，果然压着一封红蜡密信！裴昭璃认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。这时天空开始飘雪，三人披上斗篷，趁夜赶往城外！',
       pinyinPassage:
-        'Bàngwǎn, Qǔjiāng shuǐxiè guàmǎn le hóng dēnglong. Sū Míngyuè xiào zhe duì Lǐ Zhàoxiū hé Péi Zhāolí shuō: "Huānyíng nín lái Qǔjiāngyàn! Jīnwǎn yǒu kǎo yángròu, xiānyú, miàntiáo, jīdàntāng, Xīyù xīguā, hái yǒu rè niúnǎi hé kāfēi, dōu fēicháng hǎochī!" Xíjiān, Hú Hóngróng gùyì jǔbēi jìngchá, píngfēng hòu què yǒurén qiāoqiāo fàng le yì fēng xìn. Rèxīn de fúwùyuán Zhāng Fānghé duānlái chápán, xiǎoshēng tíxǐng Lǐ dàrén. Lǐ Zhàoxiū yí kàn, fúwùyuán gāng sòng gěi tā de chápán xiàmiàn, guǒrán yā zhe yì fēng hónglà mìxìn! Péi Zhāolí rènchū zhè shì Cáo Mènglíng de bǐjì — tā wèile lìgōng shúzuì, sònglái le Xīmén wài mìcāng de dìzhǐ. Zhèshí tiānkōng kāishǐ piāoxuě, sānrén pīshang dǒupeng, chènyè gǎnwǎng chéngwài!',
+        'Bàngwǎn, Qǔjiāng shuǐxiè guàmǎn le hóng dēnglong. Sū Míngyuè xiào zhe duì Lǐ Zhāoxiū hé Péi Zhāolí shuō: "Huānyíng nín lái Qǔjiāngyàn! Jīnwǎn yǒu kǎo yángròu, xiānyú, miàntiáo, jīdàntāng, Xīyù xīguā, hái yǒu rè niúnǎi hé kāfēi, dōu fēicháng hǎochī!" Xíjiān, Hú Hóngróng gùyì jǔbēi jìngchá, píngfēng hòu què yǒurén qiāoqiāo fàng le yì fēng xìn. Rèxīn de fúwùyuán Zhāng Fānghé duānlái chápán, xiǎoshēng tíxǐng Lǐ dàrén. Lǐ Zhāoxiū yí kàn, fúwùyuán gāng sòng gěi tā de chápán xiàmiàn, guǒrán yā zhe yì fēng hónglà mìxìn! Péi Zhāolí rènchū zhè shì Cáo Mènglíng de bǐjì — tā wèile lìgōng shúzuì, sònglái le Xīmén wài mìcāng de dìzhǐ. Zhèshí tiānkōng kāishǐ piāoxuě, sānrén pīshang dǒupeng, chènyè gǎnwǎng chéngwài!',
       viTranslation:
         'Chập tối, thủy đình Khúc Giang treo kín đèn lồng đỏ. Tô Minh Nguyệt mỉm cười nói với Lý Triêu Tu và Bùi Chiêu Ly: "Hoan nghênh ngài tới Yến tiệc Khúc Giang! Tối nay có thịt cừu nướng, cá tươi, mì sợi, canh trứng gà, dưa hấu Tây Vực, còn có sữa bò nóng và cà phê, đều cực kỳ ngon!" Giữa tiệc, Hồ Hồng Nhung cố ý nâng chén mời trà, nhưng sau bình phong lại có người lặng lẽ đặt một phong thư. Tiểu nhị nhiệt tình Trương Phương Hà bưng khay trà tới, khẽ nhắc Lý đại nhân. Lý Triêu Tu nhìn xuống, dưới khay trà tiểu nhị vừa chuyển cho chàng quả nhiên kẹp một phong mật thư sáp đỏ! Bùi Chiêu Ly nhận ra đây là nét chữ của Tào Mạnh Linh — hắn vì muốn lập công chuộc tội nên gửi tới địa chỉ kho mật ngoài cửa Tây. Lúc ấy trời bắt đầu bay tuyết, ba người khoác áo choàng, thừa dịp đêm tối gấp rút ra ngoài thành!',
       questions: [
@@ -1098,7 +1098,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Phủ Doãn Ngụy Đồng Trọng gửi từ công đường',
           ],
           correctIndex: 1,
-          explanation: '裴昭离认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。',
+          explanation: '裴昭璃认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。',
         },
         {
           id: 'hsk2-h7-r2',
@@ -1210,9 +1210,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đêm Tuyết Đột Kích Kho Mật Ngoại Thành (Đọc hiểu HSK 2 · Hồi 8)',
       hanziPassage:
-        '昨天长安还是晴天，今天下午突然阴了，晚上竟然下雪了！李兆修、裴昭离和沈青鸾离开曲江宴，在西门外见到了骑马赶来的慕容霜。李兆修指着地图说：“密仓离西门不远，离运河非常近！”走到大树旁边，雪地上有两条路：左边去城外，右边通向密仓，雪里的脚印全往右边去了。慕容霜拔剑先进去查看，里面银箱已经搬空，但炉子里的炭火还是热的。这时曹孟灵从门外跑来交出船单，指着新留下的车辙喊道：“他们刚把银箱运到码头！”码头离这里很近，大家顺着雪路立刻快追！',
+        '昨天长安还是晴天，今天下午突然阴了，晚上竟然下雪了！李朝修、裴昭璃和沈青鸾离开曲江宴，在西门外见到了骑马赶来的慕容霜。李朝修指着地图说：“密仓离西门不远，离运河非常近！”走到大树旁边，雪地上有两条路：左边去城外，右边通向密仓，雪里的脚印全往右边去了。慕容霜拔剑先进去查看，里面银箱已经搬空，但炉子里的炭火还是热的。这时曹孟灵从门外跑来交出船单，指着新留下的车辙喊道：“他们刚把银箱运到码头！”码头离这里很近，大家顺着雪路立刻快追！',
       pinyinPassage:
-        'Zuótiān Cháng\'ān háishì qíngtiān, jīntiān xiàwǔ tūrán yīn le, wǎnshang jìngrán xiàxuě le! Lǐ Zhàoxiū, Péi Zhāolí hé Shěn Qīngluán líkāi Qǔjiāngyàn, zài Xīmén wài jiàndào le qímǎ gǎnlái de Mùróng Shuāng. Lǐ Zhàoxiū zhǐ zhe dìtú shuō: "Mìcāng lí Xīmén bù yuǎn, lí yùnhé fēicháng jìn!" Zǒudào dàshù pángbiān, xuědì shàng yǒu liǎng tiáo lù: zuǒbiān qù chéngwài, yòubiān tōngxiàng mìcāng, xuělǐ de jiǎoyìn quán wǎng yòubiān qù le. Mùróng Shuāng bájiàn xiān jìnqù chákàn, lǐmiàn yínxiāng yǐjīng bānkōng, dàn lúzi lǐ de tànhuǒ háishì rè de. Zhèshí Cáo Mènglíng cóng ménwài pǎolái jiāochū chuándān, zhǐ zhe xīn liúxià de chēzhé hǎndào: "Tāmen gāng bǎ yínxiāng yùndào mǎtóu!" Mǎtóu lí zhèlǐ hěn jìn, dàjiā shùn zhe xuělù lìkè kuài zhuī!',
+        'Zuótiān Cháng\'ān háishì qíngtiān, jīntiān xiàwǔ tūrán yīn le, wǎnshang jìngrán xiàxuě le! Lǐ Zhāoxiū, Péi Zhāolí hé Shěn Qīngluán líkāi Qǔjiāngyàn, zài Xīmén wài jiàndào le qímǎ gǎnlái de Mùróng Shuāng. Lǐ Zhāoxiū zhǐ zhe dìtú shuō: "Mìcāng lí Xīmén bù yuǎn, lí yùnhé fēicháng jìn!" Zǒudào dàshù pángbiān, xuědì shàng yǒu liǎng tiáo lù: zuǒbiān qù chéngwài, yòubiān tōngxiàng mìcāng, xuělǐ de jiǎoyìn quán wǎng yòubiān qù le. Mùróng Shuāng bájiàn xiān jìnqù chákàn, lǐmiàn yínxiāng yǐjīng bānkōng, dàn lúzi lǐ de tànhuǒ háishì rè de. Zhèshí Cáo Mènglíng cóng ménwài pǎolái jiāochū chuándān, zhǐ zhe xīn liúxià de chēzhé hǎndào: "Tāmen gāng bǎ yínxiāng yùndào mǎtóu!" Mǎtóu lí zhèlǐ hěn jìn, dàjiā shùn zhe xuělù lìkè kuài zhuī!',
       viTranslation:
         'Hôm qua Trường An vẫn còn nắng đẹp, chiều nay bỗng chuyển âm u, tối lại đổ tuyết! Lý Triêu Tu, Bùi Chiêu Ly và Thẩm Thanh Loan rời Yến tiệc Khúc Giang, gặp Mộ Dung Sương cưỡi ngựa tới đón ngoài Cửa Tây. Lý Triêu Tu chỉ bản đồ nói: "Kho mật cách cửa Tây không xa, cách kênh đào cực kỳ gần!" Tới bên cạnh cây lớn, trên tuyết có hai con đường: bên trái ra ngoài thành, bên phải dẫn vào kho mật, dấu chân trên tuyết đều hướng về bên phải. Mộ Dung Sương rút kiếm vào trước kiểm tra, rương bạc bên trong đã bị dọn trống nhưng than trong lò vẫn còn nóng. Đúng lúc đó Tào Mạnh Linh từ ngoài cửa chạy tới giao danh sách thuyền, chỉ vào vết bánh xe mới hằn trên tuyết hô lớn: "Chúng vừa chuyển rương bạc ra bến thuyền!" Bến thuyền cách đây rất gần, cả nhóm lập tức men theo đường tuyết đuổi gấp!',
       questions: [
@@ -1337,9 +1337,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Truy Kích Thuyền Đen Trên Kênh Đào Tây Thị (Đọc hiểu HSK 2 · Hồi 9)',
       hanziPassage:
-        '清晨的西市运河雾气蒙蒙，掌柜程云凌告诉大家：“从密仓到运河码头，那批银箱刚换上了一条黑船！”这条运河非常长，苏明月立刻借出商会的快船，带着李兆修和裴昭离一起追击。快到高高的城墙水门时，苏明月指着前面大喊：“那条黑船正往西边走，马上就要出城了！”幸好慕容霜早已守在水门边，一钩拦住黑船。李兆修亮出判官牌问道：“我可以上船检查船舱吗？”船夫想假装带客人来长安旅游，却被大家在船舱暗格里找到了四箱官银，裴昭离还从木板缝里捡到了一块禁卫校场的鹰纹铜牌！在石桥上看地图时，李兆修笑想：现代坐公共汽车去机场多方便，大唐却要乘船骑马——明天一早，大家就从运河往校场走！',
+        '清晨的西市运河雾气蒙蒙，掌柜程云凌告诉大家：“从密仓到运河码头，那批银箱刚换上了一条黑船！”这条运河非常长，苏明月立刻借出商会的快船，带着李朝修和裴昭璃一起追击。快到高高的城墙水门时，苏明月指着前面大喊：“那条黑船正往西边走，马上就要出城了！”幸好慕容霜早已守在水门边，一钩拦住黑船。李朝修亮出判官牌问道：“我可以上船检查船舱吗？”船夫想假装带客人来长安旅游，却被大家在船舱暗格里找到了四箱官银，裴昭璃还从木板缝里捡到了一块禁卫校场的鹰纹铜牌！在石桥上看地图时，李朝修笑想：现代坐公共汽车去机场多方便，大唐却要乘船骑马——明天一早，大家就从运河往校场走！',
       pinyinPassage:
-        'Qīngchén de Xīshì yùnhé wùqì méngméng, zhǎngguì Chéng Yúnlíng gàosu dàjiā: "Cóng mìcāng dào yùnhé mǎtóu, nà pī yínxiāng gāng huànshàng le yì tiáo hēichuán!" Zhè tiáo yùnhé fēicháng cháng, Sū Míngyuè lìkè jièchū shānghuì de kuàichuán, dàizhe Lǐ Zhàoxiū hé Péi Zhāolí yìqǐ zhuījī. Kuài dào gāogāo de chéngqiáng shuǐmén shí, Sū Míngyuè zhǐ zhe qiánmiàn dàhǎn: "Nà tiáo hēichuán zhèng wǎng xībiān zǒu, mǎshàng jiù yào chūchéng le!" Xìnghǎo Mùróng Shuāng zǎoyǐ shǒu zài shuǐmén biān, yì gōu lánzhù hēichuán. Lǐ Zhàoxiū liàngchū pànguān pái wèndào: "Wǒ kěyǐ shàngchuán jiǎnchá chuáncāng ma?" Chuánfū xiǎng jiǎzhuāng dài kèrén lái Cháng\'ān lǚyóu, què bèi dàjiā zài chuáncāng àngé lǐ zhǎodào le sì xiāng guānyín, Péi Zhāolí hái cóng mùbǎn fèng lǐ jiǎndào le yí kuài jìnwèi xiàochǎng de yīngwén tóngpái! Zài shíqiáo shàng kàn dìtú shí, Lǐ Zhàoxiū xiào xiǎng: xiàndài zuò gōnggòng qìchē qù jīchǎng duō fāngbiàn, Dàtáng què yào chéngchuán qímǎ — míngtiān yìzǎo, dàjiā jiù cóng yùnhé wǎng xiàochǎng zǒu!',
+        'Qīngchén de Xīshì yùnhé wùqì méngméng, zhǎngguì Chéng Yúnlíng gàosu dàjiā: "Cóng mìcāng dào yùnhé mǎtóu, nà pī yínxiāng gāng huànshàng le yì tiáo hēichuán!" Zhè tiáo yùnhé fēicháng cháng, Sū Míngyuè lìkè jièchū shānghuì de kuàichuán, dàizhe Lǐ Zhāoxiū hé Péi Zhāolí yìqǐ zhuījī. Kuài dào gāogāo de chéngqiáng shuǐmén shí, Sū Míngyuè zhǐ zhe qiánmiàn dàhǎn: "Nà tiáo hēichuán zhèng wǎng xībiān zǒu, mǎshàng jiù yào chūchéng le!" Xìnghǎo Mùróng Shuāng zǎoyǐ shǒu zài shuǐmén biān, yì gōu lánzhù hēichuán. Lǐ Zhāoxiū liàngchū pànguān pái wèndào: "Wǒ kěyǐ shàngchuán jiǎnchá chuáncāng ma?" Chuánfū xiǎng jiǎzhuāng dài kèrén lái Cháng\'ān lǚyóu, què bèi dàjiā zài chuáncāng àngé lǐ zhǎodào le sì xiāng guānyín, Péi Zhāolí hái cóng mùbǎn fèng lǐ jiǎndào le yí kuài jìnwèi jiàochǎng de yīngwén tóngpái! Zài shíqiáo shàng kàn dìtú shí, Lǐ Zhāoxiū xiào xiǎng: xiàndài zuò gōnggòng qìchē qù jīchǎng duō fāngbiàn, Dàtáng què yào chéngchuán qímǎ — míngtiān yìzǎo, dàjiā jiù cóng yùnhé wǎng jiàochǎng zǒu!',
       viTranslation:
         'Kênh đào Tây Thị sáng sớm mờ sương, chưởng quỹ Trình Vân Lăng báo với mọi người: "Từ kho mật đến bến kênh đào, lô rương bạc đó vừa chuyển lên một chiếc thuyền đen!" Con kênh này vô cùng dài, Tô Minh Nguyệt lập tức điều thuyền nhanh của thương hội chở Lý Triêu Tu và Bùi Chiêu Ly đuổi kích. Khi sắp tới cửa thủy môn dưới tường thành cao vút, Tô Minh Nguyệt chỉ phía trước hô lớn: "Chiếc thuyền đen kia đang chạy về phía Tây, sắp ra khỏi thành rồi!" May mắn Mộ Dung Sương đã phục sẵn bên thủy môn, một cú tung móc giữ chặt thuyền đen. Lý Triêu Tu giơ lệnh bài Phán quan hỏi: "Ta có thể lên thuyền kiểm tra khoang thuyền không?" Tên lái thuyền định giả vờ chở khách tới Trường An du ngoạn nhưng cả nhóm đã tìm ra bốn rương bạc công trong ngăn bí mật dưới sàn thuyền, Bùi Chiêu Ly còn nhặt được một tấm thẻ đồng văn ưng của thao trường Cấm vệ kẹt trong khe ván! Khi xem bản đồ trên cầu đá, Lý Triêu Tu khẽ cười nghĩ: thời hiện đại đi xe buýt ra sân bay tiện biết mấy, ở Đại Đường lại phải đi thuyền cưỡi ngựa — sáng sớm mai, mọi người liền từ kênh đào tiến thẳng tới thao trường!',
       questions: [
@@ -1352,7 +1352,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Một chiếc chìa khóa cổng thành phía Đông',
           ],
           correctIndex: 1,
-          explanation: '裴昭离还从木板缝里捡到了一块禁卫校场的鹰纹铜牌 — mở thẳng đường sang Hồi 10!',
+          explanation: '裴昭璃还从木板缝里捡到了一块禁卫校场的鹰纹铜牌 — mở thẳng đường sang Hồi 10!',
         },
         {
           id: 'hsk2-h9-r2',
@@ -1464,9 +1464,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Hội Xúc Cúc Thao Trường Cấm Vệ & Mật Hiệu Trống (Đọc hiểu HSK 2 · Hồi 10)',
       hanziPassage:
-        '清晨的禁卫校场旗帜飞扬。慕容霜告诉李兆修：“禁卫军每天早上六点起床跑步，七点就去上班巡逻，每天运动身体才好！”上午校场举行盛大的蹴鞠大会，将士们在红网前踢足球，沈清鸾和小林秀英站在木栏边拍手欢呼，大家玩得非常快乐。李兆修笑着想起现代人除了踢足球，还喜欢游泳和打篮球。可就在乐台唱歌跳舞最热闹的时候，裴昭离突然低声说：“那位鼓手唱歌跳舞的节拍不对，他在给暗哨传暗号！”这时，机灵的林秀英冲进后帐，从奸细水盆里抢回一张差点被洗掉的暗号纸条。三人在军帐里对照鼓点解开密码：今晚下大雪时，敌人就要动手！黄昏将至，慕容霜拔剑整军，准备在雪夜布下天罗地网！',
+        '清晨的禁卫校场旗帜飞扬。慕容霜告诉李朝修：“禁卫军每天早上六点起床跑步，七点就去上班巡逻，每天运动身体才好！”上午校场举行盛大的蹴鞠大会，将士们在红网前踢足球，沈清鸾和小林秀英站在木栏边拍手欢呼，大家玩得非常快乐。李朝修笑着想起现代人除了踢足球，还喜欢游泳和打篮球。可就在乐台唱歌跳舞最热闹的时候，裴昭璃突然低声说：“那位鼓手唱歌跳舞的节拍不对，他在给暗哨传暗号！”这时，机灵的林秀英冲进后帐，从奸细水盆里抢回一张差点被洗掉的暗号纸条。三人在军帐里对照鼓点解开密码：今晚下大雪时，敌人就要动手！黄昏将至，慕容霜拔剑整军，准备在雪夜布下天罗地网！',
       pinyinPassage:
-        'Qīngchén de jìnwèi xiàochǎng qízhì fēiyáng. Mùróng Shuāng gàosu Lǐ Zhàoxiū: "Jìnwèijūn měitiān zǎoshang liù diǎn qǐchuáng pǎobù, qī diǎn jiù qù shàngbān xúnluó, měitiān yùndòng shēntǐ cái hǎo!" Shàngwǔ xiàochǎng jǔxíng shèngdà de cùjū dàhuì, jiàngshìmen zài hóngwǎng qián tī zúqiú, Shěn Qīngluán hé xiǎo Lín Xiùyīng zhàn zài mùlán biān pāishǒu huānhū, dàjiā wán de fēicháng kuàilè. Lǐ Zhàoxiū xiàozhe xiǎngqǐ xiàndàirén chúle tī zúqiú, hái xǐhuan yóuyǒng hé dǎ lánqiú. Kě jiù zài yuètái chànggē tiàowǔ zuì rènào de shíhou, Péi Zhāolí tūrán dīshēng shuō: "Nà wèi gǔshǒu chànggē tiàowǔ de jiépāi búduì, tā zài gěi ànshào chuán ànhào!" Zhè shí, jīlíng de Lín Xiùyīng chōng jìn hòuzhàng, cóng jiānxì shuǐpén lǐ qiǎng huí yì zhāng chàdiǎn bèi xǐdiào de ànhào zhǐtiáo. Sānrén zài jūnzhàng lǐ duìzhào gǔdiǎn jiěkāi mìmǎ: jīnwǎn xià dàxuě shí, dírén jiù yào dòngshǒu! Huánghūn jiāng zhì, Mùróng Shuāng bájiàn zhěngjūn, zhǔnbèi zài xuěyè bùxià tiānluó-dìwǎng!',
+        'Qīngchén de jìnwèi jiàochǎng qízhì fēiyáng. Mùróng Shuāng gàosu Lǐ Zhāoxiū: "Jìnwèijūn měitiān zǎoshang liù diǎn qǐchuáng pǎobù, qī diǎn jiù qù shàngbān xúnluó, měitiān yùndòng shēntǐ cái hǎo!" Shàngwǔ jiàochǎng jǔxíng shèngdà de cùjū dàhuì, jiàngshìmen zài hóngwǎng qián tī zúqiú, Shěn Qīngluán hé xiǎo Lín Xiùyīng zhàn zài mùlán biān pāishǒu huānhū, dàjiā wán de fēicháng kuàilè. Lǐ Zhāoxiū xiàozhe xiǎngqǐ xiàndàirén chúle tī zúqiú, hái xǐhuan yóuyǒng hé dǎ lánqiú. Kě jiù zài yuètái chànggē tiàowǔ zuì rènào de shíhou, Péi Zhāolí tūrán dīshēng shuō: "Nà wèi gǔshǒu chànggē tiàowǔ de jiépāi búduì, tā zài gěi ànshào chuán ànhào!" Zhè shí, jīlíng de Lín Xiùyīng chōng jìn hòuzhàng, cóng jiānxì shuǐpén lǐ qiǎng huí yì zhāng chàdiǎn bèi xǐdiào de ànhào zhǐtiáo. Sānrén zài jūnzhàng lǐ duìzhào gǔdiǎn jiěkāi mìmǎ: jīnwǎn xià dàxuě shí, dírén jiù yào dòngshǒu! Huánghūn jiāng zhì, Mùróng Shuāng bájiàn zhěngjūn, zhǔnbèi zài xuěyè bùxià tiānluó-dìwǎng!',
       viTranslation:
         'Thao trường Cấm vệ sáng sớm cờ xí tung bay. Mộ Dung Sương nói với Lý Triêu Tu: "Cấm vệ quân mỗi sáng 6 giờ thức dậy chạy bộ, 7 giờ đi làm tuần tra, mỗi ngày vận động thân thể mới khỏe!" Buổi sáng thao trường mở đại hội Xúc cúc tưng bừng, các tướng sĩ đá bóng trước khung lưới đỏ, Thẩm Thanh Loan và bé Lâm Tú Anh đứng bên lan can gỗ vỗ tay reo hò, mọi người chơi vô cùng vui vẻ. Lý Triêu Tu mỉm cười nhớ người hiện đại ngoài đá bóng còn thích bơi lội và chơi bóng rổ. Nhưng ngay lúc sân khấu ca hát nhảy múa náo nhiệt nhất, Bùi Chiêu Ly chợt hạ giọng nói: "Nhịp ca hát nhảy múa của tay trống kia không đúng, hắn đang truyền mật hiệu cho lính gác ngầm!" Đúng lúc ấy, bé Lâm Tú Anh lanh lợi xông vào hậu trướng, giật lại từ chậu nước của tên nội gián tờ giấy mật hiệu suýt bị giặt trôi chữ. Ba người trong quân trướng đối chiếu nhịp trống giải mã: đêm nay lúc tuyết rơi lớn, kẻ địch sẽ ra tay! Hoàng hôn buông xuống, Mộ Dung Sương rút kiếm chỉnh quân, sẵn sàng giăng thiên la địa võng giữa đêm tuyết!',
       questions: [
@@ -1591,9 +1591,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đêm Tuyết Phục Kích Phủ Nha & Tấm Ngọc Bài Tây Vực (Đọc hiểu HSK 2 · Hồi 11)',
       hanziPassage:
-        '大雪纷飞的夜晚，长安府衙的红灯笼映着白雪。慕容霜低声说：“因为今晚下大雪，所以刺客以为没人巡夜！”李兆修让大家先等一下，等黑衣人摸到密库拿到假印盒再一起行动。果然，刺客刚抱着红木印盒跑出来，慕容霜立刻拔剑大喊：“站住！别动！再跑我就不客气了！”沈清鸾举灯照路，程日灵锁紧库门，人赃并获！就在这时，撑着油纸伞的胡红绒现身雪夜。李兆修毫不退缩地说：“我都听懂了！你的计划虽然很巧妙，但是已经失败了！”随后在府衙的小教室里，刺客老实回答了所有问题，供出假银正准备运往西域。虽然胡红绒借着大雪逃走，但是她留下一块月纹玉牌，笑着说等着在西域再给李大人介绍大人物。天亮时雪停了，虽然这一夜很辛苦，但是证据齐全，今天公堂一定能彻底破案！',
+        '大雪纷飞的夜晚，长安府衙的红灯笼映着白雪。慕容霜低声说：“因为今晚下大雪，所以刺客以为没人巡夜！”李朝修让大家先等一下，等黑衣人摸到密库拿到假印盒再一起行动。果然，刺客刚抱着红木印盒跑出来，慕容霜立刻拔剑大喊：“站住！别动！再跑我就不客气了！”沈清鸾举灯照路，程日灵锁紧库门，人赃并获！就在这时，撑着油纸伞的胡红绒现身雪夜。李朝修毫不退缩地说：“我都听懂了！你的计划虽然很巧妙，但是已经失败了！”随后在府衙的小教室里，刺客老实回答了所有问题，供出假银正准备运往西域。虽然胡红绒借着大雪逃走，但是她留下一块月纹玉牌，笑着说等着在西域再给李大人介绍大人物。天亮时雪停了，虽然这一夜很辛苦，但是证据齐全，今天公堂一定能彻底破案！',
       pinyinPassage:
-        'Dàxuě fēnfēi de yèwǎn, Cháng\'ān fǔyá de hóng dēnglong yìngzhe báixuě. Mùróng Shuāng dīshēng shuō: "Yīnwèi jīnwǎn xià dàxuě, suǒyǐ cìkè yǐwéi méi rén xúnyè!" Lǐ Zhàoxiū ràng dàjiā xiān děng yíxià, děng hēiyīrén mōdào mìkù nádào jiǎ yìnhé zài yìqǐ xíngdòng. Guǒrán, cìkè gāng bàozhe hóngmù yìnhé pǎo chūlái, Mùróng Shuāng lìkè bájiàn dàhǎn: "Zhànzhù! Bié dòng! Zài pǎo wǒ jiù bú kèqi le!" Shěn Qīngluán jǔdēng zhàolù, Chéng Rìlíng suǒjǐn kùmén, rénzāngbìnghuò! Jiù zài zhè shí, chēngzhe yóuzhǐsǎn de Hú Hóngróng xiànshēn xuěyè. Lǐ Zhàoxiū háobù tuìsuō de shuō: "Wǒ dōu tīngdǒng le! Nǐ de jìhuà suīrán hěn qiǎomiào, dànshì yǐjīng shībài le!" Suíhòu zài fǔyá de xiǎo jiàoshì lǐ, cìkè lǎoshi huídá le suǒyǒu wèntí, gòngchū jiǎyín zhèng zhǔnbèi yùnwǎng Xīyù. Suīrán Hú Hóngróng jièzhe dàxuě táozǒu, dànshì tā liúxià yí kuài yuèwén yùpái, xiàozhe shuō děngzhe zài Xīyù zài gěi Lǐ dàrén jièshào dàrénwù. Tiānliàng shí xuě tíng le, suīrán zhè yí yè hěn xīnkǔ, dànshì zhèngjù qíquán, jīntiān gōngtáng yídìng néng chèdǐ pò\'àn!',
+        'Dàxuě fēnfēi de yèwǎn, Cháng\'ān fǔyá de hóng dēnglong yìngzhe báixuě. Mùróng Shuāng dīshēng shuō: "Yīnwèi jīnwǎn xià dàxuě, suǒyǐ cìkè yǐwéi méi rén xúnyè!" Lǐ Zhāoxiū ràng dàjiā xiān děng yíxià, děng hēiyīrén mōdào mìkù nádào jiǎ yìnhé zài yìqǐ xíngdòng. Guǒrán, cìkè gāng bàozhe hóngmù yìnhé pǎo chūlái, Mùróng Shuāng lìkè bájiàn dàhǎn: "Zhànzhù! Bié dòng! Zài pǎo wǒ jiù bú kèqi le!" Shěn Qīngluán jǔdēng zhàolù, Chéng Rìlíng suǒjǐn kùmén, rénzāngbìnghuò! Jiù zài zhè shí, chēngzhe yóuzhǐsǎn de Hú Hóngróng xiànshēn xuěyè. Lǐ Zhāoxiū háobù tuìsuō de shuō: "Wǒ dōu tīngdǒng le! Nǐ de jìhuà suīrán hěn qiǎomiào, dànshì yǐjīng shībài le!" Suíhòu zài fǔyá de xiǎo jiàoshì lǐ, cìkè lǎoshi huídá le suǒyǒu wèntí, gòngchū jiǎyín zhèng zhǔnbèi yùnwǎng Xīyù. Suīrán Hú Hóngróng jièzhe dàxuě táozǒu, dànshì tā liúxià yí kuài yuèwén yùpái, xiàozhe shuō děngzhe zài Xīyù zài gěi Lǐ dàrén jièshào dàrénwù. Tiānliàng shí xuě tíng le, suīrán zhè yí yè hěn xīnkǔ, dànshì zhèngjù qíquán, jīntiān gōngtáng yídìng néng chèdǐ pò\'àn!',
       viTranslation:
         'Đêm tuyết bay mù mịt, đèn lồng đỏ Phủ nha Trường An rọi sáng nền tuyết trắng. Mộ Dung Sương hạ giọng nói: "Bởi vì đêm nay tuyết rơi lớn, cho nên thích khách tưởng không ai tuần đêm!" Lý Triêu Tu bảo mọi người khoan đợi một chút, chờ kẻ áo đen mò vào kho mật lấy hộp ấn giả rồi mới cùng nhau hành động. Quả nhiên, thích khách vừa ôm hộp ấn gỗ đỏ lao ra, Mộ Dung Sương lập tức rút kiếm quát lớn: "Đứng lại! Đừng nhúc nhích! Chạy nữa ta sẽ không khách sáo đâu!" Thẩm Thanh Loan giơ đèn soi đường, Trình Nhật Linh khóa chặt cửa kho, bắt trọn cả người lẫn tang vật! Đúng lúc đó, Hồ Hồng Nhung che ô giấy dầu hiện thân giữa đêm tuyết. Lý Triêu Tu không hề nao núng đáp: "Ta đều nghe hiểu rồi! Kế hoạch của ngươi tuy rất tinh vi, nhưng đã thất bại rồi!" Sau đó trong gian phòng học nhỏ của phủ nha, tên thích khách thành thật trả lời mọi câu hỏi, khai ra bạc giả đang chuẩn bị tuồn sang Tây Vực. Tuy Hồ Hồng Nhung mượn trận tuyết lớn tẩu thoát, nhưng ả để lại một tấm ngọc bài khắc trăng khuyết, cười nói sẽ đợi ở Tây Vực giới thiệu thêm đại nhân vật cho Lý đại nhân. Trời sáng tuyết tạnh, tuy đêm nay vô cùng vất vả, nhưng chứng cứ đã đầy đủ, công đường hôm nay nhất định phá án triệt để!',
       questions: [
@@ -1718,9 +1718,9 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Phá Án Phủ Doãn, Sắc Phong Ngũ Phẩm Khâm Sai & Khải Hành Cổng Tây (Đọc hiểu HSK 2 · Hồi 12)',
       hanziPassage:
-        '阳光照进长安府衙大堂，假银和铜印整齐摆在红托盘上。李兆修指着证物问主犯：“请你解释一下：从去年十月十五日开始，为什么把官银换成它？”魏府尹拍下惊堂木，依法严判罪犯，同时念曹孟灵及时报信立功，免去重罪，让他随行核对西域账目。曹孟灵感动地说：“多谢大人宽恕！以后西行查账，我也一定尽心尽力！”随后，魏府尹宣读皇诏，升李兆修为五品钦差，特赐云龙金牌！裴昭离笑着祝贺，大案终于水落石出。这天也正好是李兆修的生日，梅花园里飘着细雪，叶青瑶端来长寿面，苏明月、沈清鸾、裴昭离和女将军慕容霜以及长安男女朋友一起举杯祝他生日快乐！出发前，苏明月像打理大公司一样把西域商号后勤安排妥当，慕容霜整顿好战马与护卫军。清晨西门大开，李兆修骑马回望城墙上挥手送行的挚友，高声说：“谢谢大家！我们一起出发，开启第三篇《钦差西行》吧！”',
+        '阳光照进长安府衙大堂，假银和铜印整齐摆在红托盘上。李朝修指着证物问主犯：“请你解释一下：从去年十月十五日开始，为什么把官银换成它？”魏府尹拍下惊堂木，依法严判罪犯，同时念曹孟灵及时报信立功，免去重罪，让他随行核对西域账目。曹孟灵感动地说：“多谢大人宽恕！以后西行查账，我也一定尽心尽力！”随后，魏府尹宣读皇诏，升李朝修为五品钦差，特赐云龙金牌！裴昭璃笑着祝贺，大案终于水落石出。这天也正好是李朝修的生日，梅花园里飘着细雪，叶青瑶端来长寿面，苏明月、沈清鸾、裴昭璃和女将军慕容霜以及长安男女朋友一起举杯祝他生日快乐！出发前，苏明月像打理大公司一样把西域商号后勤安排妥当，慕容霜整顿好战马与护卫军。清晨西门大开，李朝修骑马回望城墙上挥手送行的挚友，高声说：“谢谢大家！我们一起出发，开启第三篇《钦差西行》吧！”',
       pinyinPassage:
-        'Yángguāng zhào jìn Cháng\'ān fǔyá dàtáng, jiǎyín hé tóngyìn zhěngqí bǎi zài hóng tuōpán shàng. Lǐ Zhàoxiū zhǐzhe zhèngwù wèn zhǔfàn: "Qǐng nǐ jiěshì yíxià: cóng qùnián shíyuè shíwǔ rì kāishǐ, wèishénme bǎ guānyín huànchéng tā?" Wèi fǔyǐn pāixià jīngtángmù, yīfǎ yánpàn zuìfàn, tóngshí niàn Cáo Mènglíng jíshí bàoxìn lìgōng, miǎnqù zhòngzuì, ràng tā suíxíng héduì Xīyù zhàngmù. Cáo Mènglíng gǎndòng de shuō: "Duōxiè dàrén kuānshù! Yǐhòu xīxíng cházhàng, wǒ yě yídìng jìnxīn jìnlì!" Suíhòu, Wèi fǔyǐn xuāndú huángzhào, shēng Lǐ Zhàoxiū wéi wǔpǐn qīnchāi, tècì yúnlóng jīnpái! Péi Zhāolí xiàozhe zhùhè, dà\'àn zhōngyú shuǐluòshíchū. Zhè tiān yě zhènghǎo shì Lǐ Zhàoxiū de shēngrì, méihuāyuán lǐ piāozhe xìxuě, Yè Qīngyáo duānlái chángshòumiàn, Sū Míngyuè, Shěn Qīngluán, Péi Zhāolí hé nǚ jiāngjūn Mùróng Shuāng yǐjí Cháng\'ān nánnǚ péngyou yìqǐ jǔbēi zhù tā shēngrì kuàilè! Chūfā qián, Sū Míngyuè xiàng dǎlǐ dà gōngsī yíyàng bǎ Xīyù shānghào hòuqín ānpái tuǒdàng, Mùróng Shuāng zhěngdùn hǎo zhànmǎ yǔ hùwèijūn. Qīngchén xīmén dàkāi, Lǐ Zhàoxiū qímǎ huíwàng chéngqiáng shàng huīshǒu sòngxíng de zhìyǒu, gāoshēng shuō: "Xièxie dàjiā! Wǒmen yìqǐ chūfā, kāiqǐ dì-sān piān Qīnchāi Xīxíng ba!"',
+        'Yángguāng zhào jìn Cháng\'ān fǔyá dàtáng, jiǎyín hé tóngyìn zhěngqí bǎi zài hóng tuōpán shàng. Lǐ Zhāoxiū zhǐzhe zhèngwù wèn zhǔfàn: "Qǐng nǐ jiěshì yíxià: cóng qùnián shíyuè shíwǔ rì kāishǐ, wèishénme bǎ guānyín huànchéng tā?" Wèi fǔyǐn pāixià jīngtángmù, yīfǎ yánpàn zuìfàn, tóngshí niàn Cáo Mènglíng jíshí bàoxìn lìgōng, miǎnqù zhòngzuì, ràng tā suíxíng héduì Xīyù zhàngmù. Cáo Mènglíng gǎndòng de shuō: "Duōxiè dàrén kuānshù! Yǐhòu xīxíng cházhàng, wǒ yě yídìng jìnxīn jìnlì!" Suíhòu, Wèi fǔyǐn xuāndú huángzhào, shēng Lǐ Zhāoxiū wéi wǔpǐn qīnchāi, tècì yúnlóng jīnpái! Péi Zhāolí xiàozhe zhùhè, dà\'àn zhōngyú shuǐluòshíchū. Zhè tiān yě zhènghǎo shì Lǐ Zhāoxiū de shēngrì, méihuāyuán lǐ piāozhe xìxuě, Yè Qīngyáo duānlái chángshòumiàn, Sū Míngyuè, Shěn Qīngluán, Péi Zhāolí hé nǚ jiāngjūn Mùróng Shuāng yǐjí Cháng\'ān nánnǚ péngyou yìqǐ jǔbēi zhù tā shēngrì kuàilè! Chūfā qián, Sū Míngyuè xiàng dǎlǐ dà gōngsī yíyàng bǎ Xīyù shānghào hòuqín ānpái tuǒdàng, Mùróng Shuāng zhěngdùn hǎo zhànmǎ yǔ hùwèijūn. Qīngchén xīmén dàkāi, Lǐ Zhāoxiū qímǎ huíwàng chéngqiáng shàng huīshǒu sòngxíng de zhìyǒu, gāoshēng shuō: "Xièxie dàjiā! Wǒmen yìqǐ chūfā, kāiqǐ dì-sān piān Qīnchāi Xīxíng ba!"',
       viTranslation:
         'Ánh nắng rọi vào đại đường Phủ nha Trường An, bạc giả và ấn đồng bày ngay ngắn trên khay gấm đỏ. Lý Triêu Tu chỉ vào tang vật hỏi kẻ chủ mưu: "Hãy giải thích một chút: từ ngày 15 tháng 10 năm ngoái, tại sao lại đổi bạc công thành thỏi giả này?" Phủ Doãn Ngụy Đồng Trọng gõ kinh đường mộc, chiếu luật nghiêm trị kẻ có tội, đồng thời xét Tào Mạnh Linh kịp thời báo tin lập công nên miễn trọng tội, cho đi theo đối chiếu sổ sách Tây Vực. Tào Mạnh Linh cảm động nói: "Đa tạ đại nhân khoan thứ! Sau này Tây hành tra sổ, ta cũng nhất định hết lòng tận sức!" Tiếp đó, Phủ Doãn tuyên đọc hoàng chiếu, thăng Lý Triêu Tu làm Ngũ phẩm Khâm sai, đặc ban kim bài Mây Rồng! Bùi Chiêu Ly mỉm cười chúc mừng, đại án cuối cùng đã sáng tỏ. Hôm ấy cũng trùng đúng sinh nhật Lý Triêu Tu, trong vườn hoa mai tuyết bay lất phất, Diệp Thanh Dao bưng tới mì trường thọ, Tô Minh Nguyệt, Thẩm Thanh Loan, Bùi Chiêu Ly cùng nữ tướng quân Mộ Dung Sương và nam nữ bằng hữu Trường An cùng nâng chén chúc chàng sinh nhật vui vẻ! Trước khi xuất phát, Tô Minh Nguyệt thu xếp hậu cần các thương hiệu Tây Vực quy củ như điều hành công ty lớn, Mộ Dung Sương chỉnh đốn chiến mã và quân hộ vệ. Sáng sớm cổng Tây mở rộng, Lý Triêu Tu cưỡi ngựa ngoái nhìn tri kỷ vẫy tay tiễn trên tường thành, hô vang: "Cảm ơn mọi người! Chúng ta cùng xuất phát, mở ra Thiên 3 Khâm Sai Tây Hành nhé!"',
       questions: [
@@ -1744,7 +1744,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Thăng Thất phẩm Phán quan, ở lại Trường An trông giữ kho bạc',
           ],
           correctIndex: 1,
-          explanation: '升李兆修为五品钦差，特赐云龙金牌… 清晨西门大开，开启第三篇《钦差西行》!',
+          explanation: '升李朝修为五品钦差，特赐云龙金牌… 清晨西门大开，开启第三篇《钦差西行》!',
         },
       ],
     },

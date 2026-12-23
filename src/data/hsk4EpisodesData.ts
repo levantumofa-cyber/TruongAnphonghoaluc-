@@ -1523,7 +1523,7 @@ export const HSK4_BESPOKE_SCENES: Record<number, Record<number, Hsk4BespokeScene
           speaker: 'Quyền Thần Phe Bảo Thủ',
           pose: 'Khung trên trái · Nhóm quan lại bảo thủ đồng loạt giơ hốt chỉ tay phản đối kịch liệt giữa đại điện sớm triều',
           hanzi: '李朝修年纪轻轻就掌大权，老臣坚决反对！',
-          pinyin: 'Lǐ Cháoxiū niánjì qīngqīng jiù zhǎng dàquán, lǎochén jiānjué fǎnduì!',
+          pinyin: 'Lǐ Zhāoxiū niánjì qīngqīng jiù zhǎng dàquán, lǎochén jiānjué fǎnduì!',
           vi: 'Lý Triêu Tu tuổi đời còn trẻ mà đã nắm đại quyền, lão thần kiên quyết phản đối!',
           bubbleAnchor: { left: 6, top: 7, maxWidth: 38, tail: 'bottom-left' },
         },

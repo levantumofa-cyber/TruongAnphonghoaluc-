@@ -1038,8 +1038,8 @@ export const HSK4_SCRIPT_BIBLE: ScriptEpisodeBible[] = [
         beat: 'Lâm Văn Tuân dõng dạc đọc Di chiếu Cố Hoàng hậu trước bá quan — công khai thân phận Tứ Hoàng tử Lý Triêu Tu!',
         dialogue: {
           speaker: 'Lâm Văn Tuân',
-          hanzi: '双玉合璧，先皇后遗诏为证！李昭修正是失散二十年的四皇子殿下！',
-          pinyin: 'Shuāngyù hébì, xiānhuánghòu yízhào wéi zhèng! Lǐ Zhàoxiū zhèngshì shīsàn èrshí nián de Sìhuángzǐ diànxià!',
+          hanzi: '双玉合璧，先皇后遗诏为证！李朝修正是失散二十年的四皇子殿下！',
+          pinyin: 'Shuāngyù hébì, xiānhuánghòu yízhào wéi zhèng! Lǐ Zhāoxiū zhèngshì shīsàn èrshí nián de Sìhuángzǐ diànxià!',
           vi: 'Song ngọc hợp bích, Di chiếu Cố Hoàng hậu làm chứng! Lý Triêu Tu chính là Tứ Hoàng tử điện hạ thất lạc hai mươi năm qua!',
         },
       },
