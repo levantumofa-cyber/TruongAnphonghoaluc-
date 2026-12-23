@@ -94,6 +94,7 @@ interface OptionOneSplitScreenProps {
   onOpenCast: () => void;
   onOpenTones: () => void;
   onOpenSrs?: () => void;
+  onOpenPlacement?: () => void;
   onSwitchToVN: () => void;
   onMasterPhrase: (phraseLabel: string) => void;
   onEarnReputation?: (delta: number) => void;
@@ -128,6 +129,7 @@ export default function OptionOneSplitScreen({
   onOpenCast,
   onOpenTones,
   onOpenSrs,
+  onOpenPlacement,
   onSwitchToVN,
   onMasterPhrase,
   onEarnReputation,
@@ -424,6 +426,7 @@ export default function OptionOneSplitScreen({
         nextId={nextArcEpisode ? nextArcEpisode.id : null}
         onSelectEpisode={onSelectEpisode}
         onSelectArc={_onSelectArc}
+        onOpenPlacement={onOpenPlacement}
       />
       <nav
         aria-label="Lộ trình 4 bước học mỗi Hồi"
