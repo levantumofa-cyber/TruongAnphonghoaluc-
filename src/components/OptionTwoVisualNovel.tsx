@@ -28,6 +28,7 @@ import {
   type HeroineId,
 } from '../data/heroinesData';
 import { HSK2_VN_STEPS } from '../data/hsk2Data';
+import { getEpisodeBackdrop } from '../data/episodeBackdrops';
 import { TANG_SCENES, type TangSceneId } from '../data/worldAssets';
 import { getBondStage, getNextVNIndex } from '../utils/learningEngine';
 import { speakChinese } from '../utils/speech';
@@ -124,9 +125,8 @@ export default function OptionTwoVisualNovel({
   const activeBond = heroineBonds[activeHeroine.id] ?? activeHeroine.defaultBond;
   const bondStage = getBondStage(activeBond);
 
-  const [vnSceneId, setVnSceneId] = useState<TangSceneId>(
-    HEROINE_DEFAULT_SCENE[displayedHeroineId] ?? 'autumn_pavilion'
-  );
+  // null = default: the Hồi's own backdrop when it has one, else the companion's usual scene.
+  const [pickedSceneId, setPickedSceneId] = useState<TangSceneId | null>(null);
   const [sceneVariantMode, setSceneVariantMode] = useState<'auto' | 'primary' | 'secondary'>('auto');
   const [ambientEnabled, setAmbientEnabled] = useState<boolean>(true);
   const [feedbackLine, setFeedbackLine] = useState<string | null>(null);
@@ -158,7 +158,7 @@ export default function OptionTwoVisualNovel({
     setAutoPlay(false);
     setUseAltOutfit(false);
     setImgError(false);
-    setVnSceneId(HEROINE_DEFAULT_SCENE[activeHeroineId] ?? 'autumn_pavilion');
+    setPickedSceneId(null);
     setHistory([
       {
         speaker: initialSteps[0].speaker,
@@ -167,9 +167,18 @@ export default function OptionTwoVisualNovel({
     ]);
   }, [activeHeroineId, activeArc]);
 
+  // A new Hồi brings its own backdrop.
+  useEffect(() => {
+    setPickedSceneId(null);
+  }, [episode.id]);
+
   const currentStep = steps[stepIndex] ?? steps[0];
   const isMastered = masteredIds.includes(currentStep.id);
-  const activeVnScene = TANG_SCENES.find((s) => s.id === vnSceneId) ?? TANG_SCENES[0];
+  const episodeBackdrop = getEpisodeBackdrop(episode.id);
+  const shownEpisodeBackdrop = pickedSceneId === null ? episodeBackdrop : null;
+  const vnSceneId = pickedSceneId ?? HEROINE_DEFAULT_SCENE[activeHeroineId] ?? 'autumn_pavilion';
+  const tangScene = TANG_SCENES.find((s) => s.id === vnSceneId) ?? TANG_SCENES[0];
+  const activeVnScene = shownEpisodeBackdrop ?? tangScene;
   const resolvedVariant: 'primary' | 'secondary' = (() => {
     if (sceneVariantMode === 'primary' || sceneVariantMode === 'secondary') {
       return sceneVariantMode;
@@ -180,7 +189,8 @@ export default function OptionTwoVisualNovel({
     return stepIndex % 2 === 1 ? 'secondary' : 'primary';
   })();
   const activeBackdropUrl =
-    resolvedVariant === 'secondary' ? activeVnScene.secondaryImageUrl : activeVnScene.imageUrl;
+    shownEpisodeBackdrop?.imageUrl ??
+    (resolvedVariant === 'secondary' ? tangScene.secondaryImageUrl : tangScene.imageUrl);
   const speakerTheme =
     SPEAKER_THEME[activeHeroine.name] ?? SPEAKER_THEME['Bùi Chiêu Ly'];
   const stageImageUrl =
@@ -581,7 +591,8 @@ export default function OptionTwoVisualNovel({
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-bold text-[#FFD166]">Cảnh động:</span>
             <span data-testid="vn-active-variant-label" className="text-[#FAF3E3]">
-              {activeVnScene.name} ({resolvedVariant === 'secondary' ? 'Biến thể đêm/chiều' : 'Bản chính'})
+              {activeVnScene.name}{' '}
+              ({shownEpisodeBackdrop ? 'Cảnh của hồi này' : resolvedVariant === 'secondary' ? 'Biến thể đêm/chiều' : 'Bản chính'})
             </span>
             <span aria-hidden="true" className="text-[#C88A2E]">·</span>
             <span className="text-[#95D5B2] font-semibold">
@@ -592,17 +603,32 @@ export default function OptionTwoVisualNovel({
           <div className="flex flex-wrap items-center gap-1.5">
             <div
               role="group"
-              aria-label="Chọn 4 bối cảnh Đại Đường"
+              aria-label="Chọn bối cảnh Đại Đường"
               className="inline-flex items-center gap-1 bg-[#2D1C14] rounded-lg p-0.5 border border-[#F5CF76]/30"
             >
+              {episodeBackdrop && (
+                <button
+                  type="button"
+                  data-testid="vn-scene-btn-episode"
+                  aria-pressed={shownEpisodeBackdrop !== null}
+                  onClick={() => setPickedSceneId(null)}
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                    shownEpisodeBackdrop
+                      ? 'bg-[#C88A2E] text-[#1F120A]'
+                      : 'text-[#FAF3E3] hover:bg-[#FAF3E3]/15'
+                  }`}
+                >
+                  Hồi này
+                </button>
+              )}
               {TANG_SCENES.map((sc) => (
                 <button
                   key={sc.id}
                   type="button"
                   data-testid={`vn-scene-btn-${sc.id}`}
-                  onClick={() => setVnSceneId(sc.id)}
+                  onClick={() => setPickedSceneId(sc.id)}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
-                    sc.id === vnSceneId
+                    !shownEpisodeBackdrop && sc.id === vnSceneId
                       ? 'bg-[#C88A2E] text-[#1F120A]'
                       : 'text-[#FAF3E3] hover:bg-[#FAF3E3]/15'
                   }`}
@@ -612,6 +638,7 @@ export default function OptionTwoVisualNovel({
               ))}
             </div>
 
+            {!shownEpisodeBackdrop && (
             <div
               role="group"
               aria-label="Chọn biến thể ảnh nền"
@@ -639,6 +666,7 @@ export default function OptionTwoVisualNovel({
                 </button>
               ))}
             </div>
+            )}
 
             <button
               type="button"
@@ -685,6 +713,7 @@ export default function OptionTwoVisualNovel({
                 activeHeroine={activeHeroine}
                 activeScene={activeVnScene}
                 backdropUrl={activeBackdropUrl}
+                scenePictureUrl={shownEpisodeBackdrop?.imageUrl}
                 portraitUrl={stageImageUrl}
                 activeBond={activeBond}
                 speed={speed}
@@ -789,7 +818,7 @@ export default function OptionTwoVisualNovel({
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#140E0C]/35 via-[#140E0C]/18 to-[#120C0A]/82" />
 
           {/* Dynamic Atmospheric Particle Layer (Lantern Orbs / Falling Autumn Leaves / Falling Snow) */}
-          {ambientEnabled && (
+          {ambientEnabled && activeVnScene.ambientType !== 'none' && (
             <div
               data-testid="vn-ambient-layer"
               className="pointer-events-none absolute inset-0 overflow-hidden z-[4]"

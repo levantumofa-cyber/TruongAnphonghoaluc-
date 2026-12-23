@@ -71,8 +71,10 @@ interface AiRoleplayStageProps {
   activeArc: 'hsk1' | 'hsk2' | 'hsk3' | 'hsk4' | 'hsk5' | 'hsk6';
   episode: Hsk1Episode;
   activeHeroine: HeroineProfile;
-  activeScene: TangSceneAsset;
+  activeScene: Pick<TangSceneAsset, 'name'>;
   backdropUrl: string;
+  /** The Hồi's own picture. When set it fills the frame and the companion becomes an inset. */
+  scenePictureUrl?: string;
   portraitUrl: string;
   activeBond: number;
   speed: SpeechSpeed;
@@ -433,6 +435,7 @@ export default function AiRoleplayStage({
   activeHeroine,
   activeScene,
   backdropUrl,
+  scenePictureUrl,
   portraitUrl,
   activeBond,
   speed,
@@ -699,15 +702,31 @@ export default function AiRoleplayStage({
 
           {/* Framed Heroine Portrait */}
           <div className="relative rounded-2xl overflow-hidden border-2 border-[#C88A2E]/75 bg-[#150C07] shadow-[0_14px_34px_rgba(0,0,0,0.5)] aspect-[16/10]">
+            {scenePictureUrl && (
+              <img
+                data-testid="ai-roleplay-scene-picture"
+                src={scenePictureUrl}
+                alt={`Bối cảnh: ${activeScene.name}`}
+                className="absolute inset-0 w-full h-full object-cover select-none"
+              />
+            )}
             <img
               src={portraitUrl}
               alt={`${activeHeroine.name} (${activeHeroine.hanzi})`}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-top select-none"
+              className={
+                scenePictureUrl
+                  ? 'absolute bottom-3 left-3 z-10 w-[34%] aspect-[4/5] rounded-xl object-cover object-top border-2 border-[#F5CF76] shadow-[0_8px_20px_rgba(0,0,0,0.55)] select-none'
+                  : 'w-full h-full object-cover object-top select-none'
+              }
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120B07]/95 via-[#120B07]/60 to-transparent px-4 pt-8 pb-3 flex items-end justify-between gap-2">
+            <div
+              className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120B07]/95 via-[#120B07]/60 to-transparent pr-4 pt-8 pb-3 flex items-end justify-between gap-2 ${
+                scenePictureUrl ? 'pl-[calc(34%+1.5rem)]' : 'pl-4'
+              }`}
+            >
               <div className="min-w-0">
-                <p className="font-display text-lg font-bold text-[#FFF8EB] truncate">
+                <p className={`font-display font-bold text-[#FFF8EB] ${scenePictureUrl ? 'text-base leading-snug sm:text-lg' : 'text-lg truncate'}`}>
                   {activeHeroine.name} · {activeHeroine.hanzi}
                 </p>
                 <p className="text-xs text-[#EED9B3] truncate">{activeHeroine.role}</p>

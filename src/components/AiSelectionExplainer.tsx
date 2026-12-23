@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BookmarkPlus, Check, Loader2, RotateCcw, Sparkles, Volume2, X } from 'lucide-react';
+import ThuDongAvatar from './ThuDongAvatar';
 import type { SpeechSpeed } from '../data/changanData';
 import type { SrsHskLevel } from '../data/hskMasterDeck';
 import { addCustomSrsCards } from '../utils/customSrsStorage';
@@ -273,7 +274,7 @@ export default function AiSelectionExplainer({ hskLevel, speed }: AiSelectionExp
       <div className="px-4 py-3 space-y-3 text-sm">
         {loading && (
           <div className="flex items-center gap-2 text-[#5C4938]">
-            <Loader2 className="w-4 h-4 animate-spin" /> Gia sư AI đang soi từng chữ…
+            <ThuDongAvatar pose="suynghi" className="h-10 w-10 motion-safe:animate-pulse" /> Gia sư AI đang soi từng chữ…
           </div>
         )}
 

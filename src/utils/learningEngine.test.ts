@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { getEpisodeBackdrop } from '../data/episodeBackdrops';
 import { FINAL_EXAM_QUIZ, HSK1_EPISODES, MIDTERM_EXAM_QUIZ } from '../data/changanData';
 import { DEFAULT_HEROINE_BONDS } from '../data/heroinesData';
 import {
@@ -2528,4 +2530,14 @@ test('wrong-choice and journal AI payload validators reject bad input and never 
     assert.ok(journal.data.text.length <= 600);
     assert.deepEqual(journal.data.focusWords, ['喝', '茶']);
   }
+});
+
+test('episode backdrops: every HSK 3–4 Hồi has its own picture on disk, other levels fall back', () => {
+  for (let id = 25; id <= 48; id++) {
+    const backdrop = getEpisodeBackdrop(id);
+    assert.ok(backdrop, `episode ${id} has no backdrop`);
+    assert.equal(backdrop.imageUrl, id <= 36 ? `/assets/backdrops/hsk3-hoi${id - 24}.webp` : `/assets/backdrops/hsk4-hoi${id - 36}.webp`);
+    assert.ok(existsSync(`public${backdrop.imageUrl}`), `${backdrop.imageUrl} is missing`);
+  }
+  for (const id of [0, 1, 24, 49, 72, 73]) assert.equal(getEpisodeBackdrop(id), null);
 });
