@@ -6,6 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --legacy-peer-deps
 
 COPY index.html vite.config.ts tsconfig.json firebase-applet-config.json ./
+COPY pwa ./pwa
 COPY src ./src
 RUN npm run build
 
