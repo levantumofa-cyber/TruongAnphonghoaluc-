@@ -586,7 +586,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Bí Ẩn Đám Cháy Dịch Trạm Hàm Cốc Quan (Đọc hiểu HSK 3 · Hồi 2)',
       hanziPassage:
-        '钦差队赶到函谷关时，驿站账房已经被大火烧坏了。驿丞急忙说昨晚油灯突然倒了，其实李朝修仔细检查后发现门锁是从里面撬开的，非常奇怪！裴昭离在灰烬里找证据，笑着说：“真正的账本其实没被烧掉，是被凶手偷偷换走了！”经验丰富的曹孟灵顺着厨房墙根一敲，果然在烟囱旁边找到了藏起来的铜管真账本。慕容霜也在后院抓住了回来取证据的纵火犯。打开真账本一看，十二辆官银车全被记成了茶叶，还盖着神秘的“红骆驼”印章，已经运往陇右草原！',
+        '钦差队赶到函谷关时，驿站账房已经被大火烧坏了。驿丞急忙说昨晚油灯突然倒了，其实李朝修仔细检查后发现门锁是从里面撬开的，非常奇怪！裴昭璃在灰烬里找证据，笑着说：“真正的账本其实没被烧掉，是被凶手偷偷换走了！”经验丰富的曹孟灵顺着厨房墙根一敲，果然在烟囱旁边找到了藏起来的铜管真账本。慕容霜也在后院抓住了回来取证据的纵火犯。打开真账本一看，十二辆官银车全被记成了茶叶，还盖着神秘的“红骆驼”印章，已经运往陇右草原！',
       pinyinPassage:
         'Qīnchāiduì gǎndào Hángǔguān shí, yìzhàn zhàngfáng yǐjīng bèi dàhuǒ shāohuài le. Yìchéng jímáng shuō zuówǎn yóudēng tūrán dǎo le, qíshí Lǐ Zhāoxiū zǐxì jiǎnchá hòu fāxiàn ménsuǒ shì cóng lǐmiàn qiàokāi de, fēicháng qíguài! Péi Zhāolí zài huījìn lǐ zhǎo zhèngjù, xiàozhe shuō: "Zhēnzhèng de zhàngběn qíshí méi bèi shāodiào, shì bèi xiōngshǒu tōutōu huànzǒu le!" Jīngyàn fēngfù de Cáo Mènglíng shùnzhe chúfáng qiánggēn yì qiāo, guǒrán zài yāncōng pángbiān zhǎodào le cáng qǐlái de tóngguǎn zhēn zhàngběn. Mùróng Shuāng yě zài hòuyuàn zhuāzhù le huílái qǔ zhèngjù de zònghuǒfàn. Dǎkāi zhēn zhàngběn yíkàn, shí\'èr liàng guānyínchē quán bèi jìchéng le cháyè, hái gàizhe shénmì de "Hóng Luòtuo" yìnzhāng, yǐjīng yùnwǎng Lǒngyòu cǎoyuán!',
       viTranslation:
@@ -706,7 +706,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Giải Cứu Ba Mươi Chiến Mã Thảo Nguyên Lũng Hữu (Đọc hiểu HSK 3 · Hồi 3)',
       hanziPassage:
-        '来到陇右牧场，三十匹备用军马竟然一夜之间全都不见了！叶青瑶蹲在马槽边仔细闻了闻，立刻看清楚了原因：草料里混着迷魂草，所以守卫才全都睡着了。接着，裴昭离顺着地面寻找，提醒大家注意：“差点儿看错了！贼人把马蹄铁反着钉，故意把我们引向南边，其实真方向在西边！”慕容霜顺着西风一听，果然听见附近石谷传来马叫声。众人迅速突袭石谷，终于成功救回全部军马，还在马鞍下找到一张通往凉州夜市的神秘地图！',
+        '来到陇右牧场，三十匹备用军马竟然一夜之间全都不见了！叶青瑶蹲在马槽边仔细闻了闻，立刻看清楚了原因：草料里混着迷魂草，所以守卫才全都睡着了。接着，裴昭璃顺着地面寻找，提醒大家注意：“差点儿看错了！贼人把马蹄铁反着钉，故意把我们引向南边，其实真方向在西边！”慕容霜顺着西风一听，果然听见附近石谷传来马叫声。众人迅速突袭石谷，终于成功救回全部军马，还在马鞍下找到一张通往凉州夜市的神秘地图！',
       pinyinPassage:
         'Láidào Lǒngyòu mùchǎng, sānshí pǐ bèiyòng jūnmǎ jìngrán yíyè zhījiān quándōu bújiàn le! Yè Qīngyáo dūn zài mǎcáo biān zǐxì wén le wén, lìkè kàn qīngchu le yuányīn: cǎoliào lǐ hùn zhe míhúncǎo, suǒyǐ shǒuwèi cái quándōu shuìzháo le. Jiēzhe, Péi Zhāolí shùn zhe dìmiàn xúnzhǎo, tíxǐng dàjiā zhùyì: "Chàdiǎnr kàncuò le! Zéirén bǎ mǎtítiě fǎnzhe dīng, gùyì bǎ wǒmen yǐnxiàng nánbiān, qíshí zhēn fāngxiàng zài xībiān!" Mùróng Shuāng shùn zhe xīfēng yì tīng, guǒrán tīngjiàn fùjìn shígǔ chuánlái mǎjiàoshēng. Zhòngrén xùnsù tūxí shígǔ, zhōngyú chénggōng jiùhuí quánbù jūnmǎ, hái zài mǎ\'ān xià zhǎodào yì zhāng tōngwǎng Liángzhōu yèshì de shénmì dìtú!',
       viTranslation:
@@ -830,7 +830,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Phiên Đấu Giá Nghẹt Thở Tại Tửu Lâu Hồ Cầm Lương Châu (Đọc hiểu HSK 3 · Hồi 4)',
       hanziPassage:
-        '夜幕降临，凉州夜市灯火通明、非常热闹。李朝修和伙伴们走进胡琴酒楼，厅里坐满了西域客人，乐师们一边弹琵琶一边表演精彩节目。突然，裴昭离发现胡红绒正坐在二楼，一边品茶一边盯着拍卖台上的古铜瓶。苏明月立刻明白铜瓶藏着秘密，从容走过去连连举牌，最终高价把铜瓶拍回来了！回到密室，众人拧开瓶底暗扣，果然从夹层里抽出来一卷丝绸密约，上面清楚写着三天后在敦煌驿馆交接假银！',
+        '夜幕降临，凉州夜市灯火通明、非常热闹。李朝修和伙伴们走进胡琴酒楼，厅里坐满了西域客人，乐师们一边弹琵琶一边表演精彩节目。突然，裴昭璃发现胡红绒正坐在二楼，一边品茶一边盯着拍卖台上的古铜瓶。苏明月立刻明白铜瓶藏着秘密，从容走过去连连举牌，最终高价把铜瓶拍回来了！回到密室，众人拧开瓶底暗扣，果然从夹层里抽出来一卷丝绸密约，上面清楚写着三天后在敦煌驿馆交接假银！',
       pinyinPassage:
         'Yèmù jiànglín, Liángzhōu yèshì dēnghuǒ tōngmíng, fēicháng rènao. Lǐ Zhāoxiū hé huǒbànmen zǒujìn Húqín jiǔlóu, tīng lǐ zuòmǎn le Xīyù kèrén, yuèshīmen yìbiān tán pípá yìbiān biǎoyǎn jīngcǎi jiémù. Tūrán, Péi Zhāolí fāxiàn Hú Hóngróng zhèng zuò zài èrlóu, yìbiān pǐnchá yìbiān dīngzhe pāimàitái shàng de gǔtóngpíng. Sū Míngyuè lìkè míngbai tóngpíng cángzhe mìmì, cóngróng zǒu guòqù liánlián jǔpái, zuìzhōng gāojià bǎ tóngpíng pāi huílái le! Huídào mìshì, zhòngrén nǐngkāi píngdǐ ànkòu, guǒrán cóng jiācéng lǐ chōu chūlái yì juǎn sīchóu mìyuē, shàngmiàn qīngchu xiězhe sāntiān hòu zài Dūnhuáng yìguǎn jiāojiē jiǎyín!',
       viTranslation:
@@ -950,7 +950,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Vượt Bão Cát Đại Mạc & Mạch Nước Ngầm Hang Đá (Đọc hiểu HSK 3 · Hồi 5)',
       hanziPassage:
-        '离开凉州进入大漠，傍晚突然刮起狂风，风沙越刮越大，连十步外的路都看不清了！更危险的是，一批黑衣伏兵借着沙暴围了上来。勇敢的慕容霜挥剑开路，护着众人冲进山谷里的古石洞。洞里又黑又干，大家都又渴又饿，几乎走不动了。叶青瑶没有放弃，仔细摸索潮湿的岩壁，终于和大家一起努力挖出清凉的地下水！随后裴昭离举起火把，惊喜地发现岩壁上的古壁画还看得见，上面画着一条直通敦煌绿洲的捷径。天亮风停，金色的敦煌城就在眼前！',
+        '离开凉州进入大漠，傍晚突然刮起狂风，风沙越刮越大，连十步外的路都看不清了！更危险的是，一批黑衣伏兵借着沙暴围了上来。勇敢的慕容霜挥剑开路，护着众人冲进山谷里的古石洞。洞里又黑又干，大家都又渴又饿，几乎走不动了。叶青瑶没有放弃，仔细摸索潮湿的岩壁，终于和大家一起努力挖出清凉的地下水！随后裴昭璃举起火把，惊喜地发现岩壁上的古壁画还看得见，上面画着一条直通敦煌绿洲的捷径。天亮风停，金色的敦煌城就在眼前！',
       pinyinPassage:
         'Líkāi Liángzhōu jìnrù dàmò, bàngwǎn tūrán guāqǐ kuángfēng, fēngshā yuè guā yuè dà, lián shíbù wài de lù dōu kàn bu qīng le! Gèng wēixiǎn de shì, yì pī hēiyī fúbīng jièzhe shābào wéi le shànglái. Yǒnggǎn de Mùróng Shuāng huījiàn kāilù, hùzhe zhòngrén chōngjìn shāngǔ lǐ de gǔ shídòng. Dòng lǐ yòu hēi yòu gān, dàjiā dōu yòu kě yòu è, jīhū zǒu bu dòng le. Yè Qīngyáo méiyǒu fàngqì, zǐxì mōsuǒ cháoshī de yánbì, zhōngyú hé dàjiā yìqǐ nǔlì wāchū qīngliáng de dìxiàshuǐ! Suíhòu Péi Zhāolí jǔqǐ huǒbǎ, jīngxǐ de fāxiàn yánbì shàng de gǔ bìhuà hái kàn de jiàn, shàngmiàn huàzhe yì tiáo zhítōng Dūnhuáng lǜzhōu de jiéjìng. Tiānliàng fēng tíng, jīnsè de Dūnhuáng chéng jiù zài yǎnqián!',
       viTranslation:
@@ -1078,7 +1078,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đối Chiếu Sổ Hai Lớp Tại Quán Dịch Đôn Hoàng (Đọc hiểu HSK 3 · Hồi 6)',
       hanziPassage:
-        '抵达敦煌驿馆，当地官员一开始百般反对查账，提出许多苛刻条件。李朝修毫不退让，亮出金牌要求立刻核对账目。精通数学的曹孟灵把两本账本放在桌上比较，笑着说：“只要把日期和重量对在一起，假账就会彻底露馅！”与此同时，苏明月联系敦煌商会，各家掌柜一致同意联名作证。裴昭离还在古经洞里查明这枚假印和长安旧案有直接关系。收到长安林文洵老官的密信后，李朝修坚定地说：“只有立刻赶往玉门关，才能一举抓获幕后黑手！”',
+        '抵达敦煌驿馆，当地官员一开始百般反对查账，提出许多苛刻条件。李朝修毫不退让，亮出金牌要求立刻核对账目。精通数学的曹孟灵把两本账本放在桌上比较，笑着说：“只要把日期和重量对在一起，假账就会彻底露馅！”与此同时，苏明月联系敦煌商会，各家掌柜一致同意联名作证。裴昭璃还在古经洞里查明这枚假印和长安旧案有直接关系。收到长安林文洵老官的密信后，李朝修坚定地说：“只有立刻赶往玉门关，才能一举抓获幕后黑手！”',
       pinyinPassage:
         'Dǐdá Dūnhuáng yìguǎn, dāngdì guānyuán yì kāishǐ bǎibān fǎnduì cházhàng, tíchū xǔduō kēkè tiáojiàn. Lǐ Zhāoxiū háobù tuìràng, liàngchū jīnpái yāoqiú lìkè héduì zhàngmù. Jīngtōng shùxué de Cáo Mènglíng bǎ liǎng běn zhàngběn fàng zài zhuōshàng bǐjiào, xiàozhe shuō: "Zhǐyào bǎ rìqī hé zhòngliàng duì zài yìqǐ, jiǎzhàng jiù huì chèdǐ lòuxiàn!" Yǔcǐ tóngshí, Sū Míngyuè liánxì Dūnhuáng shānghuì, gèjiā zhǎngguì yízhì tóngyì liánmíng zuòzhèng. Péi Zhāolí hái zài gǔjīngdòng lǐ chámíng zhè méi jiǎyìn hé Cháng\'ān jiù\'àn yǒu zhíjiē guānxi. Shōudào Cháng\'ān Lín Wénxún lǎoguān de mìxìn hòu, Lǐ Zhāoxiū jiāndìng de shuō: "Zhǐyǒu lìkè gǎnwǎng Yùménguān, cái néng yìjǔ zhuāhuò mùhòu hēishǒu!"',
       viTranslation:
@@ -1798,7 +1798,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Khải Hoàn Đại Triều Đại Minh Cung & Mở Màn HSK 4 (Đọc hiểu HSK 3 · Hồi 12)',
       hanziPassage:
-        '大明宫晨钟悠扬，百官肃立。李朝修呈上红印密册与丝路实情，为了国家和人民的和平与幸福，彻底肃清了西域贪腐网。皇帝龙颜大悦，当殿宣读圣旨：封李朝修为三品尚书！午后御花园举行盛大庆功宴，裴昭离、沈清鸾、苏明月、叶青瑶、慕容霜五位红颜齐聚，大家举杯祝贺深厚友谊，品尝甜酸可口的传统佳肴与热腾腾的饺子，仿佛过节日一般欢乐。宴席尾声，林文洵再次轻声提及第二块玉佩的秘密；忽然宫门外响起低沉铜号——外邦使团正进京朝贺，帘后一双熟悉的目光缓缓望来，第四篇《朝堂风云·HSK4》就此拉开帷幕！',
+        '大明宫晨钟悠扬，百官肃立。李朝修呈上红印密册与丝路实情，为了国家和人民的和平与幸福，彻底肃清了西域贪腐网。皇帝龙颜大悦，当殿宣读圣旨：封李朝修为三品尚书！午后御花园举行盛大庆功宴，裴昭璃、沈清鸾、苏明月、叶青瑶、慕容霜五位红颜齐聚，大家举杯祝贺深厚友谊，品尝甜酸可口的传统佳肴与热腾腾的饺子，仿佛过节日一般欢乐。宴席尾声，林文洵再次轻声提及第二块玉佩的秘密；忽然宫门外响起低沉铜号——外邦使团正进京朝贺，帘后一双熟悉的目光缓缓望来，第四篇《朝堂风云·HSK4》就此拉开帷幕！',
       pinyinPassage:
         'Dàmínggōng chénzhōng yōuyáng, bǎiguān sùlì. Lǐ Zhāoxiū chéngshàng hóngyìn mìcè yǔ Sīlù shíqíng, wèile guójiā hé rénmín de hépíng yǔ xìngfú, chèdǐ sùqīng le Xīyù tānfǔwǎng. Huángdì lóngyán dàyuè, dāngdiàn xuāndú shèngzhǐ: fēng Lǐ Zhāoxiū wéi sānpǐn Shàngshū! Wǔhòu Yùhuāyuán jǔxíng shèngdà qìnggōngyàn, Péi Zhāolí, Shěn Qīngluán, Sū Míngyuè, Yè Qīngyáo, Mùróng Shuāng wǔ wèi hóngyán qíjù, dàjiā jǔbēi zhùhè shēnhòu yǒuyì, pǐncháng tiánsuān kěkǒu de chuántǒng jiāyáo yǔ rèténgténg de jiǎozi, fǎngfú guò jiérì yìbān huānlè. Yànxí wěishēng, Lín Wénxún zàicì qīngshēng tíjí dì\'èr kuài yùpèi de mìmì; hūrán gōngmén wài xiǎngqǐ dīchén tónghào — wàibāng shǐtuán zhèng jìnjīng cháohè, liánhòu yì shuāng shúxī de mùguāng huǎnhuǎn wànglái, dìsì piān "Cháotáng Fēngyún · HSK4" jiùcǐ lākāi wéimù!',
       viTranslation:
@@ -1813,7 +1813,7 @@ export const HSK3_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Các chưởng quỹ thương hội Đôn Hoàng',
           ],
           correctIndex: 0,
-          explanation: '裴昭离、沈清鸾、苏明月、叶青瑶、慕容霜五位红颜齐聚.',
+          explanation: '裴昭璃、沈清鸾、苏明月、叶青瑶、慕容霜五位红颜齐聚.',
         },
         {
           id: 'hsk3-h12-r2',

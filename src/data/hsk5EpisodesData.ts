@@ -215,7 +215,7 @@ const HSK5_HOI_META: Record<
     grammarSamples: [
       { hanzi: '这道诏书并非圣上亲笔，而是漏洞百出的伪造之物！', vi: 'Đạo chiếu thư này hoàn toàn không phải bút tích thánh thượng, mà là đồ giả trăm lỗ hổng!' },
       { hanzi: '大唐禁卫保家卫国，岂能沦为少数野心家的工具？', vi: 'Cấm vệ Đại Đường giữ nước, lẽ nào cam chịu làm công cụ cho vài kẻ dã tâm?' },
-      { hanzi: '裴昭离一针见血地戳穿了叛党颠倒黑白的谎言。', vi: 'Bùi Chiêu Ly nói trúng huyệt vạch trần lời dối trá đảo lộn trắng đen của phe tạo phản.' },
+      { hanzi: '裴昭璃一针见血地戳穿了叛党颠倒黑白的谎言。', vi: 'Bùi Chiêu Ly nói trúng huyệt vạch trần lời dối trá đảo lộn trắng đen của phe tạo phản.' },
     ],
     challenge: {
       prompt: 'Giữa vòng vây trên thềm rồng (Cảnh 2), Bùi Chiêu Ly bác bỏ tờ giả chiếu bằng cấu trúc 并非…而是… và thành ngữ 漏洞百出. Chọn câu chuẩn nhất:',

@@ -580,9 +580,9 @@ export const TRUONG_AN_BASE_12_HOI: CoreBaseChapter[] = [
       },
     ],
     readingPassage: {
-      hanzi: '林文遵翻开旧历，指着一行小字说：“既然边关军粮的批文早了三天，就说明有人提前改了日期。无论查起来多困难，我们都不能放弃。”',
+      hanzi: '林文荀翻开旧历，指着一行小字说：“既然边关军粮的批文早了三天，就说明有人提前改了日期。无论查起来多困难，我们都不能放弃。”',
       pinyin:
-        'Lín Wénzūn fānkāi jiùlì, zhǐzhe yī háng xiǎozì shuō: “Jìrán biānguān jūnliáng de pīwén zǎo le sān tiān, jiù shuōmíng yǒurén tíqián gǎi le rìqī. Wúlùn chá qǐlái duō kùnnan, wǒmen dōu bù néng fàngqì.”',
+        'Lín Wénxún fānkāi jiùlì, zhǐzhe yī háng xiǎozì shuō: “Jìrán biānguān jūnliáng de pīwén zǎo le sān tiān, jiù shuōmíng yǒurén tíqián gǎi le rìqī. Wúlùn chá qǐlái duō kùnnan, wǒmen dōu bù néng fàngqì.”',
       vi: 'Lâm Văn Tuân giở cuốn niên lịch cũ, chỉ vào một dòng chữ nhỏ nói: “Đã thấy công văn duyệt quân lương biên ải sớm hơn ba ngày, thì chứng tỏ có kẻ cố tình sửa ngày từ trước. Bất kể điều tra khó khăn thế nào, chúng ta đều không thể bỏ cuộc.”',
       question: 'Chi tiết bất thường mà lão quan Lâm Văn Tuân phát hiện là gì?',
       correctOption: 'Công văn duyệt quân lương bị ghi sớm hơn 3 ngày, chứng tỏ có kẻ sửa ngày',

@@ -267,7 +267,7 @@ const HSK3_HOI_META: Record<
     grammarSamples: [
       { hanzi: '人们一边逛夜市，一边听西域琵琶音乐。', vi: 'Mọi người vừa dạo chợ đêm vừa nghe nhạc tỳ bà Tây Vực.' },
       { hanzi: '我们悄悄走进去看看他们在卖什么。', vi: 'Chúng ta lặng lẽ bước vào xem họ đang bán gì.' },
-      { hanzi: '裴昭离把密约从铜瓶里取出来了！', vi: 'Bùi Chiêu Ly đã lấy cuộn mật ước từ trong bình đồng ra rồi!' },
+      { hanzi: '裴昭璃把密约从铜瓶里取出来了！', vi: 'Bùi Chiêu Ly đã lấy cuộn mật ước từ trong bình đồng ra rồi!' },
     ],
     challenge: {
       prompt:
@@ -1200,7 +1200,7 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
         {
           speaker: 'Lý Triêu Tu',
           pose: 'Khung dưới phải · Bắt bài mưu đóng ngược móng sắt',
-          hanzi: '好一招反钉马蹄！幸好昭离看得仔细，我们立刻往西追！',
+          hanzi: '好一招反钉马蹄！幸好昭璃看得仔细，我们立刻往西追！',
           pinyin: 'Hǎo yì zhāo fǎndīng mǎtí! Xìnghǎo Zhāolí kàn de zǐxì, wǒmen lìkè wǎng xī zhuī!',
           vi: 'Đúng là chiêu đóng ngược móng ngựa hiểm thật! May có Chiêu Ly nhìn kỹ, ta lập tức đuổi về phía Tây!',
           bubbleAnchor: { left: 55, top: 82, maxWidth: 38, tail: 'top-left' },
@@ -1523,7 +1523,7 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
         {
           speaker: 'Lý Triêu Tu',
           pose: 'Khung dưới trái · Hộ tống Bùi Chiêu Ly phi ngựa tiến vào hẻm núi đá an toàn',
-          hanzi: '昭离抓紧缰绳，趁慕容将军挡住追兵，我们冲进石洞！',
+          hanzi: '昭璃抓紧缰绳，趁慕容将军挡住追兵，我们冲进石洞！',
           pinyin: 'Zhāolí zhuājǐn jiāngshéng, chèn Mùróng jiāngjūn dǎngzhù zhuībīng, wǒmen chōngjìn shídòng!',
           vi: 'Chiêu Ly giữ chặt dây cương, nhân lúc Mộ Dung tướng quân chặn truy binh, ta xông vào hang đá!',
           bubbleAnchor: { left: 5, top: 81, maxWidth: 45, tail: 'top-left' },
@@ -1610,7 +1610,7 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
         {
           speaker: 'Thẩm Thanh Loan',
           pose: 'Khung dưới phải · Phấn khởi vì lối tắt giúp cắt đuôi hoàn toàn bọn sát thủ',
-          hanzi: '昭离姐真是博学！有这条近路，刺客再也追不上我们了！',
+          hanzi: '昭璃姐真是博学！有这条近路，刺客再也追不上我们了！',
           pinyin: 'Zhāolí jiě zhēn shì bóxué! Yǒu zhè tiáo jìnlù, cìkè zàiyě zhuībúshàng wǒmen le!',
           vi: 'Tỷ Chiêu Ly thật uyên bác! Có đường tắt này rồi, sát thủ chẳng đời nào đuổi kịp ta nữa!',
           bubbleAnchor: { left: 46, top: 81, maxWidth: 46, tail: 'top-left' },
@@ -2051,7 +2051,7 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
         {
           speaker: 'Lý Triêu Tu',
           pose: 'Khung dưới phải · Ra quyết định phân công kiểm tra giấy thông hành và thử đá nam châm',
-          hanzi: '好办法！让曹孟灵核查通关文牒，昭离用磁石试箱子！',
+          hanzi: '好办法！让曹孟灵核查通关文牒，昭璃用磁石试箱子！',
           pinyin: 'Hǎo bànfǎ! Ràng Cáo Mènglíng héchá tōngguān wéndié, Zhāolí yòng císhí shì xiāngzi!',
           vi: 'Cách hay! Cho Tào Mạnh Linh đối chiếu giấy thông hành, Chiêu Ly dùng đá nam châm thử rương!',
           bubbleAnchor: { left: 57, top: 81, maxWidth: 37, tail: 'top-left' },
@@ -2695,7 +2695,7 @@ const HSK3_BESPOKE_SCENES: Record<number, Record<number, Hsk3BespokeSceneConfig>
         {
           speaker: 'Mộ Dung Sương',
           pose: 'Khung dưới phải · Cùng Bùi Chiêu Ly đứng chân bậc thềm đá trắng tiễn bóng lưng thẳng tắp của Lý Triêu Tu tiến thẳng lên Đại Minh Cung',
-          hanzi: '大胆往前走吧！殿外有我和昭离替你守着，谁也别想阻拦！',
+          hanzi: '大胆往前走吧！殿外有我和昭璃替你守着，谁也别想阻拦！',
           pinyin: 'Dàdǎn wǎng qián zǒu ba! Diànwài yǒu wǒ hé Zhāolí tì nǐ shǒuzhe, shéi yě bié xiǎng zǔlán!',
           vi: 'Cứ vững bước tiến lên đi! Ngoài điện có ta và Chiêu Ly giữ hậu phương cho chàng, kẻ nào cũng đừng hòng cản bước!',
           bubbleAnchor: { left: 52, top: 53, maxWidth: 41, tail: 'bottom-right' },

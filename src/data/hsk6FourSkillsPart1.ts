@@ -81,7 +81,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Bình Minh Vạn Quốc & Thời Cơ Giao Hòa Văn Minh',
       hanziPassage:
-        '盛夏黎明，三十六国使团络绎不绝步入朱雀大街。沿途殿宇布局宏伟，仪仗队伍场面壮观，实乃盛唐最具气魄之盛况。在鸿胪馆内，裴昭离以兼容并包的气度款待四海宾朋；西市展台则荟萃蜀锦、唐三彩与西域琉璃，令商贸博览化为文化融汇的绝佳契机。入夜丝竹与胡旋舞交织共鸣，唯独商院忽传两大商帮因关税产生分歧，亟待妥善调解。',
+        '盛夏黎明，三十六国使团络绎不绝步入朱雀大街。沿途殿宇布局宏伟，仪仗队伍场面壮观，实乃盛唐最具气魄之盛况。在鸿胪馆内，裴昭璃以兼容并包的气度款待四海宾朋；西市展台则荟萃蜀锦、唐三彩与西域琉璃，令商贸博览化为文化融汇的绝佳契机。入夜丝竹与胡旋舞交织共鸣，唯独商院忽传两大商帮因关税产生分歧，亟待妥善调解。',
       pinyinPassage:
         'Shèngxià límíng, sānshíliù guó shǐtuán luòyì-bùjué bùrù Zhūquè Dàjiē. Yántú diànyǔ bùjú hóngwěi, yízhàng duìwu chǎngmiàn zhuàngguān, shínǎi Shèngtáng zuìjù qìpò zhī shèngkuàng. Zài Hónglúguǎn nèi, Péi Zhāolí yǐ jiānróng-bìngbāo de qìdù kuǎndài sìhǎi bīnpéng; Xīshì zhǎntái zé huìcuì Shǔjǐn, Tángsāncǎi yǔ Xīyù liúli, lìng shāngmào bólǎn huàwéi wénhuà rónghuì de juéjiā qìjī. Rùyè sīzhú yǔ Húxuánwǔ jiāozhī gòngmíng, wéidú shāngyuàn hūchuán liǎng dà shāngbāng yīn guānshuì chǎnshēng fēnqí, jídài tuǒshàn tiáojiě.',
       viTranslation:
@@ -208,7 +208,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Từ Bế Tắc Thuế Quan Tới Hiến Chương Thương Lộ',
       hanziPassage:
-        '面对税卡林立引起的激烈争端，若只靠单方强硬施压或无底线妥协，终究难以服众。苏明月居中斡旋，邀请十二商帮代表坦诚协商并提出“一关完税、沿途通验”文牒制度；裴昭离进一步拟定中外共议的仲裁章程，从规则层面规范税吏行为、遏制滞留索贿之弊病。这份着眼长远、追求互利共赢的契约，令四海商贾心悦诚服。',
+        '面对税卡林立引起的激烈争端，若只靠单方强硬施压或无底线妥协，终究难以服众。苏明月居中斡旋，邀请十二商帮代表坦诚协商并提出“一关完税、沿途通验”文牒制度；裴昭璃进一步拟定中外共议的仲裁章程，从规则层面规范税吏行为、遏制滞留索贿之弊病。这份着眼长远、追求互利共赢的契约，令四海商贾心悦诚服。',
       pinyinPassage:
         'Miànduì shuìkǎ línlì yǐnqǐ de jīliè zhēngduān, ruò zhǐ kào dānfāng qiángyìng shīyā huò wú dǐxiàn tuǒxié, zhōngjiū nányǐ fúzhòng. Sū Míngyuè jūzhōng wòxuán, yāoqǐng shí\'èr shāngbāng dàibiǎo tǎnchéng xiéshāng bìng tíchū "yìguān wánshuì, yántú tōngyàn" wéndié zhìdù; Péi Zhāolí jìnyíbù nǐdìng Zhōngwài gòngyì de zhòngcái zhāngchéng, cóng guīzé céngmiàn guīfàn shuìlì xíngwéi, èzhì zhìliú suǒhuì zhī bìbìng. Zhè fèn zhuóyǎn chángyuǎn, zhuīqiú hùlì-gòngyíng de qìyuē, lìng sìhǎi shānggǔ xīnyuè-chéngfú.',
       viTranslation:
@@ -581,7 +581,7 @@ export const HSK6_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Bản Lĩnh Tự Tin Văn Hóa Giữa Đại Điện Trường An',
       hanziPassage:
-        '面对老臣担忧外来思潮冲击礼仪，李朝修未加斥责，而是先肯定其守护文脉之心，随后展开一场理性思辨。裴昭离鞭辟入里地明辨了主动汲取精华与被动盲从的本质区别：真正底蕴深厚、自信从容的文明绝不会轻易被同化，反而在百川归海中焕发新彩。反观固步自封、因噎废食之举，才真会阻断革新与生机。于是朝堂上下豁然开朗，众望所归地并设古礼保护与国际交流双院，达成真正的政治共识。',
+        '面对老臣担忧外来思潮冲击礼仪，李朝修未加斥责，而是先肯定其守护文脉之心，随后展开一场理性思辨。裴昭璃鞭辟入里地明辨了主动汲取精华与被动盲从的本质区别：真正底蕴深厚、自信从容的文明绝不会轻易被同化，反而在百川归海中焕发新彩。反观固步自封、因噎废食之举，才真会阻断革新与生机。于是朝堂上下豁然开朗，众望所归地并设古礼保护与国际交流双院，达成真正的政治共识。',
       pinyinPassage:
         'Miànduì lǎochén dānyōu wàilái sīcháo chōngjī lǐyí, Lǐ Zhāoxiū wèi jiā chìzé, érshì xiān kěndìng qí shǒuhù wénmài zhī xīn, suíhòu zhǎnkāi yìchǎng lǐxìng sībiàn. Péi Zhāolí biānpì-rùlǐ de míngbiàn le zhǔdòng jíqǔ jīnghuá yǔ bèidòng mángcóng de běnzhì qūbié: zhēnzhèng dǐyùn shēnhòu, zìxìn cóngróng de wénmíng juébù huì qīngyì bèi tónghuà, fǎn\'ér zài bǎichuān-guīhǎi zhōng huànfā xīncǎi. Fǎnguān gùbù-zìfēng, yīnyē-fèishí zhī jǔ, cái zhēn huì zǔduàn géxīn yǔ shēngjī. Yúshì cháotáng shàngxià huòrán-kāilǎng, zhòngwàng-suǒguī de bìngshè gǔlǐ bǎohù yǔ guójì jiāoliú shuāngyuàn, dáchéng zhēnzhèng de zhèngzhì gòngshí.',
       viTranslation:

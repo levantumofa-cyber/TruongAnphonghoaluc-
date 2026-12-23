@@ -318,7 +318,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Hồ Sơ Mật Chiếu Ngân Khố Trường An (Đọc hiểu HSK 2 · Hồi 1)',
       hanziPassage:
-        '新年刚过，七品判官李朝修收到了府尹魏同仲的金色密诏。银库房间里的门开着，蜡封已经破了，箱子里少了一箱官银，桌子上只放着一个奇怪的红色印章。裴昭离仔细看了看，告诉大家：“这种波浪莲花印，我在府衙从来没见过，它是什么意思呢？”沈清鸾想起西市商会的铜牌，大家马上知道问题出在西市！傍晚，李朝修告诉慕容霜帮忙守城，然后一起去西市找苏明月查明真相。',
+        '新年刚过，七品判官李朝修收到了府尹魏同仲的金色密诏。银库房间里的门开着，蜡封已经破了，箱子里少了一箱官银，桌子上只放着一个奇怪的红色印章。裴昭璃仔细看了看，告诉大家：“这种波浪莲花印，我在府衙从来没见过，它是什么意思呢？”沈清鸾想起西市商会的铜牌，大家马上知道问题出在西市！傍晚，李朝修告诉慕容霜帮忙守城，然后一起去西市找苏明月查明真相。',
       pinyinPassage:
         'Xīnnián gāng guò, qīpǐn pànguān Lǐ Zhāoxiū shōudào le fǔyǐn Wèi Tóngzhòng de jīnsè mìzhào. Yínkù fángjiān lǐ de mén kāi zhe, làfēng yǐjīng pò le, xiāngzi lǐ shǎo le yì xiāng guānyín, zhuōzi shàng zhǐ fàng zhe yí gè qíguài de hóngsè yìnzhāng. Péi Zhāolí zǐxì kàn le kàn, gàosu dàjiā: "Zhè zhǒng bōlàng liánhuā yìn, wǒ zài fǔyá cónglái méi jiàn guo, tā shì shénme yìsi ne?" Shěn Qīngluán xiǎngqǐ Xīshì shānghuì de tóngpái, dàjiā mǎshàng zhīdào wèntí chū zài Xīshì! Bàngwǎn, Lǐ Zhāoxiū gàosu Mùróng Shuāng bāngmáng shǒuchéng, ránhòu yìqǐ qù Xīshì zhǎo Sū Míngyuè chámíng zhēnxiàng.',
       viTranslation:
@@ -445,7 +445,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Ba Canh Giờ Mất Tích Trên Đường Tây Thị (Đọc hiểu HSK 2 · Hồi 2)',
       hanziPassage:
-        '西市商会每天都很忙。苏明月请李朝修和裴昭离进账房查账，书吏程云凌看起来很累。李朝修看完账本，马上发现时间不对：官银车早上七点就从府衙出发了，平时一个小时就能到，可今天十点才到西市，整整慢了两个小时！与此同时，沈清鸾在仓库看见工人们正在准备新箱子呢，她在车轮上发现了荷花渠的淤泥和碎红蜡。晚上，程云凌终于交出了一块铜牌——所有线索都指向平准署的大银秤！',
+        '西市商会每天都很忙。苏明月请李朝修和裴昭璃进账房查账，书吏程云凌看起来很累。李朝修看完账本，马上发现时间不对：官银车早上七点就从府衙出发了，平时一个小时就能到，可今天十点才到西市，整整慢了两个小时！与此同时，沈清鸾在仓库看见工人们正在准备新箱子呢，她在车轮上发现了荷花渠的淤泥和碎红蜡。晚上，程云凌终于交出了一块铜牌——所有线索都指向平准署的大银秤！',
       pinyinPassage:
         'Xīshì shānghuì měitiān dōu hěn máng. Sū Míngyuè qǐng Lǐ Zhāoxiū hé Péi Zhāolí jìn zhàngfáng cházhàng, shūlì Chéng Yúnlíng kàn qǐlái hěn lèi. Lǐ Zhāoxiū kànwán zhàngběn, mǎshàng fāxiàn shíjiān bú duì: guānyínchē zǎoshang qī diǎn jiù cóng fǔyá chūfā le, píngshí yí gè xiǎoshí jiù néng dào, kě jīntiān shí diǎn cái dào Xīshì, zhěngzhěng màn le liǎng gè xiǎoshí! Yǔcǐ tóngshí, Shěn Qīngluán zài cāngkù kànjiàn gōngrénmen zhèngzài zhǔnbèi xīn xiāngzi ne, tā zài chēlún shàng fāxiàn le héhuāqú de yūní hé suì hónglà. Wǎnshang, Chéng Yúnlíng zhōngyú jiāochū le yí kuài tóngpái — suǒyǒu xiànsuǒ dōu zhǐxiàng Píngzhǔnshǔ de dàyínchèng!',
       viTranslation:
@@ -572,7 +572,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đại Cân Bình Chuẩn Thự & Màn Đối Đầu Hồ Hồng Nhung (Đọc hiểu HSK 2 · Hồi 3)',
       hanziPassage:
-        '来到平准署，库官打开了一箱新官银。苏明月拿起一块仔细看，觉得外面跟真的一样，但手感不对。放到大银秤上一比，这块新银果然比真银轻一点儿！李朝修把假银劈开，里面竟然是便宜的铅芯，夹缝里还藏着一层带着冷香的白粉。裴昭离查出账本也改错了，说查清幕后主使比追回银子更重要。这时，手持黑玉烟管的胡红绒从屏风后走出来，笑着反问谁对谁错。李朝修收好白粉，决定立刻去水榭药坊找最清楚奇毒的叶青瑶！',
+        '来到平准署，库官打开了一箱新官银。苏明月拿起一块仔细看，觉得外面跟真的一样，但手感不对。放到大银秤上一比，这块新银果然比真银轻一点儿！李朝修把假银劈开，里面竟然是便宜的铅芯，夹缝里还藏着一层带着冷香的白粉。裴昭璃查出账本也改错了，说查清幕后主使比追回银子更重要。这时，手持黑玉烟管的胡红绒从屏风后走出来，笑着反问谁对谁错。李朝修收好白粉，决定立刻去水榭药坊找最清楚奇毒的叶青瑶！',
       pinyinPassage:
         'Láidào Píngzhǔnshǔ, kùguān dǎkāi le yì xiāng xīn guānyín. Sū Míngyuè náqǐ yí kuài zǐxì kàn, juéde wàimiàn gēn zhēn de yíyàng, dàn shǒugǎn búduì. Fàngdào dàyínchèng shàng yì bǐ, zhè kuài xīnyín guǒrán bǐ zhēnyín qīng yìdiǎnr! Lǐ Zhāoxiū bǎ jiǎyín pīkāi, lǐmiàn jìngrán shì piányi de qiānxīn, jiāfèng lǐ hái cáng zhe yì céng dài zhe lěngxiāng de báifěn. Péi Zhāolí cháchū zhàngběn yě gǎicuò le, shuō cháqīng mùhòu zhǔshǐ bǐ zhuīhuí yínzi gèng zhòngyào. Zhè shí, shǒuchí hēiyù yānguǎn de Hú Hóngróng cóng píngfēng hòu zǒu chūlái, xiào zhe fǎnwèn shéi duì shéi cuò. Lǐ Zhāoxiū shōuhǎo báifěn, juédìng lìkè qù Shuǐxiè yàofáng zhǎo zuì qīngchu qídú de Yè Qīngyáo!',
       viTranslation:
@@ -700,7 +700,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Ngân Châm Hóa Tím & Chiếc Túi Hương Của Thần Y (Đọc hiểu HSK 2 · Hồi 4)',
       hanziPassage:
-        '李朝修和裴昭离来到水榭药坊，叶青瑶微笑着给他们倒热茶，劝公子要注意身体、好好休息。随后，叶青瑶和魏红绫一起把白粉磨开试毒，银针瞬间变紫——他们查得很清楚，这是宫廷奇毒“寒莲散”，而且和李朝修碎玉上的紫痕一样！见公子眼睛红了，叶青瑶立刻端来热药让他按时吃药，别生病。休息片刻后，李朝修认真抄下解毒方子，叶青瑶夸他写字写得很好。沈青鸾在旧医案里发现了五色花印，裴昭离觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案。临行前，叶青瑶亲手系上药囊，希望能帮助公子一路平安！',
+        '李朝修和裴昭璃来到水榭药坊，叶青瑶微笑着给他们倒热茶，劝公子要注意身体、好好休息。随后，叶青瑶和魏红绫一起把白粉磨开试毒，银针瞬间变紫——他们查得很清楚，这是宫廷奇毒“寒莲散”，而且和李朝修碎玉上的紫痕一样！见公子眼睛红了，叶青瑶立刻端来热药让他按时吃药，别生病。休息片刻后，李朝修认真抄下解毒方子，叶青瑶夸他写字写得很好。沈青鸾在旧医案里发现了五色花印，裴昭璃觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案。临行前，叶青瑶亲手系上药囊，希望能帮助公子一路平安！',
       pinyinPassage:
         'Lǐ Zhāoxiū hé Péi Zhāolí láidào Shuǐxiè yàofáng, Yè Qīngyáo wēixiào zhe gěi tāmen dào rèchá, quàn gōngzǐ yào zhùyì shēntǐ, hǎohāo xiūxi. Suíhòu, Yè Qīngyáo hé Wèi Hónglíng yìqǐ bǎ báifěn mókāi shìdú, yínzhēn shùnjiān biàn zǐ — tāmen chá de hěn qīngchu, zhè shì gōngtíng qídú "Hánliánsǎn", érqiě hé Lǐ Zhāoxiū suìyù shàng de zǐhén yíyàng! Jiàn gōngzǐ yǎnjing hóng le, Yè Qīngyáo lìkè duānlái rèyào ràng tā ànshí chīyào, bié shēngbìng. Xiūxi piànkè hòu, Lǐ Zhāoxiū rènzhēn chāoxià jiědú fāngzi, Yè Qīngyáo kuā tā xiězì xiě de hěn hǎo. Shěn Qīngluán zài jiù yī\'àn lǐ fāxiàn le wǔsè huāyìn, Péi Zhāolí juéde zhè kěnéng gēn Péijiā jiùzhàng yǒuguān, biàn zhǔdòng tíchū dài dàjiā qù Péifǔ chá\'àn. Línxíng qián, Yè Qīngyáo qīnshǒu jìshàng yàonáng, xīwàng néng bāngzhù gōngzǐ yílù píng\'ān!',
       viTranslation:
@@ -726,7 +726,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Đi ra bến thuyền Khúc Giang dự tiệc ngay',
           ],
           correctIndex: 0,
-          explanation: '裴昭离觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案 (Nối thẳng sang Hồi 5!).',
+          explanation: '裴昭璃觉得这可能跟裴家旧账有关，便主动提出带大家去裴府查案 (Nối thẳng sang Hồi 5!).',
         },
       ],
     },
@@ -828,7 +828,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Phủ Họ Bùi & Bí Ẩn Mảnh Gấm Tam Sắc (Đọc hiểu HSK 2 · Hồi 5)',
       hanziPassage:
-        '李朝修跟着裴昭离来到裴府，见到了慈祥的老夫人和她的弟弟、妹妹。大家看到银库旁找到的残布，老夫人非常吃惊，说这种红、白、黑三种颜色的锦缎是裴家织坊专织的，外头根本买不到！这时，府里的孩子林俊明跑来说，昨晚他看见一个客人穿着黑红色的衣服、拿着黑玉烟管偷偷来到织坊。在林文荀的见证下，织坊管事承认为了给妻子凑药钱，把三色锦缎卖给了一位姓胡的夫人。李朝修立刻明白，那正是胡红绒！临走前，老夫人送给李朝修一身新青袍，林文荀也叮嘱他准备明天的中期考试。',
+        '李朝修跟着裴昭璃来到裴府，见到了慈祥的老夫人和她的弟弟、妹妹。大家看到银库旁找到的残布，老夫人非常吃惊，说这种红、白、黑三种颜色的锦缎是裴家织坊专织的，外头根本买不到！这时，府里的孩子林俊明跑来说，昨晚他看见一个客人穿着黑红色的衣服、拿着黑玉烟管偷偷来到织坊。在林文荀的见证下，织坊管事承认为了给妻子凑药钱，把三色锦缎卖给了一位姓胡的夫人。李朝修立刻明白，那正是胡红绒！临走前，老夫人送给李朝修一身新青袍，林文荀也叮嘱他准备明天的中期考试。',
       pinyinPassage:
         'Lǐ Zhāoxiū gēn zhe Péi Zhāolí láidào Péifǔ, jiàndào le cíxiáng de lǎofūrén hé tā de dìdi, mèimei. Dàjiā kàndào yínkù páng zhǎodào de cánbù, lǎofūrén fēicháng chījīng, shuō zhè zhǒng hóng, bái, hēi sān zhǒng yánsè de jǐnduàn shì Péijiā zhīfáng zhuānzhī de, wàitou gēnběn mǎibudào! Zhè shí, fǔlǐ de háizi Lín Jùnmíng pǎo lái shuō, zuówǎn tā kànjiàn yí gè kèrén chuān zhe hēihóngsè de yīfu, ná zhe hēiyù yānguǎn tōutōu láidào zhīfáng. Zài Lín Wénxún de jiànzhèng xià, zhīfáng guǎnshì chéngrèn wèile gěi qīzi còu yàoqián, bǎ sānsè jǐnduàn mài gěi le yí wèi xìng Hú de fūrén. Lǐ Zhāoxiū lìkè míngbai, nà zhèng shì Hú Hóngróng! Línzǒu qián, lǎofūrén sòng gěi Lǐ Zhāoxiū yì shēn xīn qīngpáo, Lín Wénxún yě dīngzhǔ tā zhǔnbèi míngtiān de zhōngqī kǎoshì.',
       viTranslation:
@@ -956,7 +956,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Khảo Hạch Giữa Kỳ Công Đường & Tấm Thiệp Mời Khúc Giang (Đọc hiểu HSK 2 · Hồi 6)',
       hanziPassage:
-        '今天是府衙今年第一次大考试，魏府尹要求大家都要自己核对账目。李朝修一边打算盘，一边仔细看每一张单据，很快查出银库一共少了两千三百两银子！裴昭离和沈青鸾把破印、假银和五色单据摆上公堂，说明这两件证物互相关联，没有别的解释。随后，苏明月带着西市商会的底账进来作证，说自己来过三次平准署，每次记录都跟李大人算的一样。最后，魏府尹盖下红印，宣布李朝修得第一，非常出色！傍晚，他们又收到一张金边红帖，准备一起去曲江夜宴继续查案。',
+        '今天是府衙今年第一次大考试，魏府尹要求大家都要自己核对账目。李朝修一边打算盘，一边仔细看每一张单据，很快查出银库一共少了两千三百两银子！裴昭璃和沈青鸾把破印、假银和五色单据摆上公堂，说明这两件证物互相关联，没有别的解释。随后，苏明月带着西市商会的底账进来作证，说自己来过三次平准署，每次记录都跟李大人算的一样。最后，魏府尹盖下红印，宣布李朝修得第一，非常出色！傍晚，他们又收到一张金边红帖，准备一起去曲江夜宴继续查案。',
       pinyinPassage:
         'Jīntiān shì fǔyá jīnnián dì-yī cì dà kǎoshì, Wèi Fǔyǐn yāoqiú dàjiā dōu yào zìjǐ héduì zhàngmù. Lǐ Zhāoxiū yìbiān dǎ suànpán, yìbiān zǐxì kàn měi yì zhāng dānjù, hěn kuài cháchū yínkù yígòng shǎo le liǎngqiān sānbǎi liǎng yínzi! Péi Zhāolí hé Shěn Qīngluán bǎ pòyìn, jiǎyín hé wǔsè dānjù bǎishàng gōngtáng, shuōmíng zhè liǎng jiàn zhèngwù hùxiāng guānlián, méiyǒu biéde jiěshì. Suíhòu, Sū Míngyuè dài zhe Xīshì shānghuì de dǐzhàng jìnlái zuòzhèng, shuō zìjǐ lái guo sān cì Píngzhǔnshǔ, měi cì jìlù dōu gēn Lǐ dàrén suàn de yíyàng. Zuìhòu, Wèi Fǔyǐn gàixià hóngyìn, xuānbù Lǐ Zhāoxiū dé dì-yī, fēicháng chūsè! Bàngwǎn, tāmen yòu shōudào yì zhāng jīnbiān hóngtiě, zhǔnbèi yìqǐ qù Qǔjiāng yèyàn jìxù chá\'àn.',
       viTranslation:
@@ -1083,7 +1083,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đêm Hoa Đăng Khúc Giang & Phong Mật Thư Sáp Đỏ (Đọc hiểu HSK 2 · Hồi 7)',
       hanziPassage:
-        '傍晚，曲江水榭挂满了红灯笼。苏明月笑着对李朝修和裴昭离说：“欢迎您来曲江宴！今晚有烤羊肉、鲜鱼、面条、鸡蛋汤、西域西瓜，还有热牛奶和咖啡，都非常好吃！”席间，胡红绒故意举杯敬茶，屏风后却有人悄悄放了一封信。热心的服务员张方河端来茶盘，小声提醒李大人。李朝修一看，服务员刚送给他的茶盘下面，果然压着一封红蜡密信！裴昭离认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。这时天空开始飘雪，三人披上斗篷，趁夜赶往城外！',
+        '傍晚，曲江水榭挂满了红灯笼。苏明月笑着对李朝修和裴昭璃说：“欢迎您来曲江宴！今晚有烤羊肉、鲜鱼、面条、鸡蛋汤、西域西瓜，还有热牛奶和咖啡，都非常好吃！”席间，胡红绒故意举杯敬茶，屏风后却有人悄悄放了一封信。热心的服务员张方河端来茶盘，小声提醒李大人。李朝修一看，服务员刚送给他的茶盘下面，果然压着一封红蜡密信！裴昭璃认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。这时天空开始飘雪，三人披上斗篷，趁夜赶往城外！',
       pinyinPassage:
         'Bàngwǎn, Qǔjiāng shuǐxiè guàmǎn le hóng dēnglong. Sū Míngyuè xiào zhe duì Lǐ Zhāoxiū hé Péi Zhāolí shuō: "Huānyíng nín lái Qǔjiāngyàn! Jīnwǎn yǒu kǎo yángròu, xiānyú, miàntiáo, jīdàntāng, Xīyù xīguā, hái yǒu rè niúnǎi hé kāfēi, dōu fēicháng hǎochī!" Xíjiān, Hú Hóngróng gùyì jǔbēi jìngchá, píngfēng hòu què yǒurén qiāoqiāo fàng le yì fēng xìn. Rèxīn de fúwùyuán Zhāng Fānghé duānlái chápán, xiǎoshēng tíxǐng Lǐ dàrén. Lǐ Zhāoxiū yí kàn, fúwùyuán gāng sòng gěi tā de chápán xiàmiàn, guǒrán yā zhe yì fēng hónglà mìxìn! Péi Zhāolí rènchū zhè shì Cáo Mènglíng de bǐjì — tā wèile lìgōng shúzuì, sònglái le Xīmén wài mìcāng de dìzhǐ. Zhèshí tiānkōng kāishǐ piāoxuě, sānrén pīshang dǒupeng, chènyè gǎnwǎng chéngwài!',
       viTranslation:
@@ -1098,7 +1098,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Phủ Doãn Ngụy Đồng Trọng gửi từ công đường',
           ],
           correctIndex: 1,
-          explanation: '裴昭离认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。',
+          explanation: '裴昭璃认出这是曹孟灵的笔迹——他为了立功赎罪，送来了西门外密仓的地址。',
         },
         {
           id: 'hsk2-h7-r2',
@@ -1210,7 +1210,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Đêm Tuyết Đột Kích Kho Mật Ngoại Thành (Đọc hiểu HSK 2 · Hồi 8)',
       hanziPassage:
-        '昨天长安还是晴天，今天下午突然阴了，晚上竟然下雪了！李朝修、裴昭离和沈青鸾离开曲江宴，在西门外见到了骑马赶来的慕容霜。李朝修指着地图说：“密仓离西门不远，离运河非常近！”走到大树旁边，雪地上有两条路：左边去城外，右边通向密仓，雪里的脚印全往右边去了。慕容霜拔剑先进去查看，里面银箱已经搬空，但炉子里的炭火还是热的。这时曹孟灵从门外跑来交出船单，指着新留下的车辙喊道：“他们刚把银箱运到码头！”码头离这里很近，大家顺着雪路立刻快追！',
+        '昨天长安还是晴天，今天下午突然阴了，晚上竟然下雪了！李朝修、裴昭璃和沈青鸾离开曲江宴，在西门外见到了骑马赶来的慕容霜。李朝修指着地图说：“密仓离西门不远，离运河非常近！”走到大树旁边，雪地上有两条路：左边去城外，右边通向密仓，雪里的脚印全往右边去了。慕容霜拔剑先进去查看，里面银箱已经搬空，但炉子里的炭火还是热的。这时曹孟灵从门外跑来交出船单，指着新留下的车辙喊道：“他们刚把银箱运到码头！”码头离这里很近，大家顺着雪路立刻快追！',
       pinyinPassage:
         'Zuótiān Cháng\'ān háishì qíngtiān, jīntiān xiàwǔ tūrán yīn le, wǎnshang jìngrán xiàxuě le! Lǐ Zhāoxiū, Péi Zhāolí hé Shěn Qīngluán líkāi Qǔjiāngyàn, zài Xīmén wài jiàndào le qímǎ gǎnlái de Mùróng Shuāng. Lǐ Zhāoxiū zhǐ zhe dìtú shuō: "Mìcāng lí Xīmén bù yuǎn, lí yùnhé fēicháng jìn!" Zǒudào dàshù pángbiān, xuědì shàng yǒu liǎng tiáo lù: zuǒbiān qù chéngwài, yòubiān tōngxiàng mìcāng, xuělǐ de jiǎoyìn quán wǎng yòubiān qù le. Mùróng Shuāng bájiàn xiān jìnqù chákàn, lǐmiàn yínxiāng yǐjīng bānkōng, dàn lúzi lǐ de tànhuǒ háishì rè de. Zhèshí Cáo Mènglíng cóng ménwài pǎolái jiāochū chuándān, zhǐ zhe xīn liúxià de chēzhé hǎndào: "Tāmen gāng bǎ yínxiāng yùndào mǎtóu!" Mǎtóu lí zhèlǐ hěn jìn, dàjiā shùn zhe xuělù lìkè kuài zhuī!',
       viTranslation:
@@ -1337,7 +1337,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Truy Kích Thuyền Đen Trên Kênh Đào Tây Thị (Đọc hiểu HSK 2 · Hồi 9)',
       hanziPassage:
-        '清晨的西市运河雾气蒙蒙，掌柜程云凌告诉大家：“从密仓到运河码头，那批银箱刚换上了一条黑船！”这条运河非常长，苏明月立刻借出商会的快船，带着李朝修和裴昭离一起追击。快到高高的城墙水门时，苏明月指着前面大喊：“那条黑船正往西边走，马上就要出城了！”幸好慕容霜早已守在水门边，一钩拦住黑船。李朝修亮出判官牌问道：“我可以上船检查船舱吗？”船夫想假装带客人来长安旅游，却被大家在船舱暗格里找到了四箱官银，裴昭离还从木板缝里捡到了一块禁卫校场的鹰纹铜牌！在石桥上看地图时，李朝修笑想：现代坐公共汽车去机场多方便，大唐却要乘船骑马——明天一早，大家就从运河往校场走！',
+        '清晨的西市运河雾气蒙蒙，掌柜程云凌告诉大家：“从密仓到运河码头，那批银箱刚换上了一条黑船！”这条运河非常长，苏明月立刻借出商会的快船，带着李朝修和裴昭璃一起追击。快到高高的城墙水门时，苏明月指着前面大喊：“那条黑船正往西边走，马上就要出城了！”幸好慕容霜早已守在水门边，一钩拦住黑船。李朝修亮出判官牌问道：“我可以上船检查船舱吗？”船夫想假装带客人来长安旅游，却被大家在船舱暗格里找到了四箱官银，裴昭璃还从木板缝里捡到了一块禁卫校场的鹰纹铜牌！在石桥上看地图时，李朝修笑想：现代坐公共汽车去机场多方便，大唐却要乘船骑马——明天一早，大家就从运河往校场走！',
       pinyinPassage:
         'Qīngchén de Xīshì yùnhé wùqì méngméng, zhǎngguì Chéng Yúnlíng gàosu dàjiā: "Cóng mìcāng dào yùnhé mǎtóu, nà pī yínxiāng gāng huànshàng le yì tiáo hēichuán!" Zhè tiáo yùnhé fēicháng cháng, Sū Míngyuè lìkè jièchū shānghuì de kuàichuán, dàizhe Lǐ Zhāoxiū hé Péi Zhāolí yìqǐ zhuījī. Kuài dào gāogāo de chéngqiáng shuǐmén shí, Sū Míngyuè zhǐ zhe qiánmiàn dàhǎn: "Nà tiáo hēichuán zhèng wǎng xībiān zǒu, mǎshàng jiù yào chūchéng le!" Xìnghǎo Mùróng Shuāng zǎoyǐ shǒu zài shuǐmén biān, yì gōu lánzhù hēichuán. Lǐ Zhāoxiū liàngchū pànguān pái wèndào: "Wǒ kěyǐ shàngchuán jiǎnchá chuáncāng ma?" Chuánfū xiǎng jiǎzhuāng dài kèrén lái Cháng\'ān lǚyóu, què bèi dàjiā zài chuáncāng àngé lǐ zhǎodào le sì xiāng guānyín, Péi Zhāolí hái cóng mùbǎn fèng lǐ jiǎndào le yí kuài jìnwèi jiàochǎng de yīngwén tóngpái! Zài shíqiáo shàng kàn dìtú shí, Lǐ Zhāoxiū xiào xiǎng: xiàndài zuò gōnggòng qìchē qù jīchǎng duō fāngbiàn, Dàtáng què yào chéngchuán qímǎ — míngtiān yìzǎo, dàjiā jiù cóng yùnhé wǎng jiàochǎng zǒu!',
       viTranslation:
@@ -1352,7 +1352,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
             'Một chiếc chìa khóa cổng thành phía Đông',
           ],
           correctIndex: 1,
-          explanation: '裴昭离还从木板缝里捡到了一块禁卫校场的鹰纹铜牌 — mở thẳng đường sang Hồi 10!',
+          explanation: '裴昭璃还从木板缝里捡到了一块禁卫校场的鹰纹铜牌 — mở thẳng đường sang Hồi 10!',
         },
         {
           id: 'hsk2-h9-r2',
@@ -1464,7 +1464,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Hội Xúc Cúc Thao Trường Cấm Vệ & Mật Hiệu Trống (Đọc hiểu HSK 2 · Hồi 10)',
       hanziPassage:
-        '清晨的禁卫校场旗帜飞扬。慕容霜告诉李朝修：“禁卫军每天早上六点起床跑步，七点就去上班巡逻，每天运动身体才好！”上午校场举行盛大的蹴鞠大会，将士们在红网前踢足球，沈清鸾和小林秀英站在木栏边拍手欢呼，大家玩得非常快乐。李朝修笑着想起现代人除了踢足球，还喜欢游泳和打篮球。可就在乐台唱歌跳舞最热闹的时候，裴昭离突然低声说：“那位鼓手唱歌跳舞的节拍不对，他在给暗哨传暗号！”这时，机灵的林秀英冲进后帐，从奸细水盆里抢回一张差点被洗掉的暗号纸条。三人在军帐里对照鼓点解开密码：今晚下大雪时，敌人就要动手！黄昏将至，慕容霜拔剑整军，准备在雪夜布下天罗地网！',
+        '清晨的禁卫校场旗帜飞扬。慕容霜告诉李朝修：“禁卫军每天早上六点起床跑步，七点就去上班巡逻，每天运动身体才好！”上午校场举行盛大的蹴鞠大会，将士们在红网前踢足球，沈清鸾和小林秀英站在木栏边拍手欢呼，大家玩得非常快乐。李朝修笑着想起现代人除了踢足球，还喜欢游泳和打篮球。可就在乐台唱歌跳舞最热闹的时候，裴昭璃突然低声说：“那位鼓手唱歌跳舞的节拍不对，他在给暗哨传暗号！”这时，机灵的林秀英冲进后帐，从奸细水盆里抢回一张差点被洗掉的暗号纸条。三人在军帐里对照鼓点解开密码：今晚下大雪时，敌人就要动手！黄昏将至，慕容霜拔剑整军，准备在雪夜布下天罗地网！',
       pinyinPassage:
         'Qīngchén de jìnwèi jiàochǎng qízhì fēiyáng. Mùróng Shuāng gàosu Lǐ Zhāoxiū: "Jìnwèijūn měitiān zǎoshang liù diǎn qǐchuáng pǎobù, qī diǎn jiù qù shàngbān xúnluó, měitiān yùndòng shēntǐ cái hǎo!" Shàngwǔ jiàochǎng jǔxíng shèngdà de cùjū dàhuì, jiàngshìmen zài hóngwǎng qián tī zúqiú, Shěn Qīngluán hé xiǎo Lín Xiùyīng zhàn zài mùlán biān pāishǒu huānhū, dàjiā wán de fēicháng kuàilè. Lǐ Zhāoxiū xiàozhe xiǎngqǐ xiàndàirén chúle tī zúqiú, hái xǐhuan yóuyǒng hé dǎ lánqiú. Kě jiù zài yuètái chànggē tiàowǔ zuì rènào de shíhou, Péi Zhāolí tūrán dīshēng shuō: "Nà wèi gǔshǒu chànggē tiàowǔ de jiépāi búduì, tā zài gěi ànshào chuán ànhào!" Zhè shí, jīlíng de Lín Xiùyīng chōng jìn hòuzhàng, cóng jiānxì shuǐpén lǐ qiǎng huí yì zhāng chàdiǎn bèi xǐdiào de ànhào zhǐtiáo. Sānrén zài jūnzhàng lǐ duìzhào gǔdiǎn jiěkāi mìmǎ: jīnwǎn xià dàxuě shí, dírén jiù yào dòngshǒu! Huánghūn jiāng zhì, Mùróng Shuāng bájiàn zhěngjūn, zhǔnbèi zài xuěyè bùxià tiānluó-dìwǎng!',
       viTranslation:
@@ -1718,7 +1718,7 @@ export const HSK2_12HOI_FOUR_SKILL_PACKS: Record<number, Hsk1FourSkillPack> = {
     reading: {
       title: 'Phá Án Phủ Doãn, Sắc Phong Ngũ Phẩm Khâm Sai & Khải Hành Cổng Tây (Đọc hiểu HSK 2 · Hồi 12)',
       hanziPassage:
-        '阳光照进长安府衙大堂，假银和铜印整齐摆在红托盘上。李朝修指着证物问主犯：“请你解释一下：从去年十月十五日开始，为什么把官银换成它？”魏府尹拍下惊堂木，依法严判罪犯，同时念曹孟灵及时报信立功，免去重罪，让他随行核对西域账目。曹孟灵感动地说：“多谢大人宽恕！以后西行查账，我也一定尽心尽力！”随后，魏府尹宣读皇诏，升李朝修为五品钦差，特赐云龙金牌！裴昭离笑着祝贺，大案终于水落石出。这天也正好是李朝修的生日，梅花园里飘着细雪，叶青瑶端来长寿面，苏明月、沈清鸾、裴昭离和女将军慕容霜以及长安男女朋友一起举杯祝他生日快乐！出发前，苏明月像打理大公司一样把西域商号后勤安排妥当，慕容霜整顿好战马与护卫军。清晨西门大开，李朝修骑马回望城墙上挥手送行的挚友，高声说：“谢谢大家！我们一起出发，开启第三篇《钦差西行》吧！”',
+        '阳光照进长安府衙大堂，假银和铜印整齐摆在红托盘上。李朝修指着证物问主犯：“请你解释一下：从去年十月十五日开始，为什么把官银换成它？”魏府尹拍下惊堂木，依法严判罪犯，同时念曹孟灵及时报信立功，免去重罪，让他随行核对西域账目。曹孟灵感动地说：“多谢大人宽恕！以后西行查账，我也一定尽心尽力！”随后，魏府尹宣读皇诏，升李朝修为五品钦差，特赐云龙金牌！裴昭璃笑着祝贺，大案终于水落石出。这天也正好是李朝修的生日，梅花园里飘着细雪，叶青瑶端来长寿面，苏明月、沈清鸾、裴昭璃和女将军慕容霜以及长安男女朋友一起举杯祝他生日快乐！出发前，苏明月像打理大公司一样把西域商号后勤安排妥当，慕容霜整顿好战马与护卫军。清晨西门大开，李朝修骑马回望城墙上挥手送行的挚友，高声说：“谢谢大家！我们一起出发，开启第三篇《钦差西行》吧！”',
       pinyinPassage:
         'Yángguāng zhào jìn Cháng\'ān fǔyá dàtáng, jiǎyín hé tóngyìn zhěngqí bǎi zài hóng tuōpán shàng. Lǐ Zhāoxiū zhǐzhe zhèngwù wèn zhǔfàn: "Qǐng nǐ jiěshì yíxià: cóng qùnián shíyuè shíwǔ rì kāishǐ, wèishénme bǎ guānyín huànchéng tā?" Wèi fǔyǐn pāixià jīngtángmù, yīfǎ yánpàn zuìfàn, tóngshí niàn Cáo Mènglíng jíshí bàoxìn lìgōng, miǎnqù zhòngzuì, ràng tā suíxíng héduì Xīyù zhàngmù. Cáo Mènglíng gǎndòng de shuō: "Duōxiè dàrén kuānshù! Yǐhòu xīxíng cházhàng, wǒ yě yídìng jìnxīn jìnlì!" Suíhòu, Wèi fǔyǐn xuāndú huángzhào, shēng Lǐ Zhāoxiū wéi wǔpǐn qīnchāi, tècì yúnlóng jīnpái! Péi Zhāolí xiàozhe zhùhè, dà\'àn zhōngyú shuǐluòshíchū. Zhè tiān yě zhènghǎo shì Lǐ Zhāoxiū de shēngrì, méihuāyuán lǐ piāozhe xìxuě, Yè Qīngyáo duānlái chángshòumiàn, Sū Míngyuè, Shěn Qīngluán, Péi Zhāolí hé nǚ jiāngjūn Mùróng Shuāng yǐjí Cháng\'ān nánnǚ péngyou yìqǐ jǔbēi zhù tā shēngrì kuàilè! Chūfā qián, Sū Míngyuè xiàng dǎlǐ dà gōngsī yíyàng bǎ Xīyù shānghào hòuqín ānpái tuǒdàng, Mùróng Shuāng zhěngdùn hǎo zhànmǎ yǔ hùwèijūn. Qīngchén xīmén dàkāi, Lǐ Zhāoxiū qímǎ huíwàng chéngqiáng shàng huīshǒu sòngxíng de zhìyǒu, gāoshēng shuō: "Xièxie dàjiā! Wǒmen yìqǐ chūfā, kāiqǐ dì-sān piān Qīnchāi Xīxíng ba!"',
       viTranslation:

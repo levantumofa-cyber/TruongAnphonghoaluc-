@@ -205,7 +205,7 @@ export const HSK5_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Khẩu Chiến Trên Thềm Rồng Điện Hàm Nguyên',
       hanziPassage:
-        '叛将拿出一份假敕诏企图颠倒黑白，挑拨百官与禁军关系。危急之际，裴昭离一针见血地戳穿了诏书上的避讳与印章破绽，指出它并非御笔而是伪作。随后李朝修高举双玉合璧，以“岂能沦为野心家工具”唤醒将士良知，令叛军士气瞬间动摇。',
+        '叛将拿出一份假敕诏企图颠倒黑白，挑拨百官与禁军关系。危急之际，裴昭璃一针见血地戳穿了诏书上的避讳与印章破绽，指出它并非御笔而是伪作。随后李朝修高举双玉合璧，以“岂能沦为野心家工具”唤醒将士良知，令叛军士气瞬间动摇。',
       pinyinPassage:
         'Pànjiāng náchū yí fèn jiǎ chìzhào qǐtú diāndǎo-hēibái, tiǎobō bǎiguān yǔ jìnjūn guānxì. Wēijí zhī jì, Péi Zhāolí yìzhēn-jiànxiě de chuōchuān le zhàoshū shang de bìhuì yǔ yìnzhāng pòzhàn, zhǐchū tā bìngfēi yùbǐ érshì wěizuò. Suíhòu Lǐ Zhāoxiū gāojǔ shuāngyù-hébì, yǐ "qǐnéng lúnwéi yěxīnjiā gōngjù" huànxǐng jiàngshì liángzhī, lìng pànjūn shìqì shùnjiān dòngyáo.',
       viTranslation:
@@ -701,7 +701,7 @@ export const HSK5_12HOI_FOUR_SKILL_PACKS_PART1: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Màn Vấn Sách Đỉnh Cao Tại Điện Thái Cực',
       hanziPassage:
-        '大典前夕，宗室长老在太极殿就农商、选贤与边防提出三道策问。李朝修指出农桑固然是立国之本，但是农与商相辅相成，不可偏废；裴昭离强调选才必须实事求是，与其看门第倒不如考真才实学；慕容霜则提出了兼顾边防与自给的屯田方案。众人无不心悦诚服，一致恭请早登大宝。',
+        '大典前夕，宗室长老在太极殿就农商、选贤与边防提出三道策问。李朝修指出农桑固然是立国之本，但是农与商相辅相成，不可偏废；裴昭璃强调选才必须实事求是，与其看门第倒不如考真才实学；慕容霜则提出了兼顾边防与自给的屯田方案。众人无不心悦诚服，一致恭请早登大宝。',
       pinyinPassage:
         'Dàdiǎn qiánxī, zōngshì zhǎnglǎo zài Tàijídiàn jiù nóngshāng, xuǎnxián yǔ biānfáng tíchū sāndào cèwèn. Lǐ Zhāoxiū zhǐchū nóngsāng gùrán shì lìguó zhī běn, dànshì nóng yǔ shāng xiāngfǔ-xiāngchéng, bùkě piānfèi; Péi Zhāolí qiángdiào xuǎncái bìxū shíshì-qiúshì, yǔqí kàn méndì dàobùrú kǎo zhēncái-shíxué; Mùróng Shuāng zé tíchū le jiāngù biānfáng yǔ zìjǐ de túntián fāng\'àn. Zhòngrén wúbù xīnyuè-chéngfú, yízhì gōngqǐng zǎodēng dàbǎo.',
       viTranslation:
@@ -1334,7 +1334,7 @@ export const HSK5_12HOI_FOUR_SKILL_PACKS_PART2: Record<number, Hsk1FourSkillPack
     reading: {
       title: 'Vi Hành Sông Vị Thủy & Luật Khắc Tên Trên Đá Đê',
       hanziPassage:
-        '微服调查渭水大堤时，李朝修与曹孟灵核查账目，查实监造官竟敢虚报青石数量、偷工减料。尽管涉案者乃功臣远亲，皇帝依然大公无私、铁面无私地依法严惩。随后裴昭离起草“堤石刻名”与独立审计法度，从制度上防微杜渐。夏初暴雨袭来，新建大堤纹丝不动，关中迎来大丰收。',
+        '微服调查渭水大堤时，李朝修与曹孟灵核查账目，查实监造官竟敢虚报青石数量、偷工减料。尽管涉案者乃功臣远亲，皇帝依然大公无私、铁面无私地依法严惩。随后裴昭璃起草“堤石刻名”与独立审计法度，从制度上防微杜渐。夏初暴雨袭来，新建大堤纹丝不动，关中迎来大丰收。',
       pinyinPassage:
         'Wēifú diàochá Wèishuǐ dàdī shí, Lǐ Zhāoxiū yǔ Cáo Mènglíng héchá zhàngmù, cháshí jiānzàoguān jìnggǎn xūbào qīngshí shùliàng, tōugōng-jiǎnliào. Jǐnguǎn shè\'ànzhě nǎi gōngchén yuǎnqīn, Huángdì yīrán dàgōng-wúsī, tiěmiàn-wúsī de yīfǎ yánchéng. Suíhòu Péi Zhāolí qǐcǎo "dīshí kèmíng" yǔ dúlì shěnjì fǎdù, cóng zhìdù shàng fángwēi-dùjiàn. Xiàchū bàoyǔ xílái, xīnjiàn dàdī wénsī-búdòng, Guānzhōng yínglái dàfēngshōu.',
       viTranslation:

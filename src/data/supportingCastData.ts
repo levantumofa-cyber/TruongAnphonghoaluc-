@@ -151,8 +151,8 @@ export const SUPPORTING_CHARACTERS: SupportingCharacter[] = [
   {
     id: 'lam_van_tuan',
     name: 'Lâm Văn Tuân',
-    hanzi: '林文遵',
-    pinyin: 'Lín Wénzūn',
+    hanzi: '林文荀',
+    pinyin: 'Lín Wénxún',
     gender: 'Nam',
     age: 70,
     groupId: 'elders',
