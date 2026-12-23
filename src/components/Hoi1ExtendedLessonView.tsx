@@ -536,6 +536,109 @@ export default function Hoi1ExtendedLessonView({
   const activePanel =
     currentPage.panels.find((p) => p.panelId === activePanelId) ?? currentPage.panels[0];
 
+  const renderBubbleDock = (placement: 'overlay' | 'below') =>
+    activePanel ? (
+              <div
+                className={
+                  placement === 'below'
+                    ? 'sm:hidden relative z-20 mx-2.5 mt-3 mb-1 flex items-end gap-1.5'
+                    : `hidden ${
+                        currentPage.panels.some((p) => Boolean(p.bubbleAnchor)) ? '' : 'sm:flex'
+                      } absolute left-3 bottom-3 z-20 max-w-[78%] items-end gap-1.5`
+                }
+              >
+                    <button
+                      type="button"
+                      data-testid={placement === 'below' ? 'comic-speech-bubble-mobile' : 'comic-speech-bubble'}
+                      onClick={() =>
+                        handleSpeakPanel(
+                          activePanel.panelId,
+                          activePanel.hanzi,
+                          activePanel.pinyin,
+                          activePanel.vi
+                        )
+                      }
+                      aria-label={`Nghe bong bóng thoại ${activePanel.hanzi}`}
+                      className="min-w-0 flex-1 text-left cursor-pointer transition-transform duration-200 hover:scale-[1.015]"
+                    >
+                      <div className="relative bg-[#FFFDF8]/96 backdrop-blur-[2px] border-2 border-[#4A2E1B] rounded-[20px] px-3.5 py-2 shadow-[0_8px_20px_rgba(20,11,6,0.34)]">
+                        <div className="flex items-center gap-1.5 text-xs sm:text-[10.5px] font-bold text-[#992425]">
+                          <span className="whitespace-nowrap shrink-0">{activePanel.speaker}</span>
+                          <span className="text-[#8C6434] shrink-0">·</span>
+                          <span className="text-[#2F5233] font-semibold truncate">
+                            {activePanel.pinyin}
+                          </span>
+                          {currentPage.panels.length > 1 && (
+                            <span className="ml-auto px-1.5 py-0.5 rounded bg-[#F3E5CA] text-[#5A3A20] text-[11px] sm:text-[9.5px] font-mono-tabular shrink-0">
+                              {Math.max(
+                                1,
+                                currentPage.panels.findIndex(
+                                  (p) => p.panelId === activePanel.panelId
+                                ) + 1
+                              )}
+                              /{currentPage.panels.length}
+                            </span>
+                          )}
+                          <Volume2
+                            className={`w-3 h-3 text-[#A33325] shrink-0 ${
+                              currentPage.panels.length > 1 ? '' : 'ml-auto'
+                            }`}
+                          />
+                        </div>
+                        <p className="font-hanzi text-sm sm:text-[15px] font-bold text-[#1F120A] leading-snug mt-0.5">
+                          {activePanel.hanzi}
+                        </p>
+                        <p className="text-[13px] sm:text-xs font-medium text-[#3B2416] leading-snug mt-0.5">
+                          {activePanel.vi}
+                        </p>
+                        <svg
+                          width="16"
+                          height="12"
+                          viewBox="0 0 16 12"
+                          fill="none"
+                          aria-hidden="true"
+                          className="absolute -top-[11px] left-6"
+                        >
+                          <path
+                            d="M2 12 L8 1 L14 12"
+                            fill="#FFFDF8"
+                            stroke="#4A2E1B"
+                            strokeWidth="2"
+                            strokeLinejoin="round"
+                          />
+                          <path d="M1 12 H15" stroke="#FFFDF8" strokeWidth="2.5" />
+                        </svg>
+                      </div>
+                    </button>
+                    {currentPage.panels.length > 1 && (
+                      <button
+                        type="button"
+                        data-testid="comic-bubble-next"
+                        onClick={() => {
+                          const curIdx = currentPage.panels.findIndex(
+                            (p) => p.panelId === activePanel.panelId
+                          );
+                          const nextPanel =
+                            currentPage.panels[(curIdx + 1) % currentPage.panels.length];
+                          if (nextPanel) {
+                            handleSpeakPanel(
+                              nextPanel.panelId,
+                              nextPanel.hanzi,
+                              nextPanel.pinyin,
+                              nextPanel.vi
+                            );
+                          }
+                        }}
+                        title="Chuyển sang lời thoại tiếp theo trong cảnh"
+                        aria-label="Lời thoại tiếp theo trong cảnh"
+                        className="w-8 h-8 rounded-full bg-[#1F120A]/92 hover:bg-[#992425] text-[#FFE3A3] border border-[#E6BE6A] shadow-[0_6px_14px_rgba(20,11,6,0.36)] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+    ) : null;
+
   return (
     <div
       id="storyComicContainer"
@@ -729,103 +832,7 @@ export default function Hoi1ExtendedLessonView({
                   })}
                 </div>
               )}
-            {showBubbles && activePanel && (
-              <div
-                className={`${
-                  currentPage.panels.some((p) => Boolean(p.bubbleAnchor)) ? 'sm:hidden' : ''
-                } absolute left-2.5 right-9 sm:right-auto sm:left-3 bottom-2.5 sm:bottom-3 z-20 sm:max-w-[78%] flex items-end gap-1.5`}
-              >
-                    <button
-                      type="button"
-                      data-testid="comic-speech-bubble"
-                      onClick={() =>
-                        handleSpeakPanel(
-                          activePanel.panelId,
-                          activePanel.hanzi,
-                          activePanel.pinyin,
-                          activePanel.vi
-                        )
-                      }
-                      aria-label={`Nghe bong bóng thoại ${activePanel.hanzi}`}
-                      className="min-w-0 flex-1 text-left cursor-pointer transition-transform duration-200 hover:scale-[1.015]"
-                    >
-                      <div className="relative bg-[#FFFDF8]/96 backdrop-blur-[2px] border-2 border-[#4A2E1B] rounded-[20px] px-3.5 py-2 shadow-[0_8px_20px_rgba(20,11,6,0.34)]">
-                        <div className="flex items-center gap-1.5 text-[10.5px] font-bold text-[#992425]">
-                          <span className="whitespace-nowrap shrink-0">{activePanel.speaker}</span>
-                          <span className="text-[#8C6434] shrink-0">·</span>
-                          <span className="text-[#2F5233] font-semibold truncate">
-                            {activePanel.pinyin}
-                          </span>
-                          {currentPage.panels.length > 1 && (
-                            <span className="ml-auto px-1.5 py-0.2 rounded bg-[#F3E5CA] text-[#5A3A20] text-[9.5px] font-mono-tabular shrink-0">
-                              {Math.max(
-                                1,
-                                currentPage.panels.findIndex(
-                                  (p) => p.panelId === activePanel.panelId
-                                ) + 1
-                              )}
-                              /{currentPage.panels.length}
-                            </span>
-                          )}
-                          <Volume2
-                            className={`w-3 h-3 text-[#A33325] shrink-0 ${
-                              currentPage.panels.length > 1 ? '' : 'ml-auto'
-                            }`}
-                          />
-                        </div>
-                        <p className="font-hanzi text-sm sm:text-[15px] font-bold text-[#1F120A] leading-snug mt-0.5">
-                          {activePanel.hanzi}
-                        </p>
-                        <p className="text-[11px] sm:text-xs font-medium text-[#3B2416] leading-snug mt-0.5">
-                          {activePanel.vi}
-                        </p>
-                        <svg
-                          width="16"
-                          height="12"
-                          viewBox="0 0 16 12"
-                          fill="none"
-                          aria-hidden="true"
-                          className="absolute -top-[11px] left-6"
-                        >
-                          <path
-                            d="M2 12 L8 1 L14 12"
-                            fill="#FFFDF8"
-                            stroke="#4A2E1B"
-                            strokeWidth="2"
-                            strokeLinejoin="round"
-                          />
-                          <path d="M1 12 H15" stroke="#FFFDF8" strokeWidth="2.5" />
-                        </svg>
-                      </div>
-                    </button>
-                    {currentPage.panels.length > 1 && (
-                      <button
-                        type="button"
-                        data-testid="comic-bubble-next"
-                        onClick={() => {
-                          const curIdx = currentPage.panels.findIndex(
-                            (p) => p.panelId === activePanel.panelId
-                          );
-                          const nextPanel =
-                            currentPage.panels[(curIdx + 1) % currentPage.panels.length];
-                          if (nextPanel) {
-                            handleSpeakPanel(
-                              nextPanel.panelId,
-                              nextPanel.hanzi,
-                              nextPanel.pinyin,
-                              nextPanel.vi
-                            );
-                          }
-                        }}
-                        title="Chuyển sang lời thoại tiếp theo trong cảnh"
-                        aria-label="Lời thoại tiếp theo trong cảnh"
-                        className="w-8 h-8 rounded-full bg-[#1F120A]/92 hover:bg-[#992425] text-[#FFE3A3] border border-[#E6BE6A] shadow-[0_6px_14px_rgba(20,11,6,0.36)] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-                )}
+            {showBubbles && activePanel && renderBubbleDock('overlay')}
           </BambooScrollSheet>
 
           {/* Right-Edge Bamboo Scroll Roller Spindle to Roll & Unroll Next Scene */}
@@ -858,6 +865,7 @@ export default function Hoi1ExtendedLessonView({
             />
           </button>
         </BambooScrollStage>
+        {showBubbles && activePanel && renderBubbleDock('below')}
 
         {/* Scene jump bar sits right under the artwork */}
         <div className="bg-[#F5E8CD] border-t-2 border-[#B87D28]/60 px-3 py-2 lg:min-h-[72px] lg:flex lg:flex-col lg:justify-center">
@@ -1007,7 +1015,7 @@ export default function Hoi1ExtendedLessonView({
                   >
                     {tab.glyph}
                   </span>
-                  <span className="max-w-full text-[9px] sm:text-[10px] xl:text-[10.5px] tracking-tight min-[1680px]:text-xs leading-tight">{tab.label}</span>
+                  <span className="max-w-full text-[10.5px] sm:text-[10px] xl:text-[10.5px] tracking-tight min-[1680px]:text-xs leading-tight">{tab.label}</span>
                   {tab.id === 'challenge' && isEpisodeCompleted && (
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#95D5B2]" />
                   )}
@@ -1100,7 +1108,7 @@ export default function Hoi1ExtendedLessonView({
                           />
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="px-1.5 py-0.5 rounded bg-[#1F120A] text-[#FFE3A3] text-[10px] font-mono-tabular font-bold">
+                              <span className="px-1.5 py-0.5 rounded bg-[#1F120A] text-[#FFE3A3] text-[11px] sm:text-[10px] font-mono-tabular font-bold">
                                 Khung {displayPanelLabel}
                               </span>
                               <span className="text-xs font-bold text-[#A33325]">{panel.speaker}</span>

@@ -440,7 +440,7 @@ export default function OptionOneSplitScreen({
               setComicOnlyView(false);
               setLearningStep('lesson');
             }}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 sm:py-1.5 rounded-xl text-[13px] sm:text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
               learningStep === 'lesson'
                 ? 'bg-gradient-to-r from-[#8E2323] to-[#6E191A] text-[#FFFDF8] shadow-sm'
                 : 'text-[#3B2416] hover:bg-[#F5E8CD]'
@@ -468,7 +468,7 @@ export default function OptionOneSplitScreen({
               setComicOnlyView(false);
               setLearningStep('comic');
             }}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 sm:py-1.5 rounded-xl text-[13px] sm:text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
               learningStep === 'comic'
                 ? 'bg-gradient-to-r from-[#8E2323] to-[#6E191A] text-[#FFFDF8] shadow-sm'
                 : 'text-[#3B2416] hover:bg-[#F5E8CD]'
@@ -497,7 +497,7 @@ export default function OptionOneSplitScreen({
               setComicOnlyView(false);
               setLearningStep('practice');
             }}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 sm:py-1.5 rounded-xl text-[13px] sm:text-xs xl:text-[13px] font-bold transition-all cursor-pointer ${
               learningStep === 'practice'
                 ? 'bg-gradient-to-r from-[#8E2323] to-[#6E191A] text-[#FFFDF8] shadow-sm'
                 : 'text-[#3B2416] hover:bg-[#F5E8CD]'
@@ -533,7 +533,7 @@ export default function OptionOneSplitScreen({
             aria-selected={false}
             data-testid="step-tab-vn"
             onClick={onSwitchToVN}
-            className="flex items-center justify-center sm:justify-start gap-1.5 px-2 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold text-[#3B2416] hover:bg-[#F5E8CD] transition-all cursor-pointer"
+            className="flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 sm:py-1.5 rounded-xl text-[13px] sm:text-xs xl:text-[13px] font-bold text-[#3B2416] hover:bg-[#F5E8CD] transition-all cursor-pointer"
           >
             <span className="w-5 h-5 rounded-full hidden sm:inline-flex items-center justify-center text-[11px] font-mono-tabular font-bold bg-[#EFE0C2] text-[#5C3A21] shrink-0">
               4
