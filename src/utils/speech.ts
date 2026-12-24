@@ -63,6 +63,14 @@ export function saveTtsMode(mode: TtsEngineMode): void {
   }
 }
 
+/**
+ * Changes whenever new speech starts or everything is stopped. A caller that chains
+ * lines compares it to notice that something else has taken over the speaker.
+ */
+export function currentSpeechId(): number {
+  return activeRequestId;
+}
+
 export function stopAllSpeech(): void {
   activeRequestId += 1;
   if (activeAudioElement) {
@@ -88,7 +96,8 @@ export function stopAllSpeech(): void {
 function speakWithBrowserSynthesis(
   text: string,
   speed: SpeechSpeed,
-  onEnd?: () => void
+  onEnd?: () => void,
+  onStart?: () => void
 ): boolean {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) {
     onEnd?.();
@@ -120,6 +129,7 @@ function speakWithBrowserSynthesis(
       tangBgm.duckForSpeech(false);
       onEnd?.();
     };
+    utterance.onstart = () => onStart?.();
     utterance.onend = handleFinish;
     utterance.onerror = handleFinish;
 
@@ -147,7 +157,8 @@ async function playAudioUrl(
   url: string,
   speed: SpeechSpeed,
   requestId: number,
-  onEnd?: () => void
+  onEnd?: () => void,
+  onStart?: () => void
 ): Promise<boolean> {
   if (requestId !== activeRequestId || typeof Audio === 'undefined') {
     return false;
@@ -170,6 +181,7 @@ async function playAudioUrl(
       resolve(ok);
     };
 
+    audio.addEventListener('playing', () => onStart?.(), { once: true });
     audio.onended = () => finish(true);
     audio.onerror = () => finish(false);
 
@@ -182,6 +194,8 @@ async function playAudioUrl(
 export interface SpeakChineseOptions {
   voiceName?: TtsVoiceName;
   forceMode?: TtsEngineMode;
+  /** Called when sound actually begins, after any wait for the AI voice. */
+  onStart?: () => void;
 }
 
 export function speakChinese(
@@ -202,7 +216,7 @@ export function speakChinese(
   const voiceName: TtsVoiceName = options?.voiceName ?? 'Kore';
 
   if (mode === 'browser' || typeof fetch === 'undefined') {
-    return speakWithBrowserSynthesis(cleaned, speed, onEnd);
+    return speakWithBrowserSynthesis(cleaned, speed, onEnd, options?.onStart);
   }
 
   const trimmedForTts = cleaned.slice(0, 220);
@@ -210,9 +224,9 @@ export function speakChinese(
   const cachedUrl = getCachedAudioUrl(cacheKey);
 
   if (cachedUrl) {
-    void playAudioUrl(cachedUrl, speed, requestId, onEnd).then((played) => {
+    void playAudioUrl(cachedUrl, speed, requestId, onEnd, options?.onStart).then((played) => {
       if (!played && requestId === activeRequestId) {
-        speakWithBrowserSynthesis(cleaned, speed, onEnd);
+        speakWithBrowserSynthesis(cleaned, speed, onEnd, options?.onStart);
       }
     });
     return true;
@@ -237,14 +251,14 @@ export function speakChinese(
       }
       const url = base64ToBlobUrl(data.audioBase64, data.mimeType || 'audio/wav');
       putCachedAudioUrl(cacheKey, url);
-      const played = await playAudioUrl(url, speed, requestId, onEnd);
+      const played = await playAudioUrl(url, speed, requestId, onEnd, options?.onStart);
       if (!played && requestId === activeRequestId) {
-        speakWithBrowserSynthesis(cleaned, speed, onEnd);
+        speakWithBrowserSynthesis(cleaned, speed, onEnd, options?.onStart);
       }
     })
     .catch(() => {
       if (requestId === activeRequestId) {
-        speakWithBrowserSynthesis(cleaned, speed, onEnd);
+        speakWithBrowserSynthesis(cleaned, speed, onEnd, options?.onStart);
       }
     });
 

@@ -47,6 +47,7 @@ import {
   type SrsStudyMode,
 } from '../utils/srsEngine';
 import { readApiJson } from '../utils/apiJson';
+import { logActivity } from '../utils/activityLog';
 
 interface SrsSentenceResult {
   isNatural: boolean;
@@ -317,6 +318,7 @@ export default function SrsFlashcardTrainer({
           // Structured permission/network error logged by handleFirestoreError
         });
       }
+      logActivity('reviews');
       setNowTick(now);
       setIsFlipped(false);
       setShowPinyinHint(false);

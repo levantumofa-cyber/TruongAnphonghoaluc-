@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore, lazy, Suspense } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, lazy, Suspense } from 'react';
 import { Cloud, CloudCheck, Coffee, Download, Eye, EyeOff, Loader2, LogOut, MessageCircle, Pause, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import type { ExploreTab } from './components/ExploreDrawer';
 import type { TeaPlanActionType } from './components/TeaStovePlannerModal';
@@ -23,6 +23,7 @@ const AiSelectionExplainer = lazy(() => import('./components/AiSelectionExplaine
 const JournalModal = lazy(() => import('./components/JournalModal'));
 const InstallAppGuide = lazy(() => import('./components/InstallAppGuide'));
 const PlacementTestModal = lazy(() => import('./components/PlacementTestModal'));
+const StoryModal = lazy(() => import('./components/StoryModal'));
 import type { ScriptHskLevel } from './data/scriptBibleTypes';
 import {
   EPISODES_PER_HSK_LEVEL,
@@ -65,6 +66,7 @@ import {
   saveProgress,
   type PersistedProgress,
 } from './utils/storage';
+import { logActivity } from './utils/activityLog';
 import { closePlacementInvite, isPlacementInviteClosed, loadPlacementRecord } from './utils/placementTest';
 import { loadTtsMode, saveTtsMode, type TtsEngineMode } from './utils/speech';
 import {
@@ -149,6 +151,7 @@ export default function App() {
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
   const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
   const [journalOpen, setJournalOpen] = useState<boolean>(false);
+  const [storyOpen, setStoryOpen] = useState<boolean>(false);
   const [placementOpen, setPlacementOpen] = useState<boolean>(false);
   // Stays mounted after the first opening, so closing by accident keeps the answers.
   const [placementMounted, setPlacementMounted] = useState<boolean>(false);
@@ -448,6 +451,7 @@ export default function App() {
   ]);
 
   const handleRecordMistake = (entry: Omit<MistakeRecord, 'id' | 'wrongCount'>) => {
+    logActivity('mistakes');
     setMistakes((prev) => {
       const next = addMistakeRecord(prev, entry);
       if (user?.uid && user.emailVerified && hydratedUidRef.current === user.uid) {
@@ -518,24 +522,29 @@ export default function App() {
     );
   };
 
-  const completedCount =
-    completedEpisodeIds.length +
-    completedHsk2EpisodeIds.length +
-    completedHsk3EpisodeIds.length +
-    completedHsk4EpisodeIds.length +
-    completedHsk5EpisodeIds.length +
-    completedHsk6EpisodeIds.length;
-
-  /** Opens the first unfinished episode of the level the placement test recommends. */
-  const handleStartPlacedLevel = (level: AnyHskLevel) => {
-    const done = new Set([
+  const allCompletedEpisodeIds = useMemo(
+    () => [
       ...completedEpisodeIds,
       ...completedHsk2EpisodeIds,
       ...completedHsk3EpisodeIds,
       ...completedHsk4EpisodeIds,
       ...completedHsk5EpisodeIds,
       ...completedHsk6EpisodeIds,
-    ]);
+    ],
+    [
+      completedEpisodeIds,
+      completedHsk2EpisodeIds,
+      completedHsk3EpisodeIds,
+      completedHsk4EpisodeIds,
+      completedHsk5EpisodeIds,
+      completedHsk6EpisodeIds,
+    ]
+  );
+  const completedCount = allCompletedEpisodeIds.length;
+
+  /** Opens the first unfinished episode of the level the placement test recommends. */
+  const handleStartPlacedLevel = (level: AnyHskLevel) => {
+    const done = new Set(allCompletedEpisodeIds);
     const first = firstEpisodeIdForLevel(level);
     const ids = Array.from({ length: EPISODES_PER_HSK_LEVEL }, (_, i) => first + i);
     handleSelectEpisode(ids.find((id) => !done.has(id)) ?? first);
@@ -555,6 +564,7 @@ export default function App() {
   };
 
   const handleCompleteEpisode = (episodeId: number) => {
+    if (!allCompletedEpisodeIds.includes(episodeId)) logActivity('episodes');
     if (episodeId >= 61) {
       if (!completedHsk6EpisodeIds.includes(episodeId)) {
         setCompletedHsk6EpisodeIds((prev) => [...prev, episodeId]);
@@ -1007,6 +1017,12 @@ export default function App() {
             ],
           },
           {
+            title: 'Đọc',
+            items: [
+              { key: 'story', glyph: '阅', label: 'Truyện từ vốn từ của bạn', hint: 'AI viết truyện ngắn bằng những từ bạn đã thuộc', onClick: () => setStoryOpen(true) },
+            ],
+          },
+          {
             title: 'Viết',
             items: [
               { key: 'journal', glyph: '记', label: 'Nhật ký Trường An', hint: 'Viết vài câu tiếng Trung, thầy AI chữa từng câu', onClick: () => setJournalOpen(true) },
@@ -1290,6 +1306,23 @@ export default function App() {
               speed={speed}
               onClose={() => setJournalOpen(false)}
               onRecordMistake={handleRecordMistake}
+              onEarnReputation={handleEarnReputation}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {storyOpen && (
+        <ErrorBoundary scopeLabel="StoryModal" onReset={() => setStoryOpen(false)}>
+          <Suspense fallback={null}>
+            <StoryModal
+              completedEpisodeIds={allCompletedEpisodeIds}
+              speed={speed}
+              onClose={() => setStoryOpen(false)}
+              onOpenFlashcards={() => {
+                setStoryOpen(false);
+                handleOpenExplore('srs');
+              }}
               onEarnReputation={handleEarnReputation}
             />
           </Suspense>
