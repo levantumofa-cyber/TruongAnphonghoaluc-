@@ -69,14 +69,21 @@ export function storyLevelFor(words: LearnedWord[], minWords = 10): number {
   return 1;
 }
 
+/** Every story contains these anyway, so asking for them would waste a review slot. */
+const EVERYDAY_WORDS = new Set(
+  '我 你 您 他 她 它 我们 你们 他们 她们 咱们 自己 这 那 哪 这儿 那儿 这里 那里 是 不 没 没有 有 在 的 地 得 了 着 过 吗 呢 吧 啊 很 也 都 就 和 跟 个 一 二 三 四 五 六 七 八 九 十'.split(' ')
+);
+
 /**
  * Words the story should bring back: due cards first, then the ones not seen for the
- * longest time. Words used in recent stories wait for their next turn.
+ * longest time. Words used in recent stories wait for their next turn, and pronouns
+ * and particles only fill empty places. `random` breaks ties, so words of one episode mix.
  */
-export function pickFocusWords(words: LearnedWord[], count: number, recentlyUsed: ReadonlySet<string> = new Set()): LearnedWord[] {
-  const rank = (w: LearnedWord) => (recentlyUsed.has(w.hanzi) ? 2 : 0) + (w.due ? 0 : 1);
+export function pickFocusWords(words: LearnedWord[], count: number, recentlyUsed: ReadonlySet<string> = new Set(), random: () => number = Math.random): LearnedWord[] {
+  const order = new Map(words.map((w) => [w, random()]));
+  const rank = (w: LearnedWord) => (EVERYDAY_WORDS.has(w.hanzi) ? 4 : 0) + (recentlyUsed.has(w.hanzi) ? 2 : 0) + (w.due ? 0 : 1);
   return [...words]
-    .sort((a, b) => rank(a) - rank(b) || a.lastReviewedAt - b.lastReviewedAt || b.hskLevel - a.hskLevel)
+    .sort((a, b) => rank(a) - rank(b) || a.lastReviewedAt - b.lastReviewedAt || b.hskLevel - a.hskLevel || order.get(a)! - order.get(b)!)
     .slice(0, count);
 }
 

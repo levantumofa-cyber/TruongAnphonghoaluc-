@@ -34,10 +34,9 @@ function toStats(week: WeekSummary) {
   return { activeDays: week.activeDays, minutes, reviews, episodes, mistakes, journal, stories, shadowing, pronAverage: week.pronAverage };
 }
 
-function compare(now: number, before: number | null): string {
-  if (before === null) return '';
-  if (now === before) return 'bằng tuần trước đó';
-  return now > before ? `hơn tuần trước đó ${now - before}` : `kém tuần trước đó ${before - now}`;
+function compareMinutes(now: number, before: number): string {
+  if (now === before) return 'Bằng tuần trước đó';
+  return `${now > before ? 'Nhiều' : 'Ít'} hơn tuần trước đó ${Math.abs(now - before)} phút`;
 }
 
 /** 周报 weekly report: numbers counted on this device, with a comment and a plan by the AI. */
@@ -151,7 +150,7 @@ export default function WeeklyReportModal({ initialWeek, hskLevel, episodeTitle,
               <strong>{week.activeDays}/7 ngày</strong> có học
             </p>
             {previous && which === 'last' && (
-              <p className="text-sm text-[#5C3D24]">Số phút {compare(week.total.minutes, previous.total.minutes)}</p>
+              <p className="text-sm text-[#5C3D24]">{compareMinutes(week.total.minutes, previous.total.minutes)}</p>
             )}
           </div>
 

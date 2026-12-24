@@ -604,8 +604,8 @@ function WordReview({
             onClick={save}
             className="mt-3 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#A33325] px-4 text-base font-bold text-[#FFFDF8] hover:bg-[#8E2323]"
           >
-            <Check className="h-4 w-4" /> Đọc xong, ghi vào lịch ôn
-            {!story.finished && <span className="text-sm font-semibold">(+{FINISH_REWARD} Danh vọng)</span>}
+            <Check className="h-4 w-4 shrink-0" /> Đọc xong, ghi vào lịch ôn
+            {!story.finished && <span className="shrink-0 text-sm font-semibold">+{FINISH_REWARD}<span className="hidden sm:inline"> Danh vọng</span></span>}
           </button>
         </>
       )}

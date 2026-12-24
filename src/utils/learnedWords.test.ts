@@ -39,6 +39,13 @@ test('focus words are due cards first and rotate between stories', () => {
   assert.ok(second.every((w) => !first.includes(w)));
 });
 
+test('pronouns and particles do not take the place of words worth reviewing', () => {
+  const words = collectLearnedWords({ ...base, completedEpisodeIds: [1, 2] });
+  const focus = pickFocusWords(words, 8).map((w) => w.hanzi);
+  assert.equal(focus.length, 8);
+  assert.ok(!focus.some((w) => ['我', '你', '他', '她', '我们', '这', '那', '哪'].includes(w)), focus.join(' '));
+});
+
 test('the story level needs enough words of that level', () => {
   const words = collectLearnedWords({ ...base, completedEpisodeIds: [1, 2] });
   assert.equal(storyLevelFor(words), 1);
