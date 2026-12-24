@@ -86,3 +86,22 @@ test('broken parts of an AI story are dropped and an empty story is an error', (
   assert.equal(story.questions.length, 1);
   assert.throws(() => cleanStory({ sentences: [s(1, '好。')] }));
 });
+
+test('the cast keeps its canonical names and the text stays simplified', () => {
+  const story = cleanStory({
+    titleHanzi: '長安茶館',
+    titleVi: 'Lý Triều Tu uống trà',
+    sentences: [
+      { paragraph: 1, hanzi: '李朝修去茶馆。', pinyin: 'Lǐ CháoXiū qù cháguǎn.', vi: 'Lý Triều Tu đến quán trà.' },
+      { paragraph: 1, hanzi: '那裡有很多人。', pinyin: 'Nàlǐ yǒu hěn duō rén.', vi: 'Ở đó có rất nhiều người.' },
+      { paragraph: 1, hanzi: '裴昭璃笑了。', pinyin: 'Péi Zhāo Lí xiào le.', vi: 'Bùi Chiêu Li đã cười.' },
+    ],
+    questions: [{ questionVi: 'Ai cười?', options: ['Bùi Chiều Li', 'Lý Triều Tu', 'Cô giáo'], correctIndex: 0, explanationVi: '裴昭璃笑了' }],
+  });
+  assert.equal(story.titleHanzi, '长安茶馆');
+  assert.equal(story.titleVi, 'Lý Triêu Tu uống trà');
+  assert.deepEqual(story.sentences.map((s) => s.pinyin), ['Lǐ Zhāoxiū qù cháguǎn.', 'Nàlǐ yǒu hěn duō rén.', 'Péi Zhāolí xiào le.']);
+  assert.equal(story.sentences[1].hanzi, '那里有很多人。');
+  assert.equal(story.sentences[2].vi, 'Bùi Chiêu Ly đã cười.');
+  assert.deepEqual(story.questions[0].options, ['Bùi Chiêu Ly', 'Lý Triêu Tu', 'Cô giáo']);
+});
