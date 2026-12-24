@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { shuffleChoicesDeep } from '../utils/shuffleChoices';
 import BambooScrollStage, { BambooScrollSheet } from './BambooScrollStage';
 import {
@@ -8,6 +8,7 @@ import {
   ChevronRight,
   EyeOff,
   Lightbulb,
+  Mic,
   MessageSquare,
   PenTool,
   Sparkles,
@@ -46,6 +47,8 @@ import {
 } from './NuanceBridgePopover';
 import ParchmentComicComposer from './ParchmentComicComposer';
 
+const SceneShadowing = lazy(() => import('./SceneShadowing'));
+
 interface Hoi1ExtendedLessonViewProps {
   data?: Hoi1ExtendedData;
   initialPageIndex?: number;
@@ -67,6 +70,10 @@ interface Hoi1ExtendedLessonViewProps {
   onOpenWorld: () => void;
   onSwitchToVN: () => void;
   onMasterPhrase: (phraseLabel: string) => void;
+  onEarnReputation?: (delta: number) => void;
+  /** Whole-scene shadowing of the scene on screen; also opened from the Thư đồng AI hub. */
+  shadowingOpen: boolean;
+  onShadowingChange: (open: boolean) => void;
 }
 
 function SpeechBubbleTail({
@@ -231,6 +238,9 @@ export default function Hoi1ExtendedLessonView({
   onOpenWorld,
   onSwitchToVN,
   onMasterPhrase,
+  onEarnReputation,
+  shadowingOpen,
+  onShadowingChange,
 }: Hoi1ExtendedLessonViewProps) {
   // Reorder answer options so the right one is not always first.
   const data = useMemo(() => shuffleChoicesDeep(rawData), [rawData]);
@@ -1079,6 +1089,15 @@ export default function Hoi1ExtendedLessonView({
                 </div>
               </div>
 
+              <button
+                type="button"
+                data-testid="scene-shadowing-btn"
+                onClick={() => onShadowingChange(true)}
+                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#A33325] px-4 text-sm font-bold text-[#FFFDF8] hover:bg-[#8E2323]"
+              >
+                <Mic className="h-4 w-4" /> Nhại cả cảnh này
+              </button>
+
               {/* 2–3 Dialogue Panels for Active Scene */}
               <div data-testid="hoi1-scene-panels" className="space-y-2">
                 {currentPage.panels.map((panel, panelIdx) => {
@@ -1764,6 +1783,19 @@ export default function Hoi1ExtendedLessonView({
         speed={speed}
         onClose={() => setNuanceTarget(null)}
       />
+      {shadowingOpen && (
+        <Suspense fallback={null}>
+          <SceneShadowing
+            sceneTitle={currentPage.title}
+            panels={currentPage.panels}
+            hskLevel={hskLevel}
+            speed={speed}
+            onClose={() => onShadowingChange(false)}
+            onPassLine={onMasterPhrase}
+            onEarnReputation={onEarnReputation}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

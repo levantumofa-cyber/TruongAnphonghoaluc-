@@ -151,6 +151,7 @@ export default function App() {
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
   const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
   const [journalOpen, setJournalOpen] = useState<boolean>(false);
+  const [shadowingOpen, setShadowingOpen] = useState<boolean>(false);
   const [storyOpen, setStoryOpen] = useState<boolean>(false);
   const [placementOpen, setPlacementOpen] = useState<boolean>(false);
   // Stays mounted after the first opening, so closing by accident keeps the answers.
@@ -1012,6 +1013,7 @@ export default function App() {
           {
             title: 'Nói',
             items: [
+              { key: 'shadowing', glyph: '跟', label: 'Nhại cả cảnh', hint: 'Đọc theo hoặc đóng vai trong cảnh đang học, AI chấm từng câu', onClick: () => setShadowingOpen(true) },
               { key: 'roleplay', glyph: '话', label: 'Hội thoại 1:1 nhập vai', hint: 'Trò chuyện với nhân vật, AI chấm và gợi ý câu đáp', onClick: () => setMode('dialogue1v1') },
               { key: 'drama', glyph: '剧', label: 'Kịch truyền thanh AI', hint: 'AI dựng kịch ngắn từ từ vựng của bạn, nghe rồi trả lời', onClick: () => handleOpenExplore('audioDrama') },
             ],
@@ -1086,6 +1088,8 @@ export default function App() {
           ) : mode === 'main' ? (
             <OptionOneSplitScreen
               practiceRequest={practiceRequest}
+              shadowingOpen={shadowingOpen}
+              onShadowingChange={setShadowingOpen}
               activeArc={activeArc}
               episode={activeEpisode}
               completedEpisodeIds={completedEpisodeIds}
