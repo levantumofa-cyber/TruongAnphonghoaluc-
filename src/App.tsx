@@ -11,6 +11,7 @@ import BrocadePouchMenu from './components/BrocadePouchMenu';
 import AiHubButton from './components/AiHubButton';
 import InstallAppBanner from './components/InstallAppBanner';
 import PlacementInvite from './components/PlacementInvite';
+import WeeklyReportInvite from './components/WeeklyReportInvite';
 import { getInstallState, promptInstall, subscribeInstall } from './utils/pwa';
 import { getCanh, type CanhInfo, type CanhPhase } from './utils/canhGio';
 import { PROTAGONIST, getHeroineById, type HeroineId } from './data/heroinesData';
@@ -23,6 +24,7 @@ const AiSelectionExplainer = lazy(() => import('./components/AiSelectionExplaine
 const JournalModal = lazy(() => import('./components/JournalModal'));
 const InstallAppGuide = lazy(() => import('./components/InstallAppGuide'));
 const PlacementTestModal = lazy(() => import('./components/PlacementTestModal'));
+const WeeklyReportModal = lazy(() => import('./components/WeeklyReportModal'));
 const StoryModal = lazy(() => import('./components/StoryModal'));
 import type { ScriptHskLevel } from './data/scriptBibleTypes';
 import {
@@ -68,6 +70,7 @@ import {
 } from './utils/storage';
 import { logActivity } from './utils/activityLog';
 import { closePlacementInvite, isPlacementInviteClosed, loadPlacementRecord } from './utils/placementTest';
+import { closeReportInvite, shouldInviteToReport, type ReportAction } from './utils/weeklyReport';
 import { loadTtsMode, saveTtsMode, type TtsEngineMode } from './utils/speech';
 import {
   addMistakeRecord,
@@ -151,6 +154,12 @@ export default function App() {
   const [writingInitialText, setWritingInitialText] = useState<string | null>(null);
   const [teaPlannerOpen, setTeaPlannerOpen] = useState<boolean>(false);
   const [journalOpen, setJournalOpen] = useState<boolean>(false);
+  const [reportWeek, setReportWeek] = useState<'current' | 'last' | null>(null);
+  const [reportInvite, setReportInvite] = useState<boolean>(() => shouldInviteToReport());
+  const dismissReportInvite = () => {
+    closeReportInvite();
+    setReportInvite(false);
+  };
   const [shadowingOpen, setShadowingOpen] = useState<boolean>(false);
   const [storyOpen, setStoryOpen] = useState<boolean>(false);
   const [placementOpen, setPlacementOpen] = useState<boolean>(false);
@@ -215,6 +224,23 @@ export default function App() {
     Math.round(((DEFAULT_TEA_SECONDS - teaSeconds) / DEFAULT_TEA_SECONDS) * 100)
   );
   const rank = getRankByReputation(reputation);
+
+  // Study minutes for the weekly report: only while the page is visible and being used.
+  useEffect(() => {
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchmove'] as const;
+    let lastUsed = Date.now();
+    const onUse = () => {
+      lastUsed = Date.now();
+    };
+    for (const name of events) window.addEventListener(name, onUse, { passive: true, capture: true });
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible' && Date.now() - lastUsed < 120_000) logActivity('minutes');
+    }, 60_000);
+    return () => {
+      window.clearInterval(timer);
+      for (const name of events) window.removeEventListener(name, onUse, { capture: true });
+    };
+  }, []);
 
   useEffect(() => {
     if (!teaRunning) return;
@@ -543,6 +569,19 @@ export default function App() {
   );
   const completedCount = allCompletedEpisodeIds.length;
 
+  const handleReportAction = (action: ReportAction) => {
+    setReportWeek(null);
+    if (action === 'flashcards') handleOpenExplore('srs');
+    else if (action === 'story') setStoryOpen(true);
+    else if (action === 'journal') setJournalOpen(true);
+    else {
+      setMode('main');
+      if (action === 'shadowing') setShadowingOpen(true);
+      else if (action === 'mistakes') setPracticeRequest((n) => n + 1);
+      else window.scrollTo({ top: 0 });
+    }
+  };
+
   /** Opens the first unfinished episode of the level the placement test recommends. */
   const handleStartPlacedLevel = (level: AnyHskLevel) => {
     const done = new Set(allCompletedEpisodeIds);
@@ -802,6 +841,14 @@ export default function App() {
                   testId: 'open-journal-btn',
                   onClick: () => setJournalOpen(true),
                 },
+                {
+                  key: 'report',
+                  glyph: '周',
+                  label: 'Báo cáo tuần',
+                  hint: 'Số phút học và ba việc nên làm tiếp',
+                  testId: 'open-weekly-report-btn',
+                  onClick: () => setReportWeek('current'),
+                },
                 ...(install.installed
                   ? []
                   : [
@@ -1044,6 +1091,7 @@ export default function App() {
                   setPracticeRequest((n) => n + 1);
                 },
               },
+              { key: 'report', glyph: '周', label: 'Báo cáo tuần', hint: 'Số phút học, điểm mạnh, chỗ yếu và ba việc nên làm tiếp', onClick: () => setReportWeek('current') },
               { key: 'planner', glyph: '茶', label: 'Cố vấn 20 phút hôm nay', hint: 'AI xếp lịch học 20 phút theo tiến độ của bạn', onClick: () => setTeaPlannerOpen(true) },
             ],
           },
@@ -1060,6 +1108,15 @@ export default function App() {
       <main className="flex-1 px-3 sm:px-6 pt-2 pb-20 sm:py-4">
         {mode === 'main' && completedCount === 0 && !placementInviteClosed && (
           <PlacementInvite onStart={openPlacement} onClose={dismissPlacementInvite} />
+        )}
+        {mode === 'main' && reportInvite && (completedCount > 0 || placementInviteClosed) && (
+          <WeeklyReportInvite
+            onOpen={() => {
+              dismissReportInvite();
+              setReportWeek('last');
+            }}
+            onClose={dismissReportInvite}
+          />
         )}
         <ErrorBoundary
           scopeLabel={mode === 'main' ? 'OptionOneSplitScreen' : 'OptionTwoVisualNovel'}
@@ -1311,6 +1368,21 @@ export default function App() {
               onClose={() => setJournalOpen(false)}
               onRecordMistake={handleRecordMistake}
               onEarnReputation={handleEarnReputation}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+
+      {reportWeek && (
+        <ErrorBoundary scopeLabel="WeeklyReportModal" onReset={() => setReportWeek(null)}>
+          <Suspense fallback={null}>
+            <WeeklyReportModal
+              initialWeek={reportWeek}
+              hskLevel={arcLevel}
+              episodeTitle={activeEpisode.title}
+              mistakes={mistakes}
+              onClose={() => setReportWeek(null)}
+              onAction={handleReportAction}
             />
           </Suspense>
         </ErrorBoundary>
