@@ -618,3 +618,10 @@ dialog.ta-native-dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .ta-install-banner { animation: none; }
 }
+
+/* Whole-scene shadowing: time left to say the current line */
+@keyframes ta-shadow-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.ta-shadow-timer { animation: ta-shadow-timer linear both; }

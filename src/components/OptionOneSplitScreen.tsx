@@ -67,6 +67,8 @@ import TruongAnStudioPanel from './TruongAnStudioPanel';
 interface OptionOneSplitScreenProps {
   /** Bumped by the Thư đồng AI hub to jump to Bước 3 (AI quiz & mistake notebook). */
   practiceRequest?: number;
+  shadowingOpen: boolean;
+  onShadowingChange: (open: boolean) => void;
   activeArc: 'hsk1' | 'hsk2' | 'hsk3' | 'hsk4' | 'hsk5' | 'hsk6';
   episode: Hsk1Episode;
   completedEpisodeIds: number[];
@@ -102,6 +104,8 @@ interface OptionOneSplitScreenProps {
 
 export default function OptionOneSplitScreen({
   practiceRequest = 0,
+  shadowingOpen,
+  onShadowingChange,
   activeArc,
   episode,
   completedEpisodeIds,
@@ -142,6 +146,11 @@ export default function OptionOneSplitScreen({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [practiceRequest]);
+  useEffect(() => {
+    if (!shadowingOpen) return;
+    setComicOnlyView(false);
+    setLearningStep('lesson');
+  }, [shadowingOpen]);
   const [comicSubTab, setComicSubTab] = useState<'storyboard5' | 'bambooScroll'>('storyboard5');
   const [progress, setProgress] = useState<number>(8);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -625,6 +634,9 @@ export default function OptionOneSplitScreen({
             onOpenWorld={onOpenWorld}
             onSwitchToVN={onSwitchToVN}
             onMasterPhrase={onMasterPhrase}
+            onEarnReputation={onEarnReputation}
+            shadowingOpen={shadowingOpen}
+            onShadowingChange={onShadowingChange}
           />
         ) : (
       <div

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { BookMarked, Loader2, NotebookPen, Sparkles, Volume2, X } from 'lucide-react';
 import type { SpeechSpeed } from '../data/changanData';
+import { logActivity } from '../utils/activityLog';
 import { readApiJson } from '../utils/apiJson';
 import { speakChinese } from '../utils/speech';
 import type { MistakeRecord } from '../utils/studioEngine';
@@ -152,6 +153,7 @@ export default function JournalModal({
       } catch {
         /* ignore */
       }
+      logActivity('journal');
       onEarnReputation?.(data.score >= 80 ? 8 : 4);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Thầy AI chưa chữa được bài. Vui lòng thử lại.');

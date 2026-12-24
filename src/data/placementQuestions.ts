@@ -1,13 +1,16 @@
+import type { SpokenLine } from '../utils/speakSequence';
 import type { AnyHskLevel } from './hskLevelBundles';
 
-export type PlacementSkill = 'word' | 'grammar' | 'reading';
+export type PlacementSkill = 'word' | 'grammar' | 'listening' | 'reading';
 
 export interface PlacementQuestion {
   id: string;
   level: AnyHskLevel;
   skill: PlacementSkill;
-  /** Chinese shown large: a word, a sentence with ＿＿, or a short passage. */
+  /** Chinese shown large: a word, a sentence with ＿＿, or a short passage. For listening it is the transcript, shown only in the review. */
   text: string;
+  /** Listening only: what is read aloud, one voice per speaker. */
+  lines?: SpokenLine[];
   /** Shown while answering on HSK 1–2 only, where learners may still rely on pinyin. */
   pinyin?: string;
   prompt: string;
@@ -17,21 +20,124 @@ export interface PlacementQuestion {
   explain: string;
 }
 
-type Draft = Omit<PlacementQuestion, 'id' | 'level' | 'skill' | 'prompt' | 'correctIndex'> & { prompt?: string };
+type Draft = Omit<PlacementQuestion, 'id' | 'level' | 'skill' | 'prompt' | 'correctIndex' | 'lines'> & { prompt?: string };
+
+interface ListeningDraft {
+  /** Who speaks (n = nữ, m = nam) and what they say. */
+  talk: ['n' | 'm', string][];
+  prompt: string;
+  options: string[];
+  explain: string;
+}
 
 const SKILLS: PlacementSkill[] = ['word', 'word', 'grammar', 'grammar', 'reading'];
-/** A level can end after three or four answers, so each skill comes up in the first three. */
-const ASK_ORDER = [0, 2, 4, 1, 3];
-const DEFAULT_PROMPT: Record<PlacementSkill, string> = {
+const SPARE_WORD = 1;
+/**
+ * A level can end after three misses, so word, grammar and listening come first.
+ * Four right answers out of five always include at least three different skills.
+ */
+const ASK_ORDER = [0, 2, 'listening', 4, 3] as const;
+const DEFAULT_PROMPT: Record<Exclude<PlacementSkill, 'listening'>, string> = {
   word: 'Từ này nghĩa là gì?',
   grammar: 'Chọn từ đúng để điền vào chỗ trống.',
   reading: 'Đọc đoạn ngắn rồi trả lời.',
 };
 
+const VOICES = { n: 'Kore', m: 'Puck' } as const;
+
+/** One spoken question per set. The correct answer is written first, as in SETS. */
+const LISTENING: Record<AnyHskLevel, [ListeningDraft, ListeningDraft]> = {
+  1: [
+    {
+      talk: [['n', '你想喝茶吗？'], ['m', '不，谢谢。我想喝水。']],
+      prompt: 'Người nam muốn uống gì?',
+      options: ['Nước', 'Trà', 'Cà phê', 'Sữa'],
+      explain: '我想喝水 (wǒ xiǎng hē shuǐ): tôi muốn uống nước. Trà là món người nữ mời.',
+    },
+    {
+      talk: [['m', '现在八点。我们九点去看电影，好吗？'], ['n', '好，九点见。']],
+      prompt: 'Họ hẹn đi xem phim lúc mấy giờ?',
+      options: ['9 giờ', '8 giờ', '7 giờ', '10 giờ'],
+      explain: '九点去看电影 (jiǔ diǎn qù kàn diànyǐng): 9 giờ đi xem phim. 八点 là giờ hiện tại.',
+    },
+  ],
+  2: [
+    {
+      talk: [['m', '你今天为什么来晚了？'], ['n', '对不起，我起床晚了，没坐上公共汽车。']],
+      prompt: 'Vì sao người nữ đến muộn?',
+      options: ['Vì dậy muộn', 'Vì bị ốm', 'Vì đi nhầm đường', 'Vì xe buýt bị hỏng'],
+      explain: '我起床晚了 (wǒ qǐchuáng wǎn le): tôi dậy muộn, nên lỡ chuyến xe buýt.',
+    },
+    {
+      talk: [['n', '这件红色的衣服多少钱？'], ['m', '三百块。旁边那件白色的便宜，一百五。'], ['n', '我还是喜欢红色的，就买这件吧。']],
+      prompt: 'Người nữ mua chiếc áo nào?',
+      options: ['Áo đỏ, 300 tệ', 'Áo trắng, 150 tệ', 'Áo đỏ, 150 tệ', 'Áo trắng, 300 tệ'],
+      explain: '我还是喜欢红色的: tôi vẫn thích chiếc màu đỏ. Áo đỏ giá 三百块 (300), áo trắng 一百五 (150).',
+    },
+  ],
+  3: [
+    {
+      talk: [['m', '你的感冒好点儿了吗？'], ['n', '好多了，就是还有点儿咳嗽。'], ['m', '那你下午别去游泳了，在家休息吧。'], ['n', '好，听你的。']],
+      prompt: 'Chiều nay người nữ sẽ làm gì?',
+      options: ['Ở nhà nghỉ ngơi', 'Đi bơi', 'Đi khám bệnh', 'Đi mua thuốc'],
+      explain: '别去游泳了，在家休息吧: đừng đi bơi nữa, ở nhà nghỉ đi. 听你的 là đồng ý làm theo.',
+    },
+    {
+      talk: [['m', '请问，去图书馆怎么走？'], ['n', '你先坐地铁，坐两站。出来以后往左走，图书馆就在银行旁边。']],
+      prompt: 'Thư viện ở đâu?',
+      options: ['Cạnh ngân hàng', 'Trong ga tàu điện ngầm', 'Bên phải công viên', 'Đằng sau trường học'],
+      explain: '图书馆就在银行旁边: thư viện ở ngay cạnh ngân hàng.',
+    },
+  ],
+  4: [
+    {
+      talk: [['n', '听说你拒绝了那家公司？他们给的工资不是挺高的吗？'], ['m', '工资是不低，可是经常要出差，我想多陪陪孩子。']],
+      prompt: 'Vì sao người nam từ chối công việc?',
+      options: ['Vì phải đi công tác nhiều', 'Vì lương thấp', 'Vì không đúng chuyên ngành', 'Vì công ty ở quá xa'],
+      explain: '经常要出差: thường phải đi công tác. 工资是不低 thừa nhận lương không thấp.',
+    },
+    {
+      talk: [['m', '这个方案，经理批准了吗？'], ['n', '还没有。他觉得成本太高，让我们先减少预算，下周再讨论。']],
+      prompt: 'Quản lý yêu cầu điều gì?',
+      options: ['Giảm ngân sách', 'Đổi người phụ trách', 'Bắt đầu làm ngay', 'Hủy phương án'],
+      explain: '让我们先减少预算: bảo chúng tôi giảm ngân sách trước. Tuần sau mới bàn tiếp.',
+    },
+  ],
+  5: [
+    {
+      talk: [['n', '网上都说粮食要涨价，我是不是该多买点儿？'], ['m', '那不过是谣言。库存很充足，价格也稳定。与其跟着恐慌，不如照常过日子。']],
+      prompt: 'Người nam khuyên điều gì?',
+      options: ['Đừng mua tích trữ, đó chỉ là tin đồn', 'Mua thêm trước khi giá tăng', 'Chờ giá giảm rồi hãy mua', 'Báo tin này cho người khác biết'],
+      explain: '那不过是谣言: đó chỉ là tin đồn. 与其… 不如…: thay vì hoảng theo, cứ sống như thường.',
+    },
+    {
+      talk: [['m', '这次改革阻力不小，你怎么还这么有信心？'], ['n', '固然有人反对，但只要循序渐进，先易后难，多数人迟早会赞同的。']],
+      prompt: 'Theo người nữ, nên tiến hành cải cách thế nào?',
+      options: ['Từng bước, dễ trước khó sau', 'Thật nhanh để tránh phản đối', 'Tạm dừng cho đến khi hết phản đối', 'Làm phần khó nhất trước'],
+      explain: '循序渐进，先易后难: tiến từng bước, dễ trước khó sau. 固然… 但…: đúng là có người phản đối, nhưng…',
+    },
+  ],
+  6: [
+    {
+      talk: [['m', '有人把传统比作一坛老酒，越陈越香；也有人说它是包袱，背久了走不快。依我看，传统更像一条河：倘若没有新的支流汇入，再深的河也终会干涸。']],
+      prompt: 'Người nói nghĩ gì về truyền thống?',
+      options: ['Cần đón nhận cái mới thì mới sống lâu', 'Càng cũ càng quý, không nên thay đổi', 'Là gánh nặng, nên bỏ bớt', 'Chỉ hợp với người lớn tuổi'],
+      explain: '倘若没有新的支流汇入，再深的河也终会干涸: không có nhánh mới đổ vào, sông sâu mấy rồi cũng cạn. Hai ý đầu là quan điểm của người khác.',
+    },
+    {
+      talk: [['n', '您当年放弃高薪，回到山村教书，后悔过吗？'], ['m', '说毫不犹豫是假的。头两年，我夜里常问自己图什么。后来看着孩子们一个个走出大山，那点儿得失，也就释然了。']],
+      prompt: 'Bây giờ người nam cảm thấy thế nào?',
+      options: ['Thanh thản, không còn bận lòng chuyện được mất', 'Vẫn day dứt vì đã bỏ lương cao', 'Tự hào vì chưa từng do dự', 'Muốn rời làng để tìm việc khác'],
+      explain: '那点儿得失，也就释然了: chuyện được mất ấy đã nhẹ lòng. 说毫不犹豫是假的 cho biết ông từng do dự.',
+    },
+  ],
+};
+
 /**
  * Two parallel sets per level, so a second attempt gets new questions. Every set is
- * 2 words + 2 grammar gaps + 1 reading. The correct answer is written first here and
- * moved to a stable random slot by shuffleChoice when the question is shown.
+ * 2 words + 2 grammar gaps + 1 reading; one of the words is a spare, asked only when the
+ * learner cannot listen. The correct answer is written first here and moved to a stable
+ * random slot by shuffleChoice when the question is shown.
  */
 const SETS: Record<AnyHskLevel, [Draft[], Draft[]]> = {
   1: [
@@ -132,16 +238,31 @@ const SETS: Record<AnyHskLevel, [Draft[], Draft[]]> = {
   ],
 };
 
-/** The five questions of a level; odd and even attempts alternate between the two sets. */
-export function getPlacementSet(level: AnyHskLevel, attempt: number): PlacementQuestion[] {
+/**
+ * The five questions of a level; odd and even attempts alternate between the two sets.
+ * Without listening the spoken question gives its place to the spare word, so the other
+ * four keep their positions when a learner turns sound off halfway.
+ */
+export function getPlacementSet(level: AnyHskLevel, attempt: number, withListening = true): PlacementQuestion[] {
   const setIndex = Math.abs(Math.trunc(attempt)) % 2;
-  const questions = SETS[level][setIndex].map((draft, i) => ({
-    ...draft,
-    id: `placement-hsk${level}-${setIndex === 0 ? 'a' : 'b'}${i + 1}`,
-    level,
-    skill: SKILLS[i],
-    prompt: draft.prompt ?? DEFAULT_PROMPT[SKILLS[i]],
-    correctIndex: 0,
-  }));
-  return ASK_ORDER.map((i) => questions[i]);
+  const setId = `placement-hsk${level}-${setIndex === 0 ? 'a' : 'b'}`;
+  const fromSet = (i: number): PlacementQuestion => {
+    const draft = SETS[level][setIndex][i];
+    const skill = SKILLS[i] as Exclude<PlacementSkill, 'listening'>;
+    return { ...draft, id: `${setId}${i + 1}`, level, skill, prompt: draft.prompt ?? DEFAULT_PROMPT[skill], correctIndex: 0 };
+  };
+  const spoken = (): PlacementQuestion => {
+    const { talk, ...draft } = LISTENING[level][setIndex];
+    const label = { n: '女：', m: '男：' };
+    return {
+      ...draft,
+      id: `${setId}-nghe`,
+      level,
+      skill: 'listening',
+      text: talk.map(([who, text]) => (talk.length > 1 ? label[who] : '') + text).join('\n'),
+      lines: talk.map(([who, text]) => ({ text, voiceName: VOICES[who] })),
+      correctIndex: 0,
+    };
+  };
+  return ASK_ORDER.map((slot) => (slot !== 'listening' ? fromSet(slot) : withListening ? spoken() : fromSet(SPARE_WORD)));
 }

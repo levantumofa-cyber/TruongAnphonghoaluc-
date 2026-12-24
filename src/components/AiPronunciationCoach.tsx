@@ -14,6 +14,7 @@ import type { SpeechSpeed } from '../data/changanData';
 import { ancientSfx } from '../utils/ancientSound';
 import { speakChinese } from '../utils/speech';
 import { readApiJson } from '../utils/apiJson';
+import { logPronunciation } from '../utils/activityLog';
 
 export interface ToneTipItem {
   char: string;
@@ -42,7 +43,7 @@ export interface PronunciationTarget {
   hskLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
-function blobToBase64(blob: Blob): Promise<string> {
+export function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onloadend = () => {
@@ -55,7 +56,7 @@ function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
-function pickSupportedAudioMime(): string {
+export function pickSupportedAudioMime(): string {
   if (typeof MediaRecorder === 'undefined') return 'audio/webm';
   const candidates = [
     'audio/webm;codecs=opus',
@@ -67,6 +68,29 @@ function pickSupportedAudioMime(): string {
     if (MediaRecorder.isTypeSupported(mime)) return mime;
   }
   return 'audio/webm';
+}
+
+/** Asks the AI to grade one spoken line; throws an Error with a message for the learner. */
+export async function requestPronunciation(
+  target: PronunciationTarget,
+  payload: { audioBase64?: string; audioMimeType?: string; spokenText?: string }
+): Promise<PronunciationResult> {
+  const res = await fetch('/api/ai/pronunciation', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      targetHanzi: target.hanzi,
+      targetPinyin: target.pinyin,
+      targetVi: target.vi,
+      toneFocus: target.toneFocus ?? '',
+      hskLevel: target.hskLevel ?? 1,
+      ...payload,
+    }),
+  });
+  const data = await readApiJson<PronunciationResult>(res);
+  if (!res.ok) throw new Error(data.error || 'Không thể chấm phát âm lúc này. Vui lòng thử lại.');
+  logPronunciation(data.overallScore);
+  return data;
 }
 
 export function useAiPronunciation(onPass?: (target: PronunciationTarget, result: PronunciationResult) => void) {
@@ -117,24 +141,8 @@ export function useAiPronunciation(onPass?: (target: PronunciationTarget, result
     });
 
     try {
-      const res = await fetch('/api/ai/pronunciation', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          targetHanzi: target.hanzi,
-          targetPinyin: target.pinyin,
-          targetVi: target.vi,
-          toneFocus: target.toneFocus ?? '',
-          hskLevel: target.hskLevel ?? 1,
-          ...payload,
-        }),
-      });
-
-      const data = (await readApiJson(res)) as PronunciationResult & { error?: string };
+      const data = await requestPronunciation(target, payload);
       if (!isMountedRef.current) return;
-      if (!res.ok) {
-        throw new Error(data.error || 'Không thể chấm phát âm lúc này. Vui lòng thử lại.');
-      }
 
       setResultsById((prev) => ({ ...prev, [target.id]: data }));
       setFallbackOpenId((prev) => (prev === target.id ? null : prev));

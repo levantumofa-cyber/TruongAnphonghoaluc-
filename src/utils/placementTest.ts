@@ -66,8 +66,22 @@ export function getPlacementStep(startLevel: AnyHskLevel, answers: PlacementAnsw
   }
 }
 
-export function getPlacementQuestion(level: AnyHskLevel, indexInLevel: number, attempt: number): PlacementQuestion {
-  return shuffleChoice(getPlacementSet(level, attempt)[indexInLevel]);
+export function getPlacementQuestion(
+  level: AnyHskLevel,
+  indexInLevel: number,
+  attempt: number,
+  withListening = true
+): PlacementQuestion {
+  return shuffleChoice(getPlacementSet(level, attempt, withListening)[indexInLevel]);
+}
+
+/** The question behind a given answer, as it was shown. */
+export function getAnsweredQuestion(answer: PlacementAnswer, attempt: number): PlacementQuestion | undefined {
+  for (const withListening of [true, false]) {
+    const found = getPlacementSet(answer.level, attempt, withListening).find((q) => q.id === answer.questionId);
+    if (found) return shuffleChoice(found);
+  }
+  return undefined;
 }
 
 export interface PlacementRecord {
