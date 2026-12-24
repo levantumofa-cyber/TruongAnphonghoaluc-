@@ -1,6 +1,7 @@
 import { Type } from '@google/genai';
 import { generateStructuredJson, parseHskLevel, sanitizeText } from './geminiAdvancedAi.ts';
 import type { HskLevelNumber } from './geminiLearningAi.ts';
+import { fixNamesInPinyin, fixNamesInVietnamese, STORY_CAST, toSimplified } from './storyNames.ts';
 
 // ============================================================================
 // "Truyện từ vốn từ": a short graded story written with words the learner knows.
@@ -136,7 +137,7 @@ const LENGTHS: Record<StoryLength, Record<HskLevelNumber, string>> = {
 };
 
 const SETTING_RULES: Record<StorySetting, string> = {
-  truong_an: `Bối cảnh Trường An thời Đường. Nhân vật chính là 李朝修; có thể thêm một trong 裴昭璃, 沈清鸾, 苏明月, 叶青瑶, 慕容霜. Viết tên đúng từng chữ như trên, không đặt thêm tên khác. Không nhắc đồ vật hiện đại; bỏ qua từ cần ôn nào chỉ hợp thời nay.`,
+  truong_an: `Bối cảnh Trường An thời Đường. Nhân vật chính là 李朝修; có thể thêm một trong các nhân vật còn lại. Tên, pinyin và tên Việt phải viết đúng như sau, không đặt thêm tên khác: ${STORY_CAST.map((c) => `${c.hanzi} (${c.pinyin}, ${c.vi})`).join('; ')}. Không nhắc đồ vật hiện đại; bỏ qua từ cần ôn nào chỉ hợp thời nay.`,
   modern: `Bối cảnh đời thường hiện đại ở Trung Quốc. Gọi nhân vật bằng 小李, 小王 hoặc bằng quan hệ (妈妈, 老师, 朋友).`,
 };
 
@@ -147,7 +148,7 @@ Quy tắc:
 - Viết một truyện trọn vẹn: có tình huống, một chỗ bất ngờ nhỏ và kết thúc. Không viết thành các câu rời rạc.
 - Dùng càng nhiều từ cần ôn càng tốt, mỗi từ ít nhất một lần, đúng nghĩa và tự nhiên. Từ nào gượng ép thì bỏ.
 - Phần còn lại chỉ dùng từ trong danh sách đã biết và hư từ rất cơ bản. Tối đa ${payload.hskLevel <= 2 ? 3 : 5} từ mới, và phải liệt kê tất cả từ mới trong newWords.
-- Ngữ pháp trong phạm vi HSK ${payload.hskLevel}. Câu ngắn, chữ giản thể.
+- Ngữ pháp trong phạm vi HSK ${payload.hskLevel}. Câu ngắn. Chỉ dùng chữ giản thể (里, không phải 裡).
 - Độ dài toàn truyện: ${LENGTHS[payload.length][payload.hskLevel]} chữ Hán.
 - ${SETTING_RULES[payload.setting]}
 - Pinyin có dấu thanh, viết đúng biến điệu của 不 và 一.
@@ -167,13 +168,17 @@ export function cleanStory(parsed: Record<string, unknown>): StoryResponsePayloa
   const items = (value: unknown, max: number) =>
     (Array.isArray(value) ? value : []).slice(0, max).map((item) => (item ?? {}) as Record<string, unknown>);
 
+  const zh = (value: unknown, max: number) => toSimplified(sanitizeText(value, max));
+  const py = (value: unknown, max: number) => fixNamesInPinyin(sanitizeText(value, max));
+  const vi = (value: unknown, max: number) => fixNamesInVietnamese(toSimplified(sanitizeText(value, max)));
+
   let paragraph = 1;
   const sentences = items(parsed.sentences, 60)
     .map((s) => ({
       paragraph: Number(s.paragraph),
-      hanzi: sanitizeText(s.hanzi, 200),
-      pinyin: sanitizeText(s.pinyin, 500),
-      vi: sanitizeText(s.vi, 400),
+      hanzi: zh(s.hanzi, 200),
+      pinyin: py(s.pinyin, 500),
+      vi: vi(s.vi, 400),
     }))
     .filter((s) => /[㐀-鿿]/.test(s.hanzi))
     .map((s) => {
@@ -186,15 +191,15 @@ export function cleanStory(parsed: Record<string, unknown>): StoryResponsePayloa
 
   const text = sentences.map((s) => s.hanzi).join('');
   const newWords = items(parsed.newWords, 12)
-    .map((w) => ({ hanzi: sanitizeText(w.hanzi, 12), pinyin: sanitizeText(w.pinyin, 60), vi: sanitizeText(w.vi, 120) }))
+    .map((w) => ({ hanzi: zh(w.hanzi, 12), pinyin: py(w.pinyin, 60), vi: vi(w.vi, 120) }))
     .filter((w) => w.hanzi && w.vi && text.includes(w.hanzi));
 
   const questions = items(parsed.questions, 3)
     .map((q) => ({
-      questionVi: sanitizeText(q.questionVi, 240),
-      options: (Array.isArray(q.options) ? q.options : []).map((o) => sanitizeText(o, 160)).filter(Boolean),
+      questionVi: vi(q.questionVi, 240),
+      options: (Array.isArray(q.options) ? q.options : []).map((o) => vi(o, 160)).filter(Boolean),
       correctIndex: Number(q.correctIndex),
-      explanationVi: sanitizeText(q.explanationVi, 300),
+      explanationVi: vi(q.explanationVi, 300),
     }))
     .filter(
       (q) =>
@@ -207,8 +212,8 @@ export function cleanStory(parsed: Record<string, unknown>): StoryResponsePayloa
     );
 
   return {
-    titleHanzi: sanitizeText(parsed.titleHanzi, 40) || '无题',
-    titleVi: sanitizeText(parsed.titleVi, 80),
+    titleHanzi: zh(parsed.titleHanzi, 40) || '无题',
+    titleVi: vi(parsed.titleVi, 80),
     sentences,
     newWords,
     questions,
