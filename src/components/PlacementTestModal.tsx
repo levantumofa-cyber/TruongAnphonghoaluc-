@@ -1,9 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, ChevronLeft, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, Headphones, Loader2, RotateCcw, Square, X } from 'lucide-react';
 import { HSK_ROADMAP_6_PARTS } from '../data/changanData';
 import type { AnyHskLevel } from '../data/hskLevelBundles';
-import type { PlacementQuestion } from '../data/placementQuestions';
+import type { PlacementQuestion, PlacementSkill } from '../data/placementQuestions';
 import {
+  getAnsweredQuestion,
   getPlacementQuestion,
   getPlacementStep,
   loadPlacementRecord,
@@ -14,6 +15,7 @@ import {
   type PlacementStep,
 } from '../utils/placementTest';
 import { glazeFor } from '../utils/sancai';
+import { speakLines } from '../utils/speakSequence';
 import ThuDongAvatar from './ThuDongAvatar';
 
 interface PlacementTestModalProps {
@@ -34,6 +36,12 @@ const STARTS: { level: AnyHskLevel; label: string; hint: string }[] = [
 
 const LEVELS: AnyHskLevel[] = [1, 2, 3, 4, 5, 6];
 const CHOICE_LETTERS = ['A', 'B', 'C', 'D'];
+const SKILL_LABEL: [PlacementSkill, string][] = [
+  ['word', 'Từ vựng'],
+  ['grammar', 'Ngữ pháp'],
+  ['listening', 'Nghe'],
+  ['reading', 'Đọc'],
+];
 const OUTCOME_LABEL: Record<LevelOutcome, string> = { pass: 'Đã vững', partial: 'Đang tới', fail: 'Chưa vững' };
 
 function arcTitle(level: AnyHskLevel) {
@@ -60,6 +68,7 @@ export default function PlacementTestModal({ isOpen, onClose, onFinished, onStar
   const [startLevel, setStartLevel] = useState<AnyHskLevel | null>(null);
   const [answers, setAnswers] = useState<PlacementAnswer[]>([]);
   const [picked, setPicked] = useState<number | null>(null);
+  const [withListening, setWithListening] = useState(true);
   const [attempt, setAttempt] = useState(() => loadPlacementRecord()?.attempts ?? 0);
 
   useEffect(() => {
@@ -70,7 +79,7 @@ export default function PlacementTestModal({ isOpen, onClose, onFinished, onStar
   }, [isOpen]);
 
   const step = useMemo(() => (startLevel ? getPlacementStep(startLevel, answers) : null), [startLevel, answers]);
-  const question = step && !step.done ? getPlacementQuestion(step.level, step.indexInLevel, attempt) : null;
+  const question = step && !step.done ? getPlacementQuestion(step.level, step.indexInLevel, attempt, withListening) : null;
   const screenKey = question?.id ?? (step ? 'result' : 'intro');
 
   // Each new screen starts at its heading, for screen readers and for scroll position.
@@ -95,9 +104,17 @@ export default function PlacementTestModal({ isOpen, onClose, onFinished, onStar
 
   const goBack = () => {
     const last = answers[answers.length - 1];
-    setPicked(last?.picked ?? null);
-    if (last) setAnswers(answers.slice(0, -1));
-    else setStartLevel(null);
+    if (!last || !startLevel) {
+      setPicked(null);
+      setStartLevel(null);
+      return;
+    }
+    const before = answers.slice(0, -1);
+    const step = getPlacementStep(startLevel, before);
+    // A spoken question turned off since then comes back as its written replacement.
+    const same = !step.done && getPlacementQuestion(step.level, step.indexInLevel, attempt, withListening).id === last.questionId;
+    setPicked(same ? last.picked : null);
+    setAnswers(before);
   };
 
   const restart = () => {
@@ -105,6 +122,7 @@ export default function PlacementTestModal({ isOpen, onClose, onFinished, onStar
     setAnswers([]);
     setPicked(null);
     setStartLevel(null);
+    setWithListening(true);
   };
 
   return (
@@ -151,7 +169,17 @@ export default function PlacementTestModal({ isOpen, onClose, onFinished, onStar
                   </div>
                 </div>
 
-                <QuestionText question={question} />
+                {question.lines ? (
+                  <ListenBox
+                    question={question}
+                    onCannotListen={() => {
+                      setPicked(null);
+                      setWithListening(false);
+                    }}
+                  />
+                ) : (
+                  <QuestionText question={question} />
+                )}
 
                 <fieldset className="mt-4">
                   <legend className="mb-2 text-sm font-bold">{question.prompt}</legend>
@@ -234,7 +262,7 @@ function Intro({ onPick, onBeginner }: { onPick: (level: AnyHskLevel) => void; o
         <div>
           <h1 className="font-display text-2xl font-bold leading-tight text-balance">Bạn nên bắt đầu từ cấp nào?</h1>
           <p className="mt-1.5 text-sm leading-relaxed text-[#4A301F]">
-            Thường dưới 15 câu. Câu hỏi tự khó lên hoặc dễ xuống theo câu trả lời của bạn.
+            Thường dưới 15 câu, có cả câu nghe nên bạn bật tiếng nhé. Câu hỏi tự khó lên hoặc dễ xuống theo câu trả lời.
           </p>
         </div>
       </div>
@@ -263,6 +291,54 @@ function StartButton({ label, hint, testId, onClick }: { label: string; hint: st
       </span>
       <ArrowRight className="h-4 w-4 shrink-0 text-[#8E2323]" />
     </button>
+  );
+}
+
+/** Plays the spoken question. The words stay hidden until the review after the test. */
+function ListenBox({ question, onCannotListen }: { question: PlacementQuestion; onCannotListen: () => void }) {
+  const [state, setState] = useState<'ready' | 'loading' | 'playing' | 'played' | 'silent'>('ready');
+  const stopRef = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopRef.current?.(), []);
+  const busy = state === 'loading' || state === 'playing';
+
+  const toggle = () => {
+    stopRef.current?.();
+    stopRef.current = null;
+    if (busy) {
+      setState('ready');
+      return;
+    }
+    setState('loading');
+    stopRef.current = speakLines(question.lines ?? [], question.level <= 2 ? 0.75 : 1, {
+      onStart: () => setState('playing'),
+      onDone: (heard) => setState(heard ? 'played' : 'silent'),
+    });
+  };
+
+  return (
+    <div className="mt-3 rounded-xl border border-[#C88A2E]/50 bg-[#FFFDF8] px-4 py-4 text-center">
+      <button
+        type="button"
+        data-testid="placement-listen-btn"
+        data-state={state}
+        onClick={toggle}
+        className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-[#A33325] px-5 text-base font-bold text-[#FFFDF8] hover:bg-[#8E2323]"
+      >
+        {state === 'loading' ? <Loader2 className="h-5 w-5 animate-spin" /> : state === 'playing' ? <Square className="h-5 w-5" /> : <Headphones className="h-5 w-5" />}
+        {state === 'loading' ? 'Đang mở tiếng…' : state === 'playing' ? 'Dừng' : state === 'played' ? 'Nghe lại' : 'Bấm để nghe'}
+      </button>
+      <p role="status" className="mt-2 text-[13px] text-[#6B4C35]">
+        {state === 'silent' ? 'Máy chưa phát được tiếng Trung. Bạn thử lại hoặc đổi sang câu chữ.' : 'Nghe bao nhiêu lần cũng được.'}
+      </p>
+      <button
+        type="button"
+        data-testid="placement-no-listen-btn"
+        onClick={onCannotListen}
+        className="mt-1 min-h-11 cursor-pointer rounded-lg px-3 text-sm font-bold text-[#5C3D24] underline underline-offset-4 hover:bg-[#EFE0C2]"
+      >
+        Tôi không nghe được lúc này
+      </button>
+    </div>
   );
 }
 
@@ -297,11 +373,11 @@ function Result({
   onStartLevel: (level: AnyHskLevel) => void;
 }) {
   const lowestPassed = result.scores.find((s) => s.outcome === 'pass')?.level;
-  const missed = answers.filter((a) => !a.correct);
-  const questionFor = (a: PlacementAnswer) => {
-    const index = answers.filter((x) => x.level === a.level).indexOf(a);
-    return getPlacementQuestion(a.level, index, attempt);
-  };
+  const reviewed = answers.flatMap((a) => {
+    const question = getAnsweredQuestion(a, attempt);
+    return question ? [{ answer: a, question }] : [];
+  });
+  const missed = reviewed.filter((r) => !r.answer.correct);
 
   return (
     <div data-testid="placement-result" data-level={result.level}>
@@ -358,14 +434,25 @@ function Result({
         })}
       </ol>
 
+      <dl data-testid="placement-skills" className="mt-4 grid grid-cols-4 gap-1.5 text-center">
+        {SKILL_LABEL.map(([skill, label]) => {
+          const own = reviewed.filter((r) => r.question.skill === skill);
+          return (
+            <div key={skill}>
+              <dt className="text-[13px] text-[#5C3D24]">{label}</dt>
+              <dd className="text-[15px] font-bold">{own.length > 0 ? `${own.filter((r) => r.answer.correct).length}/${own.length}` : 'Chưa đo'}</dd>
+            </div>
+          );
+        })}
+      </dl>
+
       {missed.length > 0 && (
         <details className="mt-5 rounded-xl border border-[#C88A2E]/50 bg-[#FFFDF8]">
           <summary data-testid="placement-review-toggle" className="min-h-12 cursor-pointer px-4 py-3 text-sm font-bold">
             Xem lại {missed.length} câu chưa đúng
           </summary>
           <ul className="divide-y divide-[#C88A2E]/30 px-4">
-            {missed.map((a) => {
-              const q = questionFor(a);
+            {missed.map(({ answer: a, question: q }) => {
               const optionClass = q.skill === 'grammar' ? 'font-hanzi text-base' : '';
               return (
                 <li key={a.questionId} className="py-3 text-sm leading-relaxed">
